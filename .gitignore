@@ -1,0 +1,16 @@
+# Variables de entorno y configuración privada local
+.env
+.env.*
+!.env.example
+js/config.local.js
+
+# Archivos editables maestros y borradores locales no enlazados
+*.af
+Fotografía profesional de Isaac*.webp
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

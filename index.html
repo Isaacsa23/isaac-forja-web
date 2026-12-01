@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO On-Page Oficial (AGENTS.md) -->
+  <title>ISAAC FORJA | Identidad Visual y Branding Estratégico para PYMEs</title>
+  <meta
+    name="description"
+    content="Diseñador freelance especializado en identidad visual, branding y sistemas gráficos para PYMEs. Cero plantillas. Forjamos marcas sólidas y rentables."
+  />
+  <meta name="author" content="Isaac Santana Parra — ISAAC FORJA" />
+  <meta name="theme-color" content="#101820" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:title" content="ISAAC FORJA | Identidad Visual y Branding Estratégico para PYMEs" />
+  <meta
+    property="og:description"
+    content="Identidad visual con estructura y carácter. Sistemas gráficos a medida que respaldan el valor comercial de tu empresa."
+  />
+  <meta property="og:image" content="assets/img/hero-banner-impacto.webp" />
+
+  <!-- Tipografías Oficiales desde Fontshare (Clash Display & Satoshi) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Favicon Oficial (Isotipo Llamayunque) -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+
+  <!-- Hojas de Estilo Modulares con Design Tokens -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- =====================================================================
+       1. HEADER / NAVBAR FIJO
+       ===================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand-link" href="#inicio" aria-label="ISAAC FORJA — Ir al inicio">
+        <img
+          class="brand-logo"
+          src="assets/img/logo-horizontal-dark.png"
+          alt="Logotipo horizontal oficial de ISAAC FORJA sobre Midnight"
+          width="166"
+          height="36"
+        />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li><a class="nav-link" href="#casos-de-estudio">Casos de Estudio</a></li>
+          <li><a class="nav-link" href="#criterio">Criterio</a></li>
+          <li><a class="nav-link" href="#sobre-mi">Sobre Mí</a></li>
+        </ul>
+
+        <div class="header-socials" aria-label="Redes sociales oficiales">
+          <a
+            class="header-social-link"
+            href="https://www.instagram.com/isaacforja/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-social="instagram"
+            aria-label="Instagram oficial de ISAAC FORJA"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            class="header-social-link"
+            href="https://www.linkedin.com/in/isaac-santana-parra-440b52139/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-social="linkedin"
+            aria-label="LinkedIn oficial de Isaac Santana Parra"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5A2.48 2.48 0 1 1 5 8.46a2.48 2.48 0 0 1-.02-4.96ZM3 9.75h4v11.25H3V9.75Zm6.75 0h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13V21h-4v-4.99c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-3.9V9.75Z" />
+            </svg>
+          </a>
+        </div>
+
+        <a
+          class="btn btn--primary btn--compact"
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-intent="header"
+        >
+          Iniciar Proyecto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ===================================================================
+         2. HERO SECTION
+         =================================================================== -->
+    <section id="inicio" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content" data-reveal>
+          <span class="tech-label">DISEÑO DE IDENTIDAD VISUAL &amp; BRANDING ESTRATÉGICO</span>
+
+          <h1 id="hero-heading">
+            Forjo la identidad visual que hace que tu negocio se reconozca y se respete.
+          </h1>
+
+          <h2 class="hero-subtitle">
+            Ayudo a dueños de PYMEs en crecimiento a dejar atrás la imagen improvisada y las
+            plantillas genéricas. Construyo sistemas gráficos a medida que reducen la desconfianza
+            del comprador y respaldan el verdadero valor de tu empresa.
+          </h2>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="https://wa.me/" data-wa-intent="hero">
+              Cotizar mi Proyecto por WhatsApp →
+            </a>
+            <a class="btn btn--outline" href="#casos-de-estudio">
+              Explorar Casos de Estudio ↓
+            </a>
+          </div>
+
+          <p class="hero-trust">
+            ✓ Diagnóstico de negocio real &nbsp;·&nbsp; ✓ Cero plantillas masivas &nbsp;·&nbsp; ✓ Archivos vectoriales listos para operar.
+          </p>
+        </div>
+
+        <!-- Módulo Estructural con Logotipo Principal Oficial -->
+        <aside class="hero-blueprint" aria-label="Identidad oficial ISAAC FORJA" data-reveal>
+          <div class="blueprint-meta">
+            <span>ARQUITECTURA DE MARCA // IF-01</span>
+            <strong>IDENTIDAD CON ESTRUCTURA</strong>
+          </div>
+
+          <div class="blueprint-stage">
+            <img
+              class="blueprint-brand-mark"
+              src="assets/img/logo-dark.png"
+              alt="Logotipo principal de ISAAC FORJA — Símbolo de forja y tipografía estructural"
+              width="752"
+              height="554"
+            />
+          </div>
+
+          <div class="blueprint-metrics">
+            <div class="metric-item">
+              <span>Enfoque</span>
+              <strong>Infraestructura</strong>
+            </div>
+            <div class="metric-item">
+              <span>Entregables</span>
+              <strong>100% Vectorial</strong>
+            </div>
+            <div class="metric-item">
+              <span>Escalabilidad</span>
+              <strong>Multi-soporte</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SERVICIOS (Cards sobre #1C2535)
+         =================================================================== -->
+    <section id="servicios" class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="tech-label">ARQUITECTURA DE SERVICIOS</span>
+          <h2 id="services-heading">Soluciones diseñadas para sostener el crecimiento comercial.</h2>
+          <p>
+            Cada alcance responde a una etapa operativa concreta de tu empresa, con entregables
+            técnicos definidos desde el primer día y cero improvisación gráfica.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <!-- Servicio 01: Diseño de Logotipo -->
+          <article class="service-card" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <span class="service-index">SERVICIO // 01</span>
+              </div>
+              <div
+                class="service-card__media"
+                data-sheet-src="assets/img/servicio-diseno-logotipo-vectorial.webp"
+                data-sheet-alt="Muestra de construcción geométrica y diseño de logotipo vectorial por ISAAC FORJA"
+                data-sheet-title="Servicio 01 — Diseño de Logotipo Vectorial"
+                title="Haz clic para ampliar muestra"
+              >
+                <img
+                  class="service-card__img"
+                  src="assets/img/servicio-diseno-logotipo-vectorial.webp"
+                  alt="Muestra de construcción geométrica y diseño de logotipo vectorial por ISAAC FORJA"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Diseño de Logotipo</h3>
+              <p class="service-card__desc">
+                Construcción del signo identificador principal con síntesis formal, legibilidad a
+                cualquier escala y justificación comercial directa para negocios que requieren una
+                base sólida de reconocimiento.
+              </p>
+              <ul class="service-specs">
+                <li>Diagnóstico comercial previo del rubro y audiencia compradora</li>
+                <li>2 propuestas conceptuales justificadas bajo criterios de negocio</li>
+                <li>Versiones principales, secundarias, positivo y negativo</li>
+                <li>Paquete maestro en formatos vectoriales e impresos/digitales listos para uso</li>
+              </ul>
+            </div>
+            <a class="service-cta" href="https://wa.me/" data-wa-intent="logotipo">
+              <span>Solicitar cotización de Logotipo</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 02: Sistema de Identidad Visual a Medida (Servicio Estrella) -->
+          <article class="service-card service-card--featured" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <span class="service-index">SERVICIO // 02</span>
+                <span class="service-badge">Servicio Estrella</span>
+              </div>
+              <div
+                class="service-card__media"
+                data-sheet-src="assets/img/servicio-sistema-identidad-visual-pymes.webp"
+                data-sheet-alt="Muestra de sistema de identidad visual a medida para PYMEs — retícula, paleta cromática y aplicaciones"
+                data-sheet-title="Servicio 02 — Sistema de Identidad Visual a Medida"
+                title="Haz clic para ampliar muestra"
+              >
+                <img
+                  class="service-card__img"
+                  src="assets/img/servicio-sistema-identidad-visual-pymes.webp"
+                  alt="Muestra de sistema de identidad visual a medida para PYMEs — retícula, paleta cromática y aplicaciones"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Sistema de Identidad Visual a Medida</h3>
+              <p class="service-card__desc">
+                Infraestructura visual completa para PYMEs en expansión que necesitan coherencia en
+                cada punto de contacto físico y digital, proyectando orden, solidez y respaldo.
+              </p>
+              <ul class="service-specs">
+                <li>Logotipo estructural, retículas constructivas y sistema de proporciones</li>
+                <li>Paleta cromática técnica (RGB, CMYK, HEX) y jerarquía tipográfica</li>
+                <li>Patrones gráficos propietarios, recursos de soporte y dirección visual</li>
+                <li>Diseño de aplicaciones comerciales reales adaptadas a tu operación</li>
+              </ul>
+              <p class="service-note">
+                * El manual normativo extendido de marca se cotiza por separado según la complejidad operativa de la empresa.
+              </p>
+            </div>
+            <a class="service-cta" href="https://wa.me/" data-wa-intent="sistema">
+              <span>Cotizar Sistema de Identidad Visual</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 03: Branding Estratégico -->
+          <article class="service-card" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <span class="service-index">SERVICIO // 03</span>
+              </div>
+              <div
+                class="service-card__media"
+                data-sheet-src="assets/img/servicio-branding-estrategico-empresas.webp"
+                data-sheet-alt="Muestra de branding estratégico y arquitectura de submarcas corporativas"
+                data-sheet-title="Servicio 03 — Branding Estratégico"
+                title="Haz clic para ampliar muestra"
+              >
+                <img
+                  class="service-card__img"
+                  src="assets/img/servicio-branding-estrategico-empresas.webp"
+                  alt="Muestra de branding estratégico y arquitectura de submarcas corporativas"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Branding Estratégico</h3>
+              <p class="service-card__desc">
+                Alineación integral entre estrategia de posicionamiento y arquitectura visual para
+                empresas que compiten en mercados saturados o atraviesan procesos de reestructuración.
+              </p>
+              <ul class="service-specs">
+                <li>Mapeo competitivo de mercado y detección de oportunidades de diferenciación</li>
+                <li>Plataforma de marca: propuesta de valor, carácter, tono y territorio conceptual</li>
+                <li>Sistema de identidad visual completo alineado a la tesis comercial</li>
+                <li>Despliegue de aplicaciones clave a medida para puntos críticos de venta</li>
+              </ul>
+            </div>
+            <a class="service-cta" href="https://wa.me/" data-wa-intent="branding">
+              <span>Evaluar proyecto de Branding Estratégico</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 04: Social Media Estratégico -->
+          <article class="service-card" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <span class="service-index">SERVICIO // 04</span>
+              </div>
+              <div
+                class="service-card__media"
+                data-sheet-src="assets/img/servicio-social-media-estrategico.webp"
+                data-sheet-alt="Muestra de piezas gráficas y dirección de arte para Social Media Estratégico"
+                data-sheet-title="Servicio 04 — Social Media Estratégico"
+                title="Haz clic para ampliar muestra"
+              >
+                <img
+                  class="service-card__img"
+                  src="assets/img/servicio-social-media-estrategico.webp"
+                  alt="Muestra de piezas gráficas y dirección de arte para Social Media Estratégico"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Social Media Estratégico</h3>
+              <p class="service-card__desc">
+                Traducción del sistema de marca al ecosistema digital mediante criterios de
+                dirección de arte y jerarquía informativa enfocada en credibilidad y conversión.
+              </p>
+              <ul class="service-specs">
+                <li>Auditoría visual y estructural de tus canales actuales</li>
+                <li>Dirección de arte, grillas editoriales y lineamientos de composición</li>
+                <li>Diseño de piezas comerciales de alto impacto alineadas a objetivos de venta</li>
+                <li>Sistemas modulares editables con consistencia tipográfica y cromática</li>
+              </ul>
+            </div>
+            <a class="service-cta" href="https://wa.me/" data-wa-intent="social">
+              <span>Consultar por Social Media Estratégico</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. CASOS DE ESTUDIO (Portafolio Modular con Visor de Láminas)
+         =================================================================== -->
+    <section id="casos-de-estudio" class="section" aria-labelledby="cases-heading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="tech-label">CASOS DE ESTUDIO</span>
+          <h2 id="cases-heading">Sistemas puestos a prueba en operaciones comerciales reales.</h2>
+          <p>
+            Analizamos el problema de percepción del negocio, estructuramos la solución visual con
+            oficio técnico y ejecutamos el sistema en sus soportes reales de venta.
+          </p>
+        </header>
+
+        <div class="cases-stack">
+          <!-- Caso 01: TRAMA Mercado Diario -->
+          <article class="case-study" data-reveal>
+            <div class="case-media">
+              <div class="case-media__header">
+                <span>CASO // 01 — RETAIL &amp; ABASTECIMIENTO</span>
+                <span>LÁMINA VERTICAL</span>
+              </div>
+
+              <div
+                class="case-sheet-viewport"
+                data-sheet-src="assets/img/diseno-identidad-visual-trama-minimarket.webp"
+                data-sheet-alt="Diseño de identidad visual, fachada e indumentaria comercial para TRAMA Mercado Diario"
+                data-sheet-title="Caso de Estudio 01 — TRAMA Mercado Diario"
+                title="Haz clic para ampliar la lámina completa"
+              >
+                <img
+                  class="case-sheet-img"
+                  src="assets/img/diseno-identidad-visual-trama-minimarket.webp"
+                  alt="Diseño de identidad visual, fachada e indumentaria comercial para TRAMA Mercado Diario"
+                  width="1920"
+                  height="7861"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="case-media__footer">
+                <span>Desliza dentro del visor para recorrer el proyecto</span>
+                <button
+                  type="button"
+                  class="sheet-expand-btn"
+                  data-sheet-src="assets/img/diseno-identidad-visual-trama-minimarket.webp"
+                  data-sheet-alt="Diseño de identidad visual, fachada e indumentaria comercial para TRAMA Mercado Diario"
+                  data-sheet-title="Caso de Estudio 01 — TRAMA Mercado Diario"
+                >
+                  Ampliar lámina ⤢
+                </button>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <div>
+                <p class="case-sector">IDENTIDAD VISUAL COMERCIAL · COMERCIO CERCANO</p>
+                <h3>TRAMA Mercado Diario</h3>
+              </div>
+
+              <div class="case-modules">
+                <div class="case-module">
+                  <h4>01. Reto Comercial</h4>
+                  <p>
+                    Diferenciar un formato de mercado urbano cotidiano frente a comercios
+                    tradicionales desordenados, proyectando higiene, cercanía vecinal y precios
+                    claros sin parecer inaccesible para el comprador diario.
+                  </p>
+                </div>
+                <div class="case-module">
+                  <h4>02. Solución Forjada</h4>
+                  <p>
+                    Desarrollo de un sistema modular basado en retículas entrelazadas, tipografía de
+                    alta legibilidad para señalización en punto de venta y codificación cromática
+                    funcional por categorías de producto.
+                  </p>
+                </div>
+                <div class="case-module">
+                  <h4>03. Resultados Aplicados</h4>
+                  <p>
+                    Implementación coherente en fachada principal, bolsas de despacho, indumentaria
+                    del personal, credenciales operativas y piezas gráficas para comunicación
+                    diaria de inventario.
+                  </p>
+                </div>
+              </div>
+
+              <ul class="case-tags" aria-label="Alcance ejecutado en TRAMA Mercado Diario">
+                <li>Arquitectura Visual</li>
+                <li>Señalética de Punto de Venta</li>
+                <li>Indumentaria &amp; Empaques</li>
+                <li>Sistema Modular</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Caso 02: Rebranding Grupo Shekina -->
+          <article class="case-study" data-reveal>
+            <div class="case-media">
+              <div class="case-media__header">
+                <span>CASO // 02 — HOLDING &amp; FRANQUICIAS</span>
+                <span>LÁMINA VERTICAL</span>
+              </div>
+
+              <div
+                class="case-sheet-viewport"
+                data-sheet-src="assets/img/rebranding-identidad-corporativa-grupo-shekina.webp"
+                data-sheet-alt="Rebranding e identidad corporativa para el holding Grupo Shekina y sus unidades de negocio"
+                data-sheet-title="Caso de Estudio 02 — Rebranding Grupo Shekina"
+                title="Haz clic para ampliar la lámina completa"
+              >
+                <img
+                  class="case-sheet-img"
+                  src="assets/img/rebranding-identidad-corporativa-grupo-shekina.webp"
+                  alt="Rebranding e identidad corporativa para el holding Grupo Shekina y sus unidades de negocio"
+                  width="1920"
+                  height="7560"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="case-media__footer">
+                <span>Desliza dentro del visor para recorrer el proyecto</span>
+                <button
+                  type="button"
+                  class="sheet-expand-btn"
+                  data-sheet-src="assets/img/rebranding-identidad-corporativa-grupo-shekina.webp"
+                  data-sheet-alt="Rebranding e identidad corporativa para el holding Grupo Shekina y sus unidades de negocio"
+                  data-sheet-title="Caso de Estudio 02 — Rebranding Grupo Shekina"
+                >
+                  Ampliar lámina ⤢
+                </button>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <div>
+                <p class="case-sector">REBRANDING ESTRATÉGICO · GRUPO EMPRESARIAL</p>
+                <h3>Rebranding Grupo Shekina</h3>
+              </div>
+
+              <div class="case-modules">
+                <div class="case-module">
+                  <h4>01. Reto Comercial</h4>
+                  <p>
+                    Unificar unidades operativas (Academia, Emprendedores, Franquicias y Productos)
+                    que habían crecido con criterios dispersos, restándole respaldo institucional
+                    frente a aliados estratégicos y clientes corporativos en Valencia, Carabobo.
+                  </p>
+                </div>
+                <div class="case-module">
+                  <h4>02. Solución Forjada</h4>
+                  <p>
+                    Reestructuración integral mediante un símbolo corporativo facetado de geometría
+                    estable, arquitectura de marca paraguas con diferenciación cromática por unidad
+                    y estandarización tipográfica.
+                  </p>
+                </div>
+                <div class="case-module">
+                  <h4>03. Resultados Aplicados</h4>
+                  <p>
+                    Sistema de submarcas articulado, papelería corporativa, envases y etiquetas de
+                    línea industrial, indumentaria, credenciales y ecosistema digital bajo un solo
+                    estándar empresarial.
+                  </p>
+                </div>
+              </div>
+
+              <ul class="case-tags" aria-label="Alcance ejecutado en Rebranding Grupo Shekina">
+                <li>Rebranding de Holding</li>
+                <li>Arquitectura de Submarcas</li>
+                <li>Envases &amp; Franquicias</li>
+                <li>Escalabilidad B2B</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. MANIFIESTO Y CRITERIO (Quiebre Térmico en Parchment #EDE8DC)
+         =================================================================== -->
+    <section id="criterio" class="section manifesto-section" aria-labelledby="manifesto-heading">
+      <div class="container">
+        <div class="manifesto-top-row" data-reveal>
+          <span class="tech-label tech-label--dark">MANIFIESTO Y CRITERIO OPERATIVO</span>
+          <img
+            class="manifesto-logo-light"
+            src="assets/img/logo-horizontal-light.png"
+            alt="ISAAC FORJA — Variante oficial para fondos claros Parchment"
+            width="138"
+            height="30"
+            loading="lazy"
+          />
+        </div>
+
+        <header class="manifesto-header" data-reveal>
+          <h2 id="manifesto-heading">
+            El diseño no es una cuestión de gusto. Es una decisión comercial de reducción de riesgo.
+          </h2>
+          <p class="manifesto-lead">
+            Cuando un comprador evalúa tu empresa y percibe improvisación visual, asume que tu
+            operación interna también es improvisada. Una identidad estructurada elimina esa fricción
+            antes de la primera conversación de venta.
+          </p>
+        </header>
+
+        <div class="criteria-grid">
+          <article class="criterion-card" data-reveal>
+            <span class="criterion-num">FILTRO // 01</span>
+            <h3>Cero adornos</h3>
+            <p>
+              Ninguna forma, línea o contraste entra al sistema por capricho estético. Cada decisión
+              gráfica responde a legibilidad, diferenciación competitiva, jerarquía informativa y
+              retorno comercial medible en la percepción de marca.
+            </p>
+          </article>
+
+          <article class="criterion-card" data-reveal>
+            <span class="criterion-num">FILTRO // 02</span>
+            <h3>Trato directo de freelancer experto</h3>
+            <p>
+              Hablas directamente con quien diagnostica, diseña y construye tu sistema visual. Sin
+              ejecutivos de cuenta diluyendo el mensaje ni costos inflados por estructuras de
+              agencia que no aportan oficio al resultado final.
+            </p>
+          </article>
+
+          <article class="criterion-card" data-reveal>
+            <span class="criterion-num">FILTRO // 03</span>
+            <h3>Rigor técnico vectorial</h3>
+            <p>
+              Entregamos infraestructura gráfica lista para producción real: curvas depuradas,
+              márgenes de protección exactos, perfiles de color calibrados para imprenta y pantallas,
+              garantizando escalabilidad desde un ícono móvil hasta una fachada industrial.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. SOBRE MÍ
+         =================================================================== -->
+    <section id="sobre-mi" class="section" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <aside class="about-card" data-reveal>
+          <div class="about-brand-stage">
+            <div class="about-portrait-wrap">
+              <img
+                class="about-portrait"
+                src="assets/img/isaac-santana-director-identidad-visual.webp"
+                alt="Isaac Santana Parra — Fundador y Director de ISAAC FORJA"
+                width="960"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="about-director-row">
+              <img
+                class="about-isotype"
+                src="assets/img/isotype.png"
+                alt="Isotipo oficial de ISAAC FORJA — Símbolo de la forja"
+                width="744"
+                height="316"
+                loading="lazy"
+              />
+              <div class="about-director-tag">
+                <strong>ISAAC SANTANA PARRA</strong>
+                <span>FUNDADOR &amp; DIRECTOR · ISAAC FORJA</span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="about-facts">
+            <div>
+              <dt>Dirección y Oficio</dt>
+              <dd>Isaac Santana Parra — Identidad Visual, Branding e IA aplicada</dd>
+            </div>
+            <div>
+              <dt>Base Operativa</dt>
+              <dd>San Diego, Valencia, Edo. Carabobo, Venezuela</dd>
+            </div>
+            <div>
+              <dt>Alcance de Atención</dt>
+              <dd>Remoto a nivel nacional e internacional</dd>
+            </div>
+            <div>
+              <dt>Disponibilidad</dt>
+              <dd>Cupos mensuales limitados por ciclo de producción</dd>
+            </div>
+            <div>
+              <dt>Redes Oficiales</dt>
+              <dd class="about-social-inline">
+                <a
+                  href="https://www.instagram.com/isaacforja/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-social="instagram"
+                >
+                  Instagram ↗
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/isaac-santana-parra-440b52139/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-social="linkedin"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href="https://www.behance.net/isaacsantana"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-social="behance"
+                >
+                  Behance ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="about-copy" data-reveal>
+          <span class="tech-label">SOBRE MÍ · DIRECCIÓN TÉCNICA</span>
+          <h2 id="about-heading">Oficio gráfico, visión de negocio y atención sin intermediarios.</h2>
+
+          <p>
+            Soy <strong>Isaac Santana Parra</strong>, diseñador gráfico especializado en sistemas de
+            identidad visual, branding estratégico e integración de flujos inteligentes de trabajo.
+            Desde <strong>San Diego, Valencia (Estado Carabobo)</strong>, dirijo ISAAC FORJA
+            acompañando a dueños de empresas en Venezuela y el exterior que necesitan elevar el
+            estándar visual de su operación comercial.
+          </p>
+
+          <p>
+            Trabajo bajo un esquema deliberado de <strong>cupos limitados</strong>. No opero como una
+            fábrica de entregas en serie: dedico inmersión analítica real a comprender tu modelo de
+            ingresos, tu cliente objetivo y los soportes donde tu marca se juega su reputación cada
+            día.
+          </p>
+
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <strong>Comunicación Directa</strong>
+              <span>Reuniones, avances y criterios tratados de principio a fin conmigo.</span>
+            </div>
+            <div class="about-pillar">
+              <strong>Metodología Estructurada</strong>
+              <span>Etapas claras de diagnóstico, conceptualización, ajuste y entrega maestra.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER / CONVERSIÓN
+       ===================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-cta-box" data-reveal>
+        <div>
+          <span class="tech-label">CONVERSIÓN DIRECTA · DIAGNÓSTICO INICIAL</span>
+          <h2>¿Tu negocio creció pero tu imagen se quedó atrás?</h2>
+          <p>
+            Conversemos por WhatsApp sobre el momento actual de tu empresa y definamos la
+            arquitectura visual que respalde tu próximo nivel comercial.
+          </p>
+        </div>
+        <div>
+          <a class="btn btn--primary" href="https://wa.me/" data-wa-intent="footer">
+            Solicitar Cotización por WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img
+            class="brand-logo brand-logo--stacked"
+            src="assets/img/logo-dark.png"
+            alt="ISAAC FORJA — Logotipo oficial"
+            width="92"
+            height="68"
+            loading="lazy"
+          />
+          <p>Identidad visual con estructura y carácter.</p>
+        </div>
+
+        <nav aria-label="Redes profesionales de ISAAC FORJA">
+          <ul class="social-links">
+            <li>
+              <a
+                href="https://www.instagram.com/isaacforja/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-social="instagram"
+              >
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.behance.net/isaacsantana"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-social="behance"
+              >
+                Behance
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/isaac-santana-parra-440b52139/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-social="linkedin"
+              >
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <span>© <span id="current-year">2026</span> ISAAC FORJA. Todos los derechos reservados.</span>
+        <span>San Diego, Valencia · Estado Carabobo, Venezuela — Operación Remota Global.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       VISOR MODAL DE LÁMINAS COMPLETAS (Casos de Estudio)
+       ===================================================================== -->
+  <div
+    id="sheet-lightbox"
+    class="sheet-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="sheet-lightbox-title"
+  >
+    <div class="sheet-lightbox__bar">
+      <span id="sheet-lightbox-title" class="sheet-lightbox__title">Caso de Estudio</span>
+      <button id="sheet-lightbox-close" type="button" class="sheet-lightbox__close">
+        Cerrar ✕
+      </button>
+    </div>
+    <div id="sheet-lightbox-scroll" class="sheet-lightbox__scroll">
+      <img
+        id="sheet-lightbox-img"
+        class="sheet-lightbox__img"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+        alt=""
+      />
+    </div>
+  </div>
+
+  <!-- Módulos JS (Sin dependencias externas ni compiladores) -->
+  <script src="js/config.example.js" defer></script>
+  <script src="js/config.local.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

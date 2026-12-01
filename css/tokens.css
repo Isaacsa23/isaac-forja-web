@@ -1,0 +1,66 @@
+/* ==========================================================================
+   ISAAC FORJA — Design Tokens & Sistema Visual
+   ========================================================================== */
+
+:root {
+  /* Colores Oficiales (AGENTS.md) */
+  --color-midnight: #101820;
+  --color-midnight-2: #1C2535;
+  --color-lemon: #FEE715;
+  --color-parchment: #EDE8DC;
+
+  /* Tonos Derivados de Soporte Técnico y Contraste */
+  --color-white: #FFFFFF;
+  --color-text-primary: #F5F3EE;
+  --color-text-muted: #A9B4C2;
+  --color-text-dark: #101820;
+  --color-text-dark-muted: #3A4554;
+  --color-lemon-hover: #FFF04D;
+  --color-border-subtle: rgba(237, 232, 220, 0.12);
+  --color-border-strong: rgba(237, 232, 220, 0.26);
+  --color-border-dark: rgba(16, 24, 32, 0.16);
+  --color-lemon-tint: rgba(254, 231, 21, 0.08);
+
+  /* Familias Tipográficas Oficiales */
+  --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Escala Tipográfica Fluida */
+  --fs-label: 0.75rem;                                /* 12px técnica */
+  --fs-small: 0.875rem;                               /* 14px soporte */
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --fs-lead: clamp(1.08rem, 1.02rem + 0.35vw, 1.25rem);
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  --fs-h2: clamp(1.85rem, 1.45rem + 1.8vw, 2.85rem);
+  --fs-h1: clamp(2.25rem, 1.65rem + 2.75vw, 3.85rem);
+
+  /* Tracking y Alturas de Línea */
+  --tracking-label: 0.24em;
+  --tracking-tight: 0.005em;
+  --lh-display: 1.1;
+  --lh-heading: 1.18;
+  --lh-body: 1.62;
+
+  /* Sistema de Espaciado Estructural */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 5.5rem;
+  --space-16: 7.5rem;
+
+  /* Geometría y Layout */
+  --container-max: 1240px;
+  --header-height: 76px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Transiciones con Criterio Funcional */
+  --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+}
