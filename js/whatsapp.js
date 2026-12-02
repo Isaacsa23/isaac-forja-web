@@ -1,9 +1,11 @@
 /**
  * ISAAC FORJA — Motor de Enlaces Parametrizados para WhatsApp Business
- * Genera URLs https://wa.me/<NUMERO>?text=<MENSAJE_CODIFICADO> según intención comercial.
+ * Genera URLs https://wa.me/584126479197?text=<MENSAJE_CODIFICADO> según intención comercial.
  */
 (function () {
   "use strict";
+
+  var DEFAULT_WHATSAPP_PHONE = "584126479197";
 
   var MESSAGES = {
     header:
@@ -29,12 +31,10 @@
 
   function buildWhatsAppUrl(intentKey) {
     var config = window.ISAAC_FORJA_CONFIG || {};
-    var phone = sanitizePhone(config.whatsappPhone);
+    var phone = sanitizePhone(config.whatsappPhone) || DEFAULT_WHATSAPP_PHONE;
     var message = MESSAGES[intentKey] || MESSAGES.hero;
     var encoded = encodeURIComponent(message);
-    return phone
-      ? "https://wa.me/" + phone + "?text=" + encoded
-      : "https://wa.me/?text=" + encoded;
+    return "https://wa.me/" + phone + "?text=" + encoded;
   }
 
   function initWhatsAppLinks() {
