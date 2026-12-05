@@ -168,8 +168,19 @@ h3 {
   color: var(--color-text-muted);
 }
 
-/* Sistema de Botones Comerciales */
+/* Capa ambiental de nieve (no bloquea clics ni scroll) */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Sistema de Botones Comerciales (Acabado Escarchado + Nieve Acumulada) */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -180,41 +191,124 @@ h3 {
   font-weight: 700;
   line-height: 1.2;
   border-radius: var(--radius-xs);
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 16px rgba(10, 18, 28, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
   transition:
-    background-color var(--duration-fast) var(--ease-precision),
+    background var(--duration-fast) var(--ease-precision),
     color var(--duration-fast) var(--ease-precision),
     border-color var(--duration-fast) var(--ease-precision),
+    box-shadow var(--duration-fast) var(--ease-precision),
     transform var(--duration-fast) var(--ease-precision);
   text-align: center;
 }
 
+.btn::before,
+.service-cta::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 6px;
+  right: 6px;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eaf5ff 68%,
+    rgba(210, 234, 255, 0.88) 100%
+  );
+  clip-path: polygon(
+    0% 72%,
+    4% 38%,
+    11% 18%,
+    18% 36%,
+    25% 16%,
+    34% 12%,
+    42% 34%,
+    51% 10%,
+    60% 24%,
+    68% 42%,
+    76% 16%,
+    84% 14%,
+    92% 32%,
+    97% 52%,
+    100% 76%,
+    95% 96%,
+    86% 74%,
+    77% 92%,
+    67% 72%,
+    56% 96%,
+    45% 76%,
+    35% 94%,
+    24% 72%,
+    14% 90%,
+    5% 74%
+  );
+  filter: drop-shadow(0 2px 3px rgba(10, 20, 32, 0.45));
+}
+
 .btn--primary {
-  background-color: var(--color-lemon);
+  background: linear-gradient(
+    135deg,
+    rgba(254, 231, 21, 0.92) 0%,
+    rgba(255, 242, 118, 0.84) 100%
+  );
   color: var(--color-midnight);
-  border-color: var(--color-lemon);
+  border-color: rgba(255, 255, 255, 0.48);
 }
 
 .btn--primary:hover {
-  background-color: var(--color-lemon-hover);
-  border-color: var(--color-lemon-hover);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 242, 92, 0.96) 0%,
+    rgba(255, 249, 178, 0.90) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 0 22px rgba(190, 232, 255, 0.48),
+    0 6px 20px rgba(16, 24, 32, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78);
   transform: translateY(-1px);
 }
 
 .btn--outline {
-  background-color: transparent;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(186, 224, 255, 0.05) 100%
+  );
   color: var(--color-parchment);
-  border-color: var(--color-border-strong);
+  border-color: rgba(255, 255, 255, 0.30);
 }
 
 .btn--outline:hover {
-  border-color: var(--color-lemon);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(186, 224, 255, 0.11) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.68);
   color: var(--color-lemon);
+  box-shadow:
+    0 0 20px rgba(186, 230, 255, 0.38),
+    inset 0 0 12px rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
 .btn--compact {
   padding: 0.68rem 1.2rem;
   font-size: var(--fs-small);
+}
+
+.btn--compact::before {
+  top: -5px;
+  left: 5px;
+  right: 5px;
+  height: 8px;
 }
 
 /* Revelación progresiva sobria */
