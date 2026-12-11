@@ -44,9 +44,9 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 
   <!-- Hojas de Estilo Modulares con Design Tokens -->
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/tokens.css?v=3" />
+  <link rel="stylesheet" href="css/base.css?v=3" />
+  <link rel="stylesheet" href="css/sections.css?v=3" />
 </head>
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
@@ -176,6 +176,8 @@
           </div>
 
           <div class="blueprint-stage">
+            <div class="blueprint-orbit" aria-hidden="true"></div>
+            <div class="blueprint-scan" aria-hidden="true"></div>
             <img
               class="blueprint-brand-mark"
               src="assets/img/logo-dark.png"
@@ -888,7 +890,7 @@
   <!-- Módulos JS (Sin dependencias externas ni compiladores) -->
   <script src="js/config.example.js" defer></script>
   <script src="js/whatsapp.js" defer></script>
-  <script src="js/ui.js" defer></script>
+  <script src="js/ui.js?v=3" defer></script>
   <script src="js/snow.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>

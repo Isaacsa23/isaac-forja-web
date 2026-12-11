@@ -166,11 +166,50 @@
     });
   }
 
+  function initMotionCards() {
+    var reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var finePointer =
+      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (reducedMotion || !finePointer) return;
+
+    var targets = document.querySelectorAll(".hero-blueprint, .service-card__media");
+    targets.forEach(function (el) {
+      var rafId = null;
+      var maxDeg = el.classList.contains("hero-blueprint") ? 3.5 : 4;
+
+      el.addEventListener("mousemove", function (ev) {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(function () {
+          rafId = null;
+          var rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var px = (ev.clientX - rect.left) / rect.width - 0.5;
+          var py = (ev.clientY - rect.top) / rect.height - 0.5;
+          var rotY = (px * maxDeg * 2).toFixed(2);
+          var rotX = (-py * maxDeg * 2).toFixed(2);
+          el.style.transform =
+            "perspective(900px) rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+        });
+      });
+
+      el.addEventListener("mouseleave", function () {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        el.style.transform = "";
+      });
+    });
+  }
+
   window.ISAAC_FORJA = window.ISAAC_FORJA || {};
   window.ISAAC_FORJA.initUI = function () {
     initNavigation();
     initReveal();
     initCurrentYear();
     initSheetLightbox();
+    initMotionCards();
   };
 })();

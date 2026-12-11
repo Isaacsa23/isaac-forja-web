@@ -215,6 +215,17 @@
   border: 1px solid var(--color-border-strong);
   padding: var(--space-6);
   position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 260ms var(--ease-precision),
+    border-color 260ms var(--ease-precision),
+    box-shadow 260ms var(--ease-precision);
+}
+
+.hero-blueprint:hover {
+  border-color: rgba(254, 231, 21, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
 }
 
 .blueprint-meta {
@@ -241,8 +252,8 @@
   border: 1px solid var(--color-border-subtle);
   background-color: var(--color-midnight);
   background-image:
-    linear-gradient(to right, rgba(237, 232, 220, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 232, 220, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(237, 232, 220, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 232, 220, 0.055) 1px, transparent 1px);
   background-size: 28px 28px;
   display: flex;
   flex-direction: column;
@@ -250,6 +261,8 @@
   justify-content: center;
   padding: var(--space-8) var(--space-6);
   position: relative;
+  overflow: hidden;
+  animation: blueprintGridDrift 16s linear infinite;
 }
 
 .blueprint-stage::before,
@@ -257,45 +270,86 @@
   content: "";
   position: absolute;
   inset: 18px;
-  border: 1px dashed rgba(237, 232, 220, 0.14);
+  border: 1px dashed rgba(237, 232, 220, 0.16);
   pointer-events: none;
 }
 
 .blueprint-stage::after {
   inset: 34px;
   border-style: solid;
-  border-color: rgba(254, 231, 21, 0.14);
+  border-color: rgba(254, 231, 21, 0.2);
+  animation: blueprintFramePulse 4.8s ease-in-out infinite;
+}
+
+.blueprint-orbit {
+  position: absolute;
+  width: min(230px, 68%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(254, 231, 21, 0.24);
+  box-shadow: 0 0 24px rgba(254, 231, 21, 0.05);
+  pointer-events: none;
+  animation: blueprintOrbit 22s linear infinite;
+}
+
+.blueprint-scan {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(254, 231, 21, 0.72) 50%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 14px rgba(254, 231, 21, 0.45),
+    0 -14px 22px rgba(254, 231, 21, 0.12);
+  pointer-events: none;
+  z-index: 2;
+  animation: blueprintScan 3.8s ease-in-out infinite;
 }
 
 .blueprint-brand-mark {
-  width: min(260px, 72%);
+  width: min(250px, 70%);
   height: auto;
   position: relative;
   z-index: 1;
+  will-change: transform, filter;
+  animation: blueprintFloat 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
 }
 
 .blueprint-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1vw, 0.85rem);
   margin-top: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border-subtle);
 }
 
+.metric-item {
+  min-width: 0;
+}
+
 .metric-item span {
   display: block;
-  font-size: 0.7rem;
+  font-size: clamp(0.58rem, 0.65vw, 0.68rem);
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   color: var(--color-text-muted);
+  overflow-wrap: break-word;
 }
 
 .metric-item strong {
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: clamp(0.84rem, 0.98vw, 1rem);
+  line-height: 1.2;
   color: var(--color-parchment);
 }
 
@@ -346,17 +400,163 @@
   margin-bottom: var(--space-5);
   cursor: zoom-in;
   position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 260ms var(--ease-precision),
+    border-color 260ms var(--ease-precision),
+    box-shadow 260ms var(--ease-precision);
+}
+
+.service-card:hover .service-card__media {
+  border-color: rgba(254, 231, 21, 0.42);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+}
+
+.service-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(254, 231, 21, 0.06) 50%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+  animation: serviceSheen 8.5s ease-in-out infinite;
 }
 
 .service-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 380ms var(--ease-precision);
+  will-change: transform;
+  animation: serviceKenBurns 14s ease-in-out infinite alternate;
+}
+
+.service-card:nth-child(2) .service-card__img {
+  animation-delay: -3.5s;
+}
+
+.service-card:nth-child(3) .service-card__img {
+  animation-delay: -7s;
+}
+
+.service-card:nth-child(4) .service-card__img {
+  animation-delay: -10.5s;
+}
+
+.service-card:nth-child(2) .service-card__media::after {
+  animation-delay: -2.1s;
+}
+
+.service-card:nth-child(3) .service-card__media::after {
+  animation-delay: -4.2s;
+}
+
+.service-card:nth-child(4) .service-card__media::after {
+  animation-delay: -6.3s;
 }
 
 .service-card:hover .service-card__img {
-  transform: scale(1.025);
+  animation-play-state: paused;
+  transform: scale(1.045);
+}
+
+@keyframes blueprintGridDrift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 28px 28px, 28px 28px;
+  }
+}
+
+@keyframes blueprintFramePulse {
+  0%, 100% {
+    border-color: rgba(254, 231, 21, 0.16);
+    box-shadow: inset 0 0 0 rgba(254, 231, 21, 0);
+  }
+  50% {
+    border-color: rgba(254, 231, 21, 0.42);
+    box-shadow: inset 0 0 18px rgba(254, 231, 21, 0.06);
+  }
+}
+
+@keyframes blueprintOrbit {
+  0% {
+    transform: rotate(0deg) scale(0.98);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.98);
+  }
+}
+
+@keyframes blueprintScan {
+  0%, 100% {
+    top: 18px;
+    opacity: 0.25;
+  }
+  50% {
+    top: calc(100% - 20px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes blueprintFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+  }
+  50% {
+    transform: translateY(-8px) scale(1.035);
+    filter: drop-shadow(0 16px 30px rgba(254, 231, 21, 0.16));
+  }
+}
+
+@keyframes serviceKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.035) translate3d(1.2%, 0.8%, 0);
+  }
+}
+
+@keyframes serviceSheen {
+  0%, 68% {
+    transform: translateX(-130%);
+  }
+  88%, 100% {
+    transform: translateX(130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-stage,
+  .blueprint-stage::after,
+  .blueprint-orbit,
+  .blueprint-scan,
+  .blueprint-brand-mark,
+  .service-card__media::after,
+  .service-card__img {
+    animation: none !important;
+  }
+  .hero-blueprint,
+  .service-card__media {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 .service-index {
