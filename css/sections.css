@@ -616,6 +616,50 @@
   font-style: italic;
 }
 
+.service-filter-block {
+  margin-top: var(--space-6);
+  background-color: var(--color-midnight-2);
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid var(--color-lemon);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.service-filter-block__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.service-filter-block__header h3 {
+  color: var(--color-white);
+}
+
+.service-filter-block__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-4);
+}
+
+.service-filter-item {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.service-filter-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-lemon);
+  letter-spacing: 0.02em;
+}
+
+.service-filter-item p {
+  font-size: 0.94rem;
+  color: var(--color-parchment);
+}
+
 .service-cta {
   position: relative;
   display: inline-flex;
@@ -813,6 +857,43 @@
   color: var(--color-parchment);
 }
 
+.case-testimonial {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-4) var(--space-5);
+  background-color: rgba(16, 24, 32, 0.55);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-lemon);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.case-testimonial[hidden] {
+  display: none;
+}
+
+.case-testimonial__quote {
+  font-size: 0.95rem;
+  color: var(--color-parchment);
+  line-height: 1.55;
+}
+
+.case-testimonial__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.case-testimonial__author {
+  color: var(--color-white);
+}
+
+.case-testimonial__result {
+  color: var(--color-lemon);
+  font-weight: 700;
+}
+
 /* --------------------------------------------------------------------------
    5. MANIFIESTO Y CRITERIO (Quiebre Térmico en Parchment #EDE8DC)
    -------------------------------------------------------------------------- */
@@ -887,6 +968,33 @@
 .criterion-card p {
   color: var(--color-text-dark-muted);
   font-size: 0.98rem;
+}
+
+.production-guarantee {
+  margin-top: var(--space-6);
+  background-color: var(--color-midnight);
+  color: var(--color-text-primary);
+  border-left: 4px solid var(--color-lemon);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.production-guarantee__badge {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.production-guarantee__badge h3 {
+  color: var(--color-white);
+}
+
+.production-guarantee__copy {
+  font-size: 0.98rem;
+  color: var(--color-parchment);
+  line-height: 1.6;
 }
 
 /* --------------------------------------------------------------------------
@@ -1300,7 +1408,9 @@
   }
 
   .services-grid,
-  .about-pillars {
+  .about-pillars,
+  .service-filter-block__grid,
+  .production-guarantee {
     grid-template-columns: 1fr;
   }
 }
