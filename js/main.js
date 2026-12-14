@@ -12,9 +12,6 @@
     if (typeof window.ISAAC_FORJA.initUI === "function") {
       window.ISAAC_FORJA.initUI();
     }
-    if (typeof window.ISAAC_FORJA.initSnow === "function") {
-      window.ISAAC_FORJA.initSnow();
-    }
   }
 
   if (document.readyState === "loading") {

@@ -69,3 +69,10 @@ Los agentes deben utilizar las siguientes variables y directrices cromáticas:
 - **Meta Description:** `Diseñador freelance especializado en identidad visual, branding y sistemas gráficos para PYMEs. Cero plantillas. Forjamos marcas sólidas y rentables.`
 - **Imágenes:** Formato `.webp` optimizado con atributos `alt` semánticos (ej: `diseno-identidad-visual-trama-minimarket.webp`).
 - **Enlaces WhatsApp:** Formato `https://wa.me/<NUMERO>?text=<MENSAJE_CODIFICADO>` con saludo precargado solicitando cotización.
+
+---
+
+### D. Regla Operativa sobre el "Cerebro Compartido" (Google Drive)
+Regla estricta sobre el documento **"Cerebro Compartido - ISAAC FORJA (Branding y Estrategia de Contenido)"** y su base de conocimiento asociada:
+1. **Uso exclusivo de escritura (ISAAC FORJA):** Este documento pertenece únicamente a la marca personal **ISAAC FORJA**. Solo puede modificarse o actualizarse al trabajar directamente en la marca personal o bajo indicación explícita del fundador para alimentarlo con nuevos frameworks, aprendizajes o mejoras estratégicas.
+2. **Modo solo lectura para clientes externos:** En proyectos, diagnósticos, desarrollos, automatizaciones o revisiones de clientes terceros (ej. Detal Tech, Grupo Shekina u otros), el Cerebro Compartido y su base de conocimiento pueden **consultarse únicamente** como referencia metodológica. Queda estrictamente prohibido escribir, registrar bitácoras o mezclar información de clientes externos dentro del Cerebro Compartido; toda documentación de terceros va exclusivamente en sus propias carpetas o fichas técnicas.

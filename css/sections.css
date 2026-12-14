@@ -660,6 +660,75 @@
   color: var(--color-parchment);
 }
 
+/* Matriz de Diagnóstico por Canal (Digital vs. Físico) */
+.channel-matrix-block {
+  margin-top: var(--space-5);
+  background-color: var(--color-midnight-2);
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid var(--color-lemon);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.channel-matrix-block__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.channel-matrix-block__header h3 {
+  color: var(--color-white);
+}
+
+.channel-matrix-block__subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.channel-matrix-block__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-4);
+}
+
+.channel-matrix-item {
+  background-color: rgba(16, 24, 32, 0.45);
+  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-4) var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.channel-matrix-item__tag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-lemon);
+}
+
+.channel-matrix-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--color-white);
+}
+
+.channel-matrix-item__goal {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-parchment);
+}
+
+.channel-matrix-item p:last-child {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
 .service-cta {
   position: relative;
   display: inline-flex;
@@ -1410,6 +1479,7 @@
   .services-grid,
   .about-pillars,
   .service-filter-block__grid,
+  .channel-matrix-block__grid,
   .production-guarantee {
     grid-template-columns: 1fr;
   }
