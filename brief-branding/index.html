@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Brief Privado — Branding Integral | ISAAC FORJA</title>
+  <title>Brief Privado — Branding Integral / Rebranding | ISAAC FORJA</title>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
   <link rel="stylesheet" href="../css/tokens.css?v=3" />
   <link rel="stylesheet" href="../css/base.css?v=4" />
-  <link rel="stylesheet" href="../css/brief.css?v=1" />
+  <link rel="stylesheet" href="../css/brief.css?v=2" />
 </head>
 <body class="brief-page">
   <header class="brief-header">
@@ -28,63 +28,198 @@
       <div class="brief-intro">
         <span class="tech-label">SERVICIO 03 // BRANDING INTEGRAL / REBRANDING</span>
         <h1>Brief Profundo de Branding Integral</h1>
-        <p>
-          Base estratégica para construir tu plataforma de marca, identidad verbal, sistema visual
-          completo, Manual de Marca y Brand OS Skill.
-        </p>
+        <p>Base estratégica para construir tu plataforma de marca, identidad verbal, sistema visual y Brand OS Skill.</p>
         <div class="brief-notice">
-          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
-          Siempre abre en blanco para cada nuevo proyecto.
+          Los campos marcados con <span class="req-star">*</span> son obligatorios. Este formulario
+          siempre abre en blanco para cada nuevo proyecto.
         </div>
       </div>
 
-      <form class="brief-form" data-brief-form data-service-name="03. Branding Integral / Rebranding" autocomplete="off">
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="cliente">Tu nombre y cargo *</label>
-            <input id="cliente" name="Nombre y Cargo" type="text" required autocomplete="off" />
+      <form class="brief-form" data-brief-form data-service-name="03. Branding Integral / Rebranding" autocomplete="off" novalidate>
+        <!-- 01. Historia, negocio y contacto -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">01. Historia, negocio y contacto</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q1">1. Nombre exacto de la marca, origen del nombre y si ya cuenta con un eslogan actual.<span class="req-star">*</span></label>
+            <textarea id="q1" name="1. Nombre, origen y eslogan actual" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="marca">Nombre de la empresa / marca *</label>
-            <input id="marca" name="Nombre de la Empresa" type="text" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q2">2. Nombre de contacto y número de WhatsApp.<span class="req-star">*</span></label>
+            <input id="q2" name="2. Nombre de contacto y WhatsApp" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="whatsapp">WhatsApp de contacto *</label>
-            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          <div class="brief-field" data-required="true">
+            <label for="q3">3. Cuenta brevemente la historia de la marca: cómo nació, obstáculos superados y logros obtenidos hasta hoy.<span class="req-star">*</span></label>
+            <textarea id="q3" name="3. Historia de la marca" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="correo">Correo electrónico *</label>
-            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q4">4. ¿A qué se dedica el negocio, qué productos/servicios ofrece y cuál es el más rentable o estrella?<span class="req-star">*</span></label>
+            <textarea id="q4" name="4. Oferta y producto/servicio estrella" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-field">
-          <label for="vision">¿Por qué existe tu empresa y dónde quieres posicionarla en 2 a 3 años? *</label>
-          <textarea id="vision" name="Propósito y Visión" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q5">5. Ubicación (país/ciudad), antigüedad, cantidad de empleados y canales donde ya tiene exposición.<span class="req-star">*</span></label>
+            <textarea id="q5" name="5. Ubicación, antigüedad, empleados y canales" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="competencia">¿Quiénes son tus 3 principales competidores y en qué se diferencian de ti? *</label>
-          <textarea id="competencia" name="Competencia y Territorio" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q6">6. ¿Qué problema comercial o estratégico buscas resolver con este Branding / Rebranding?<span class="req-star">*</span></label>
+            <textarea id="q6" name="6. Problema comercial o estratégico" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
 
-        <div class="brief-field">
-          <label for="publico">Describe a tu comprador ideal (edad, nivel de decisión, objeciones frecuentes) *</label>
-          <textarea id="publico" name="Público Objetivo y Objeciones" required></textarea>
-        </div>
+        <!-- 02. Mercado, cliente ideal y competencia -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">02. Mercado, cliente ideal y competencia</h2>
 
-        <div class="brief-field">
-          <label for="voz">¿Cómo debe hablar tu marca al cliente? (Ej: Directa, cálida, ejecutiva, técnica) *</label>
-          <textarea id="voz" name="Tono y Voz Deseados" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q7">7. ¿Quién es tu cliente ideal? (Quién compra, quién decide, qué problema real le resuelves y qué valora más al elegirte).<span class="req-star">*</span></label>
+            <textarea id="q7" name="7. Cliente ideal y decisión de compra" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="aplicaciones">Puntos de contacto clave donde se aplicará el sistema *</label>
-          <textarea id="aplicaciones" name="Puntos de Contacto" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q8">8. ¿En qué rango de precios compites frente a tu sector?<span class="req-star">*</span></label>
+            <select id="q8" name="8. Rango de precios" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Económico">Económico</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Gama alta o Premium">Gama alta o Premium</option>
+            </select>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q9">9. Menciona a tus 3 competidores directos principales (nombres o Instagram): qué hacen bien, qué hacen mal y cómo te diferencias de ellos.<span class="req-star">*</span></label>
+            <textarea id="q9" name="9. Competidores directos y diferenciación" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q10">10. ¿Cuáles son las debilidades actuales de tu marca o los frenos que hoy te impiden crecer más?<span class="req-star">*</span></label>
+            <textarea id="q10" name="10. Debilidades y frenos actuales" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q11">11. ¿Cuáles son las metas del negocio a corto (6 meses), mediano (1 año) y largo plazo (3 a 5 años)?<span class="req-star">*</span></label>
+            <textarea id="q11" name="11. Metas a corto, mediano y largo plazo" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 03. Personalidad, valores y voz de marca -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">03. Personalidad, valores y voz de marca</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q12">12. ¿Qué valores no negociables rigen tu negocio en el día a día?<span class="req-star">*</span></label>
+            <textarea id="q12" name="12. Valores no negociables" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q13">13. Si tu marca fuera una persona entrando a una reunión, ¿cómo sería psicológicamente, cómo hablaría, cómo se comportaría y cómo vestiría?<span class="req-star">*</span></label>
+            <textarea id="q13" name="13. Marca como persona" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q14">14. ¿Qué sensación debe proyectar tu marca en los primeros 3 segundos? (Máximo 3 palabras clave).<span class="req-star">*</span></label>
+            <input id="q14" name="14. Sensación en los primeros 3 segundos" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q15">15. ¿Cómo debe hablarle tu marca a los clientes (cercana, formal, directa, técnica, audaz) y qué palabras o frases nunca usaría?<span class="req-star">*</span></label>
+            <textarea id="q15" name="15. Tono, voz y palabras prohibidas" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q16">16. ¿Qué cliché, estilo o percepción de tu rubro quieres evitar a toda costa?<span class="req-star">*</span></label>
+            <textarea id="q16" name="16. Clichés o estilos a evitar" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 04. Territorio visual y puntos de contacto -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">04. Territorio visual y puntos de contacto</h2>
+
+          <div class="brief-field" data-required="true" data-required-group="checkbox">
+            <span class="brief-field__legend">17. ¿Dónde vivirá y se aplicará tu marca?<span class="req-star">*</span></span>
+            <div class="brief-options-grid">
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Redes sociales" /> Redes sociales</label>
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Web o catálogo" /> Web o catálogo</label>
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Impresos y papelería" /> Impresos y papelería</label>
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Empaques y etiquetas" /> Empaques y etiquetas</label>
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Fachada, señalética o uniformes" /> Fachada, señalética o uniformes</label>
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Medios de comunicación" /> Medios de comunicación</label>
+              <label class="brief-option"><input type="checkbox" name="17. Puntos de contacto" value="Otro" /> Otro</label>
+            </div>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q18">18. ¿Qué colores dominan en tu competencia y qué colores definitivamente NO quieres usar?<span class="req-star">*</span></label>
+            <textarea id="q18" name="18. Colores competencia y prohibidos" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q19">19. ¿Qué elementos visuales te gustaría considerar y cuáles NO quieres ver en tu marca?<span class="req-star">*</span></label>
+            <textarea id="q19" name="19. Elementos visuales sí y no" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q20">20. Menciona 2 o 3 marcas que admires (visual y estratégicamente) y explica por qué.<span class="req-star">*</span></label>
+            <textarea id="q20" name="20. Marcas admiradas y por qué" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field">
+            <label for="q21_files">21. Referencias visuales <span class="opt-tag">(Opcional)</span></label>
+            <div class="brief-file-box">
+              <small>Sube imágenes de referencia (JPG, PNG, WEBP · máximo 10 MB por archivo).</small>
+              <input id="q21_files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+              <div class="brief-file-list"></div>
+            </div>
+            <textarea id="q21_links" name="21. Referencias visuales (enlaces/perfiles/tableros o aviso WhatsApp)" placeholder="Pega aquí enlaces, perfiles o tableros de ejemplo, o indica si los enviarás por WhatsApp..."></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 05. Solo en caso de Rebranding -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">05. Solo en caso de Rebranding</h2>
+          <p class="brief-section__note">Sección opcional: complétala únicamente si estás transformando una marca existente.</p>
+
+          <div class="brief-field">
+            <label for="q22">22. ¿Por qué decides hacer un rebranding hoy? ¿Cambió tu modelo de negocio, público o propuesta de valor? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q22" name="22. Motivo del rebranding"></textarea>
+          </div>
+
+          <div class="brief-field">
+            <label for="q23">23. ¿Qué elementos actuales (visuales o verbales) funcionan y deben conservarse, y cuáles deben eliminarse? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q23" name="23. Qué conservar y qué eliminar"></textarea>
+          </div>
+
+          <div class="brief-field">
+            <label for="q24">24. ¿Algún dato adicional o restricción importante que debamos conocer? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q24" name="24. Datos adicionales o restricciones"></textarea>
+          </div>
+        </section>
 
         <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
 
@@ -96,6 +231,6 @@
   </main>
 
   <script src="../js/config.example.js" defer></script>
-  <script src="../js/brief.js?v=1" defer></script>
+  <script src="../js/brief.js?v=2" defer></script>
 </body>
 </html>

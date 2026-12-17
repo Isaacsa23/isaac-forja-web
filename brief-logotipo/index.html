@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
   <link rel="stylesheet" href="../css/tokens.css?v=3" />
   <link rel="stylesheet" href="../css/base.css?v=4" />
-  <link rel="stylesheet" href="../css/brief.css?v=1" />
+  <link rel="stylesheet" href="../css/brief.css?v=2" />
 </head>
 <body class="brief-page">
   <header class="brief-header">
@@ -28,73 +28,126 @@
       <div class="brief-intro">
         <span class="tech-label">SERVICIO 01 // DISEÑO DE LOGOTIPO</span>
         <h1>Brief de Diseño de Logotipo</h1>
-        <p>
-          Completa estas preguntas con claridad para desarrollar tus 2 propuestas conceptuales con
-          criterio comercial.
-        </p>
+        <p>Responde con claridad para desarrollar tus 2 propuestas conceptuales.</p>
         <div class="brief-notice">
-          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
-          Siempre abre en blanco para cada nuevo proyecto.
+          Los campos marcados con <span class="req-star">*</span> son obligatorios. Este formulario
+          siempre abre en blanco para cada nuevo proyecto.
         </div>
       </div>
 
-      <form class="brief-form" data-brief-form data-service-name="01. Diseño de Logotipo" autocomplete="off">
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="cliente">Tu nombre y apellido *</label>
-            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+      <form class="brief-form" data-brief-form data-service-name="01. Diseño de Logotipo" autocomplete="off" novalidate>
+        <!-- 01. Datos básicos y contacto -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">01. Datos básicos y contacto</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q1">1. Nombre exacto de la marca (tal como debe leerse en el logotipo) y origen breve del nombre.<span class="req-star">*</span></label>
+            <textarea id="q1" name="1. Nombre exacto de la marca y origen" required autocomplete="off"></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="marca">Nombre exacto para el logotipo *</label>
-            <input id="marca" name="Nombre de la Marca" type="text" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q2">2. Nombre de contacto y número de WhatsApp.<span class="req-star">*</span></label>
+            <input id="q2" name="2. Nombre de contacto y WhatsApp" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="whatsapp">WhatsApp de contacto *</label>
-            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          <div class="brief-field" data-required="true">
+            <label for="q3">3. ¿A qué se dedica el negocio y cuál es tu producto o servicio principal?<span class="req-star">*</span></label>
+            <textarea id="q3" name="3. Actividad y producto o servicio principal" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="correo">Correo electrónico *</label>
-            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q4">4. Ubicación y antigüedad del negocio.<span class="req-star">*</span></label>
+            <input id="q4" name="4. Ubicación y antigüedad del negocio" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-        </div>
+        </section>
 
-        <div class="brief-field">
-          <label for="eslogan">¿Llevará eslogan o texto secundario? (Opcional)</label>
-          <input id="eslogan" name="Eslogan" type="text" autocomplete="off" />
-        </div>
+        <!-- 02. Enfoque y diferenciación -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">02. Enfoque y diferenciación</h2>
 
-        <div class="brief-field">
-          <label for="negocio">¿A qué se dedica tu negocio y qué vende exactamente? *</label>
-          <textarea id="negocio" name="Actividad del Negocio" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q5">5. Menciona a tus 3 competidores directos (nombres o cuentas de Instagram) y qué te diferencia de ellos.<span class="req-star">*</span></label>
+            <textarea id="q5" name="5. Competidores directos y diferenciación" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="publico">¿Quién es tu cliente ideal y qué valora al comprarte? *</label>
-          <textarea id="publico" name="Cliente Ideal" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q6">6. ¿Qué sensación debe proyectar tu logotipo en los primeros 3 segundos? (Máximo 3 palabras clave: ej. solidez, cercanía, elegancia, agilidad).<span class="req-star">*</span></label>
+            <input id="q6" name="6. Sensación en los primeros 3 segundos" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="uso">¿Dónde usarás más el logotipo al inicio? *</label>
-          <select id="uso" name="Uso Principal" required>
-            <option value="">Selecciona una opción</option>
-            <option value="Principalmente digital (Redes sociales y WhatsApp)">Principalmente digital (Redes sociales y WhatsApp)</option>
-            <option value="Principalmente físico (Uniformes, papelería, agenda)">Principalmente físico (Uniformes, papelería, agenda)</option>
-            <option value="Uso mixto (Digital + Uniformes y papelería)">Uso mixto (Digital + Uniformes y papelería)</option>
-          </select>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q7">7. ¿Cómo deseas que sea recordada tu marca principalmente?<span class="req-star">*</span></label>
+            <select id="q7" name="7. Cómo desea ser recordada la marca" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Nombre">Nombre</option>
+              <option value="Símbolo o ícono">Símbolo o ícono</option>
+              <option value="Ambos">Ambos</option>
+            </select>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
 
-        <div class="brief-field">
-          <label for="personalidad">¿Qué 3 palabras describen la personalidad que quieres proyectar? *</label>
-          <input id="personalidad" name="Personalidad de Marca" type="text" placeholder="Ej: Seria, cercana, confiable" required autocomplete="off" />
-        </div>
+        <!-- 03. Territorio visual del logotipo -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">03. Territorio visual del logotipo</h2>
 
-        <div class="brief-field">
-          <label for="referencias">Colores o estilos que prefieres (o que deseas evitar) *</label>
-          <textarea id="referencias" name="Preferencias y Restricciones" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q8">8. ¿Qué estilo visual prefieres para tu logotipo? (Ej.: minimalista, moderno, clásico, industrial, geométrico).<span class="req-star">*</span></label>
+            <input id="q8" name="8. Estilo visual preferido" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q9">9. ¿Qué elementos visuales (símbolos, formas o ideas) te gustaría considerar y cuáles definitivamente NO quieres ver?<span class="req-star">*</span></label>
+            <textarea id="q9" name="9. Elementos visuales sí y no" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q10">10. ¿Qué colores definitivamente NO prefieres usar?<span class="req-star">*</span></label>
+            <input id="q10" name="10. Colores que NO prefiere usar" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q11">11. Menciona 2 o 3 marcas cuyo logotipo admires y explica brevemente por qué.<span class="req-star">*</span></label>
+            <textarea id="q11" name="11. Marcas admiradas y por qué" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field">
+            <label for="q12_files">12. Referencias visuales <span class="opt-tag">(Opcional)</span></label>
+            <div class="brief-file-box">
+              <small>Sube imágenes de referencia (JPG, PNG, WEBP · máximo 10 MB por archivo).</small>
+              <input id="q12_files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+              <div class="brief-file-list"></div>
+            </div>
+            <textarea id="q12_links" name="12. Referencias visuales (enlaces o aviso WhatsApp)" placeholder="Pega aquí enlaces/perfiles de ejemplo o indica si enviarás las imágenes por WhatsApp..."></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 04. Solo si ya tienes un logotipo actual -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">04. Solo si ya tienes un logotipo actual</h2>
+          <p class="brief-section__note">Sección opcional: complétala únicamente si ya cuentas con un logotipo previo.</p>
+
+          <div class="brief-field">
+            <label for="q13">13. ¿Por qué decides cambiarlo hoy? ¿Qué te gusta y qué no te gusta de tu logo actual? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q13" name="13. Motivo de cambio del logo actual"></textarea>
+          </div>
+
+          <div class="brief-field">
+            <label for="q14">14. ¿Algún dato adicional que debamos saber antes de empezar? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q14" name="14. Datos adicionales"></textarea>
+          </div>
+        </section>
 
         <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
 
@@ -106,6 +159,6 @@
   </main>
 
   <script src="../js/config.example.js" defer></script>
-  <script src="../js/brief.js?v=1" defer></script>
+  <script src="../js/brief.js?v=2" defer></script>
 </body>
 </html>

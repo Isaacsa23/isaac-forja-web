@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Brief Privado — Sistema Visual para Redes | ISAAC FORJA</title>
+  <title>Brief Privado — Estrategia + Sistema Visual para Redes | ISAAC FORJA</title>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
   <link rel="stylesheet" href="../css/tokens.css?v=3" />
   <link rel="stylesheet" href="../css/base.css?v=4" />
-  <link rel="stylesheet" href="../css/brief.css?v=1" />
+  <link rel="stylesheet" href="../css/brief.css?v=2" />
 </head>
 <body class="brief-page">
   <header class="brief-header">
@@ -26,65 +26,127 @@
   <main class="brief-main">
     <div class="brief-container">
       <div class="brief-intro">
-        <span class="tech-label">SERVICIO 04 // ESTRATEGIA + SISTEMA VISUAL PARA REDES</span>
-        <h1>Brief de Sistema Visual para Redes</h1>
-        <p>
-          Define tus objetivos comerciales, líneas de contenido y modalidad de entrega para armar tu
-          lote cerrado sin gestión mensual.
-        </p>
+        <span class="tech-label">SERVICIO 04 // ESTRATEGIA + SISTEMA VISUAL PARA REDES SOCIALES</span>
+        <h1>Brief de Estrategia y Sistema Visual para Redes</h1>
+        <p>Define tus canales, objetivo comercial y materiales para producir tu lote cerrado.</p>
         <div class="brief-notice">
-          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
-          Siempre abre en blanco para cada nuevo proyecto.
+          Los campos marcados con <span class="req-star">*</span> son obligatorios. Este formulario
+          siempre abre en blanco para cada nuevo proyecto.
         </div>
       </div>
 
-      <form class="brief-form" data-brief-form data-service-name="04. Estrategia + Sistema Visual para Redes" autocomplete="off">
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="cliente">Tu nombre y apellido *</label>
-            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+      <form class="brief-form" data-brief-form data-service-name="04. Estrategia + Sistema Visual para Redes Sociales" autocomplete="off" novalidate>
+        <!-- 01. Datos de la cuenta y contacto -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">01. Datos de la cuenta y contacto</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q1">1. Nombre de la marca y enlaces a sus perfiles actuales (Instagram, TikTok, Facebook, LinkedIn).<span class="req-star">*</span></label>
+            <textarea id="q1" name="1. Nombre de la marca y perfiles" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="usuario">Usuario de Instagram / TikTok / LinkedIn *</label>
-            <input id="usuario" name="Perfiles de Redes" type="text" placeholder="Ej: @tumarca" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q2">2. Nombre de contacto y número de WhatsApp.<span class="req-star">*</span></label>
+            <input id="q2" name="2. Nombre de contacto y WhatsApp" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="whatsapp">WhatsApp de contacto *</label>
-            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          <div class="brief-field" data-required="true">
+            <label for="q3">3. ¿A qué se dedica el negocio y qué productos o servicios quieres impulsar prioritariamente en este lote?<span class="req-star">*</span></label>
+            <textarea id="q3" name="3. Negocio y productos/servicios a impulsar" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="correo">Correo electrónico *</label>
-            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+        </section>
+
+        <!-- 02. Objetivo comercial y audiencia -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">02. Objetivo comercial y audiencia</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q4">4. ¿Cuál es el objetivo principal de este lote de contenido?<span class="req-star">*</span></label>
+            <select id="q4" name="4. Objetivo principal del lote" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Atraer mensajes a WhatsApp">Atraer mensajes a WhatsApp</option>
+              <option value="Vender un producto específico">Vender un producto específico</option>
+              <option value="Posicionar autoridad">Posicionar autoridad</option>
+              <option value="Lanzamiento o promoción">Lanzamiento o promoción</option>
+            </select>
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-field">
-          <label for="modalidad">Modalidad acordada para el lote *</label>
-          <select id="modalidad" name="Modalidad de Entrega" required>
-            <option value="">Selecciona una opción</option>
-            <option value="Modalidad A: Piezas cerradas listas para publicar">Modalidad A: Piezas cerradas listas para publicar</option>
-            <option value="Modalidad B: Piezas base + Prompt Maestro con IA">Modalidad B: Piezas base + Prompt Maestro con IA</option>
-            <option value="Modalidad C: Archivos editables madre">Modalidad C: Archivos editables madre</option>
-          </select>
-        </div>
+          <div class="brief-field">
+            <label for="q5">5. ¿Quién es el cliente ideal que quieres atraer con estas publicaciones y qué dudas o objeciones repite antes de comprar? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q5" name="5. Cliente ideal y objeciones"></textarea>
+          </div>
 
-        <div class="brief-field">
-          <label for="oferta">¿Qué productos o servicios estrella quieres impulsar en este lote? *</label>
-          <textarea id="oferta" name="Productos o Servicios Estrella" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q6">6. Menciona 2 o 3 cuentas de tu competencia en redes y qué ves que les funciona o les falla.<span class="req-star">*</span></label>
+            <textarea id="q6" name="6. Competencia en redes" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
 
-        <div class="brief-field">
-          <label for="dudas">¿Cuáles son las 3 preguntas o dudas más frecuentes de tus clientes por DM? *</label>
-          <textarea id="dudas" name="Preguntas Frecuentes de Clientes" required></textarea>
-        </div>
+        <!-- 03. Identidad y materiales disponibles -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">03. Identidad y materiales disponibles</h2>
 
-        <div class="brief-field">
-          <label for="insumos">¿Con qué fotos o material propio cuentas ya? (Enlace de Drive o descripción) *</label>
-          <textarea id="insumos" name="Material Disponible" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true" data-required-group="radio">
+            <span class="brief-field__legend">7. ¿Tu marca ya cuenta con Manual de Marca?<span class="req-star">*</span></span>
+            <div class="brief-options-grid">
+              <label class="brief-option"><input type="radio" name="¿Tu marca ya cuenta con Manual de Marca?" value="Sí" /> Sí</label>
+              <label class="brief-option"><input type="radio" name="¿Tu marca ya cuenta con Manual de Marca?" value="No" /> No</label>
+            </div>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div id="redes-conditional-brand" class="brief-conditional" hidden>
+            <div class="brief-field" data-required="true">
+              <label for="q8">8. ¿Ya cuentas con logotipo oficial, paleta de colores y tipografías definidas? (Indica si los enviarás por correo/WhatsApp).<span class="req-star">*</span></label>
+              <textarea id="q8" name="8. Logotipo, paleta y tipografías" required></textarea>
+              <span class="brief-field__error"></span>
+            </div>
+
+            <div class="brief-field" data-required="true">
+              <label for="q9">9. ¿Qué estilo visual quieres proyectar en tu feed y qué estilos o clichés quieres evitar a toda costa?<span class="req-star">*</span></label>
+              <textarea id="q9" name="9. Estilo visual del feed y clichés a evitar" required></textarea>
+              <span class="brief-field__error"></span>
+            </div>
+
+            <div class="brief-field" data-required="true">
+              <label for="q10">10. Menciona 2 o 3 cuentas de Instagram/redes que admires visualmente y explica por qué.<span class="req-star">*</span></label>
+              <textarea id="q10" name="10. Cuentas admiradas visualmente" required></textarea>
+              <span class="brief-field__error"></span>
+            </div>
+          </div>
+
+          <div class="brief-field" data-required="true" data-required-group="checkbox">
+            <span class="brief-field__legend">11. ¿Con qué material visual cuentas hoy para trabajar?<span class="req-star">*</span></span>
+            <div class="brief-options-grid">
+              <label class="brief-option"><input type="checkbox" name="11. Material visual disponible" value="Fotos propias de productos" /> Fotos propias de productos</label>
+              <label class="brief-option"><input type="checkbox" name="11. Material visual disponible" value="Fotos del local o equipo" /> Fotos del local o equipo</label>
+              <label class="brief-option"><input type="checkbox" name="11. Material visual disponible" value="Banco de imágenes" /> Banco de imágenes</label>
+              <label class="brief-option"><input type="checkbox" name="11. Material visual disponible" value="Ninguno (acordar envío posterior)" /> Ninguno — especificar y acordar envío posterior</label>
+            </div>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 04. Modalidad y detalles operativos -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">04. Modalidad y detalles operativos</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q12">12. ¿Hay promociones, precios, fechas clave o llamados a la acción (WhatsApp, dirección, horarios) que deban aparecer en las piezas?<span class="req-star">*</span></label>
+            <textarea id="q12" name="12. Promociones, precios y llamados a la acción" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field">
+            <label for="q13">13. ¿Algún dato adicional o restricción de marca que debamos tomar en cuenta? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q13" name="13. Datos adicionales o restricciones"></textarea>
+          </div>
+        </section>
 
         <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
 
@@ -96,6 +158,6 @@
   </main>
 
   <script src="../js/config.example.js" defer></script>
-  <script src="../js/brief.js?v=1" defer></script>
+  <script src="../js/brief.js?v=2" defer></script>
 </body>
 </html>

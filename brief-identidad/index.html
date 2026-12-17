@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Brief Privado — Identidad Visual | ISAAC FORJA</title>
+  <title>Brief Privado — Identidad Visual / Refrescamiento Visual | ISAAC FORJA</title>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
   <link rel="stylesheet" href="../css/tokens.css?v=3" />
   <link rel="stylesheet" href="../css/base.css?v=4" />
-  <link rel="stylesheet" href="../css/brief.css?v=1" />
+  <link rel="stylesheet" href="../css/brief.css?v=2" />
 </head>
 <body class="brief-page">
   <header class="brief-header">
@@ -28,67 +28,185 @@
       <div class="brief-intro">
         <span class="tech-label">SERVICIO 02 // IDENTIDAD VISUAL / REFRESCAMIENTO VISUAL</span>
         <h1>Brief de Identidad Visual</h1>
-        <p>
-          Ayúdanos a entender tus puntos de contacto físicos y digitales para definir tu Moodboard,
-          sistema gráfico y Manual de Marca.
-        </p>
+        <p>Base completa para definir tu dirección visual, sistema gráfico y Manual de Marca.</p>
         <div class="brief-notice">
-          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
-          Siempre abre en blanco para cada nuevo proyecto.
+          Los campos marcados con <span class="req-star">*</span> son obligatorios. Este formulario
+          siempre abre en blanco para cada nuevo proyecto.
         </div>
       </div>
 
-      <form class="brief-form" data-brief-form data-service-name="02. Identidad Visual / Refrescamiento Visual" autocomplete="off">
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="cliente">Tu nombre y apellido *</label>
-            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+      <form class="brief-form" data-brief-form data-service-name="02. Identidad Visual / Refrescamiento Visual" autocomplete="off" novalidate>
+        <!-- 01. Datos del negocio y contacto -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">01. Datos del negocio y contacto</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q1">1. Nombre exacto de la marca (incluyendo eslogan o bajada, si ya tienes uno) y origen del nombre.<span class="req-star">*</span></label>
+            <textarea id="q1" name="1. Nombre exacto, eslogan y origen" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="marca">Nombre de la empresa o marca *</label>
-            <input id="marca" name="Nombre de la Marca" type="text" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q2">2. Nombre de contacto y número de WhatsApp.<span class="req-star">*</span></label>
+            <input id="q2" name="2. Nombre de contacto y WhatsApp" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="whatsapp">WhatsApp de contacto *</label>
-            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          <div class="brief-field" data-required="true">
+            <label for="q3">3. ¿A qué se dedica el negocio y cuál es su producto o servicio estrella?<span class="req-star">*</span></label>
+            <textarea id="q3" name="3. Actividad y producto o servicio estrella" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="correo">Correo electrónico *</label>
-            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q4">4. Ubicación, antigüedad y tamaño actual del equipo.<span class="req-star">*</span></label>
+            <input id="q4" name="4. Ubicación, antigüedad y equipo" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-field">
-          <label for="tipo">Tipo de proyecto definido en el diagnóstico *</label>
-          <select id="tipo" name="Modalidad" required>
-            <option value="">Selecciona una opción</option>
-            <option value="Identidad Visual desde cero">Identidad Visual desde cero</option>
-            <option value="Refrescamiento Visual (actualizar imagen actual)">Refrescamiento Visual (actualizar imagen actual)</option>
-          </select>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q5">5. ¿Qué problema comercial concreto esperas resolver con esta nueva identidad visual?<span class="req-star">*</span></label>
+            <textarea id="q5" name="5. Problema comercial a resolver" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
 
-        <div class="brief-field">
-          <label for="negocio">¿Qué productos o servicios vendes y cómo compra tu cliente hoy? *</label>
-          <textarea id="negocio" name="Modelo de Negocio" required></textarea>
-        </div>
+        <!-- 02. Mercado, cliente y competencia -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">02. Mercado, cliente y competencia</h2>
 
-        <div class="brief-field">
-          <label for="fugas">¿Qué sientes que hoy frena la confianza de tus clientes en tu imagen? *</label>
-          <textarea id="fugas" name="Puntos de Fuga Actuales" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q6">6. ¿Quién es tu cliente ideal y qué problema real le resuelves?<span class="req-star">*</span></label>
+            <textarea id="q6" name="6. Cliente ideal y problema que resuelve" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="materiales">¿En qué materiales físicos y digitales se aplicará el sistema? *</label>
-          <textarea id="materiales" name="Materiales Acordados" placeholder="Ej: Redes sociales, etiquetas, uniformes, papelería, catálogo..." required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q7">7. ¿En qué rango de precios compite tu negocio?<span class="req-star">*</span></label>
+            <select id="q7" name="7. Rango de precios" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Económico">Económico</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Gama alta o Premium">Gama alta o Premium</option>
+            </select>
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="referencias">Marcas de referencia que admiras (y cosas que no quieres ver) *</label>
-          <textarea id="referencias" name="Referencias Visuales" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q8">8. Menciona a tus 3 competidores directos principales (nombres o Instagram), qué hacen bien y qué hacen mal.<span class="req-star">*</span></label>
+            <textarea id="q8" name="8. Competidores directos, aciertos y fallos" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q9">9. ¿Qué diferencia realmente a tu negocio de esa competencia?<span class="req-star">*</span></label>
+            <textarea id="q9" name="9. Diferenciador real" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q10">10. ¿Cuáles son las metas del negocio para los próximos 6 a 12 meses?<span class="req-star">*</span></label>
+            <textarea id="q10" name="10. Metas a 6-12 meses" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 03. Personalidad y percepción -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">03. Personalidad y percepción</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q11">11. ¿Qué valores no negociables rigen tu negocio en el día a día y cómo se notan en el trato al cliente?<span class="req-star">*</span></label>
+            <textarea id="q11" name="11. Valores no negociables" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q12">12. Si tu marca fuera una persona entrando a una reunión, ¿cómo se comportaría, cómo hablaría y cómo vestiría?<span class="req-star">*</span></label>
+            <textarea id="q12" name="12. Personalidad de la marca como persona" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q13">13. ¿Qué sensación debe proyectar tu marca en los primeros 3 segundos ante un cliente nuevo? (Máximo 3 palabras clave).<span class="req-star">*</span></label>
+            <input id="q13" name="13. Sensación en los primeros 3 segundos" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q14">14. ¿Qué cliché, estilo o percepción de tu rubro quieres evitar a toda costa?<span class="req-star">*</span></label>
+            <textarea id="q14" name="14. Clichés o estilos a evitar" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 04. Territorio visual y aplicaciones -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">04. Territorio visual y aplicaciones</h2>
+
+          <div class="brief-field" data-required="true" data-required-group="checkbox">
+            <span class="brief-field__legend">15. ¿Dónde vivirá y se aplicará tu marca?<span class="req-star">*</span></span>
+            <div class="brief-options-grid">
+              <label class="brief-option"><input type="checkbox" name="15. Dónde se aplicará la marca" value="Redes sociales" /> Redes sociales</label>
+              <label class="brief-option"><input type="checkbox" name="15. Dónde se aplicará la marca" value="Web o catálogo" /> Web o catálogo</label>
+              <label class="brief-option"><input type="checkbox" name="15. Dónde se aplicará la marca" value="Impresos y papelería" /> Impresos y papelería</label>
+              <label class="brief-option"><input type="checkbox" name="15. Dónde se aplicará la marca" value="Empaques y etiquetas" /> Empaques y etiquetas</label>
+              <label class="brief-option"><input type="checkbox" name="15. Dónde se aplicará la marca" value="Fachada, señalética o uniformes" /> Fachada, señalética o uniformes</label>
+              <label class="brief-option"><input type="checkbox" name="15. Dónde se aplicará la marca" value="Otro" /> Otro</label>
+            </div>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q16">16. ¿Qué colores dominan hoy en tu competencia, cuáles te gustaría explorar y cuáles definitivamente NO quieres usar?<span class="req-star">*</span></label>
+            <textarea id="q16" name="16. Colores competencia, explorar y evitar" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q17">17. ¿Qué elementos visuales (símbolos, estilos gráficos, ilustraciones) te gustaría incluir y cuáles NO quieres ver?<span class="req-star">*</span></label>
+            <textarea id="q17" name="17. Elementos visuales sí y no" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q18">18. Menciona 2 o 3 marcas (de tu sector o de otro) cuya imagen admires y explica por qué.<span class="req-star">*</span></label>
+            <textarea id="q18" name="18. Marcas admiradas y por qué" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field">
+            <label for="q19_files">19. Referencias visuales <span class="opt-tag">(Opcional)</span></label>
+            <div class="brief-file-box">
+              <small>Sube imágenes de referencia (JPG, PNG, WEBP · máximo 10 MB por archivo).</small>
+              <input id="q19_files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+              <div class="brief-file-list"></div>
+            </div>
+            <textarea id="q19_links" name="19. Referencias visuales (enlaces/tableros o aviso WhatsApp)" placeholder="Pega aquí enlaces, tableros de Pinterest o indica si las enviarás por WhatsApp..."></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 05. Solo en caso de Refrescamiento Visual / Rediseño -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">05. Solo en caso de Refrescamiento Visual / Rediseño</h2>
+          <p class="brief-section__note">Sección opcional: complétala únicamente si ya cuentas con una imagen previa.</p>
+
+          <div class="brief-field">
+            <label for="q20">20. ¿Por qué decides actualizar tu imagen hoy? ¿La marca ha crecido o cambiado en algún sentido? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q20" name="20. Motivo de actualización de imagen"></textarea>
+          </div>
+
+          <div class="brief-field">
+            <label for="q21">21. ¿Qué elementos actuales sientes que aún funcionan y cuáles definitivamente hay que eliminar? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q21" name="21. Elementos a conservar vs eliminar"></textarea>
+          </div>
+
+          <div class="brief-field">
+            <label for="q22">22. ¿Hay algún dato adicional o restricción técnica que debamos saber antes de investigar? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q22" name="22. Datos adicionales o restricciones"></textarea>
+          </div>
+        </section>
 
         <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
 
@@ -100,6 +218,6 @@
   </main>
 
   <script src="../js/config.example.js" defer></script>
-  <script src="../js/brief.js?v=1" defer></script>
+  <script src="../js/brief.js?v=2" defer></script>
 </body>
 </html>

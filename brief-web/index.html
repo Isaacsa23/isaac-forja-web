@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
   <link rel="stylesheet" href="../css/tokens.css?v=3" />
   <link rel="stylesheet" href="../css/base.css?v=4" />
-  <link rel="stylesheet" href="../css/brief.css?v=1" />
+  <link rel="stylesheet" href="../css/brief.css?v=2" />
 </head>
 <body class="brief-page">
   <header class="brief-header">
@@ -27,64 +27,115 @@
     <div class="brief-container">
       <div class="brief-intro">
         <span class="tech-label">SERVICIO 05 // ACTIVOS WEB DE CONVERSIÓN</span>
-        <h1>Brief de Activo Web de Conversión</h1>
-        <p>
-          Recopilamos la información clave para diseñar y construir tu página rápida, pensada para
-          celular y enfocada en llevar clientes directo a tu WhatsApp.
-        </p>
+        <h1>Brief de Activos Web de Conversión</h1>
+        <p>Recopilamos lo necesario para construir tu página rápida, móvil-first y enfocada en WhatsApp.</p>
         <div class="brief-notice">
-          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
-          Siempre abre en blanco para cada nuevo proyecto.
+          Los campos marcados con <span class="req-star">*</span> son obligatorios. Este formulario
+          siempre abre en blanco para cada nuevo proyecto.
         </div>
       </div>
 
-      <form class="brief-form" data-brief-form data-service-name="05. Activos Web de Conversión" autocomplete="off">
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="cliente">Tu nombre y apellido *</label>
-            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+      <form class="brief-form" data-brief-form data-service-name="05. Activos Web de Conversión" autocomplete="off" novalidate>
+        <!-- 01. Datos del negocio y contacto -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">01. Datos del negocio y contacto</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q1">1. Nombre de la marca, nombre de contacto y número de WhatsApp.<span class="req-star">*</span></label>
+            <input id="q1" name="1. Marca, contacto y WhatsApp" type="text" required autocomplete="off" />
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="marca">Nombre de la empresa o marca *</label>
-            <input id="marca" name="Nombre de la Marca" type="text" required autocomplete="off" />
+
+          <div class="brief-field" data-required="true">
+            <label for="q2">2. ¿A qué se dedica el negocio y cuál es su ubicación / sedes?<span class="req-star">*</span></label>
+            <textarea id="q2" name="2. Actividad y ubicación/sedes" required></textarea>
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-grid-2">
-          <div class="brief-field">
-            <label for="whatsapp">Número de WhatsApp donde llegarán los clientes *</label>
-            <input id="whatsapp" name="WhatsApp de Conversión" type="tel" required autocomplete="off" />
+          <div class="brief-field" data-required="true">
+            <label for="q3">3. ¿Qué tipo de activo web contrataste?<span class="req-star">*</span></label>
+            <select id="q3" name="3. Tipo de activo web" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Hub de Enlaces">Hub de Enlaces</option>
+              <option value="Landing Page de Captación">Landing Page de Captación</option>
+              <option value="Catálogo Digital B2B o Web Corporativa">Catálogo Digital B2B o Web Corporativa</option>
+            </select>
+            <span class="brief-field__error"></span>
           </div>
-          <div class="brief-field">
-            <label for="correo">Correo electrónico *</label>
-            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+        </section>
+
+        <!-- 02. Objetivo y conversión -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">02. Objetivo y conversión</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q4">4. ¿Cuál es la acción principal que debe hacer el visitante al entrar a tu página?<span class="req-star">*</span></label>
+            <select id="q4" name="4. Acción principal del visitante" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Escribir a WhatsApp">Escribir a WhatsApp</option>
+              <option value="Ver catálogo y cotizar un producto">Ver catálogo y cotizar un producto</option>
+              <option value="Elegir sede">Elegir sede</option>
+              <option value="Agendar cita">Agendar cita</option>
+            </select>
+            <span class="brief-field__error"></span>
           </div>
-        </div>
 
-        <div class="brief-field">
-          <label for="nivel">Nivel de activo web acordado *</label>
-          <select id="nivel" name="Nivel Web" required>
-            <option value="">Selecciona una opción</option>
-            <option value="Nivel A: Hub Digital / Link de Conversión">Nivel A: Hub Digital / Link de Conversión</option>
-            <option value="Nivel B: Landing Page de Captación para anuncios">Nivel B: Landing Page de Captación para anuncios</option>
-            <option value="Nivel C: Catálogo Digital B2B / Web Corporativa">Nivel C: Catálogo Digital B2B / Web Corporativa</option>
-          </select>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q5">5. Número(s) de WhatsApp exactos y enlaces (Instagram, Google Maps, correo, etc.) a los que deben dirigir los botones.<span class="req-star">*</span></label>
+            <textarea id="q5" name="5. WhatsApp y enlaces de destino" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
 
-        <div class="brief-field">
-          <label for="objetivo">¿Cuál es la acción principal que debe hacer el visitante al entrar? *</label>
-          <textarea id="objetivo" name="Objetivo Principal" placeholder="Ej: Pedir cotización por WhatsApp, descargar catálogo, agendar llamada..." required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q6">6. ¿Quién es tu cliente ideal y qué información necesita ver en los primeros 3 segundos para confiar y escribirte?<span class="req-star">*</span></label>
+            <textarea id="q6" name="6. Cliente ideal y mensaje en 3 segundos" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
 
-        <div class="brief-field">
-          <label for="secciones">Servicios, productos o secciones que deben aparecer sí o sí *</label>
-          <textarea id="secciones" name="Secciones y Productos" required></textarea>
-        </div>
+        <!-- 03. Contenidos y estructura -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">03. Contenidos y estructura</h2>
 
-        <div class="brief-field">
-          <label for="dominio">¿Ya cuentas con dominio propio o enlaces de redes para conectar? *</label>
-          <textarea id="dominio" name="Dominio y Enlaces" required></textarea>
-        </div>
+          <div class="brief-field" data-required="true">
+            <label for="q7">7. ¿Qué productos, servicios o categorías deben aparecer en la página? (Indica si ya tienes lista de precios, fichas técnicas o fotos listas para enviar).<span class="req-star">*</span></label>
+            <textarea id="q7" name="7. Productos, servicios y material disponible" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field">
+            <label for="q8">8. ¿Tienes testimonios de clientes, logos de empresas con las que has trabajado o cifras de respaldo para incluir? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q8" name="8. Testimonios, logos o cifras"></textarea>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q9">9. ¿Ya cuentas con logotipo oficial, paleta de colores y tipografías? (Indica si los enviarás por correo/WhatsApp).<span class="req-star">*</span></label>
+            <textarea id="q9" name="9. Logotipo, paleta y tipografías" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+        </section>
+
+        <!-- 04. Referencias y datos técnicos básicos -->
+        <section class="brief-section">
+          <h2 class="brief-section__title">04. Referencias y datos técnicos básicos</h2>
+
+          <div class="brief-field" data-required="true">
+            <label for="q10">10. Menciona 2 o 3 páginas web (de tu sector o de otro) que te gusten por cómo se ven o cómo funcionan, y explica por qué.<span class="req-star">*</span></label>
+            <textarea id="q10" name="10. Páginas web de referencia" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field" data-required="true">
+            <label for="q11">11. ¿Ya compraste un nombre de dominio propio (ej. www.tunegocio.com) o necesitas orientación para adquirirlo?<span class="req-star">*</span></label>
+            <textarea id="q11" name="11. Estado del dominio propio" required></textarea>
+            <span class="brief-field__error"></span>
+          </div>
+
+          <div class="brief-field">
+            <label for="q12">12. ¿Hay algún dato adicional, horario, condición de envío o detalle clave que deba aparecer en la página? <span class="opt-tag">(Opcional)</span></label>
+            <textarea id="q12" name="12. Datos adicionales y condiciones"></textarea>
+          </div>
+        </section>
 
         <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
 
@@ -96,6 +147,6 @@
   </main>
 
   <script src="../js/config.example.js" defer></script>
-  <script src="../js/brief.js?v=1" defer></script>
+  <script src="../js/brief.js?v=2" defer></script>
 </body>
 </html>
