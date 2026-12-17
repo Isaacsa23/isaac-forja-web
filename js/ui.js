@@ -204,6 +204,24 @@
     });
   }
 
+  function initRoadmaps() {
+    var toggles = document.querySelectorAll(".roadmap-toggle");
+    if (!toggles.length) return;
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var isExpanded = btn.getAttribute("aria-expanded") === "true";
+        var targetId = btn.getAttribute("aria-controls");
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+
+        btn.setAttribute("aria-expanded", String(!isExpanded));
+        panel.hidden = isExpanded;
+        btn.classList.toggle("is-open", !isExpanded);
+      });
+    });
+  }
+
   window.ISAAC_FORJA = window.ISAAC_FORJA || {};
   window.ISAAC_FORJA.initUI = function () {
     initNavigation();
@@ -211,5 +229,6 @@
     initCurrentYear();
     initSheetLightbox();
     initMotionCards();
+    initRoadmaps();
   };
 })();

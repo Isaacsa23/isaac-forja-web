@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Brief Privado — Identidad Visual | ISAAC FORJA</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="stylesheet" href="../css/tokens.css?v=3" />
+  <link rel="stylesheet" href="../css/base.css?v=4" />
+  <link rel="stylesheet" href="../css/brief.css?v=1" />
+</head>
+<body class="brief-page">
+  <header class="brief-header">
+    <div class="container brief-header__inner">
+      <a href="../" aria-label="ISAAC FORJA">
+        <img src="../assets/img/logo-horizontal-dark.png" alt="ISAAC FORJA" width="144" height="31" />
+      </a>
+      <span class="brief-header__badge">BRIEF PRIVADO // 02</span>
+    </div>
+  </header>
+
+  <main class="brief-main">
+    <div class="brief-container">
+      <div class="brief-intro">
+        <span class="tech-label">SERVICIO 02 // IDENTIDAD VISUAL / REFRESCAMIENTO VISUAL</span>
+        <h1>Brief de Identidad Visual</h1>
+        <p>
+          Ayúdanos a entender tus puntos de contacto físicos y digitales para definir tu Moodboard,
+          sistema gráfico y Manual de Marca.
+        </p>
+        <div class="brief-notice">
+          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
+          Siempre abre en blanco para cada nuevo proyecto.
+        </div>
+      </div>
+
+      <form class="brief-form" data-brief-form data-service-name="02. Identidad Visual / Refrescamiento Visual" autocomplete="off">
+        <div class="brief-grid-2">
+          <div class="brief-field">
+            <label for="cliente">Tu nombre y apellido *</label>
+            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+          </div>
+          <div class="brief-field">
+            <label for="marca">Nombre de la empresa o marca *</label>
+            <input id="marca" name="Nombre de la Marca" type="text" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="brief-grid-2">
+          <div class="brief-field">
+            <label for="whatsapp">WhatsApp de contacto *</label>
+            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          </div>
+          <div class="brief-field">
+            <label for="correo">Correo electrónico *</label>
+            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label for="tipo">Tipo de proyecto definido en el diagnóstico *</label>
+          <select id="tipo" name="Modalidad" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Identidad Visual desde cero">Identidad Visual desde cero</option>
+            <option value="Refrescamiento Visual (actualizar imagen actual)">Refrescamiento Visual (actualizar imagen actual)</option>
+          </select>
+        </div>
+
+        <div class="brief-field">
+          <label for="negocio">¿Qué productos o servicios vendes y cómo compra tu cliente hoy? *</label>
+          <textarea id="negocio" name="Modelo de Negocio" required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="fugas">¿Qué sientes que hoy frena la confianza de tus clientes en tu imagen? *</label>
+          <textarea id="fugas" name="Puntos de Fuga Actuales" required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="materiales">¿En qué materiales físicos y digitales se aplicará el sistema? *</label>
+          <textarea id="materiales" name="Materiales Acordados" placeholder="Ej: Redes sociales, etiquetas, uniformes, papelería, catálogo..." required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="referencias">Marcas de referencia que admiras (y cosas que no quieres ver) *</label>
+          <textarea id="referencias" name="Referencias Visuales" required></textarea>
+        </div>
+
+        <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
+
+        <div class="brief-actions">
+          <button type="submit" class="btn btn--primary">Enviar Brief al Estudio →</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/config.example.js" defer></script>
+  <script src="../js/brief.js?v=1" defer></script>
+</body>
+</html>

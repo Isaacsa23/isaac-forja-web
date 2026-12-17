@@ -616,6 +616,230 @@
   font-style: italic;
 }
 
+.service-card--wide {
+  grid-column: 1 / -1;
+}
+
+.commercial-rule-bar {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-midnight-2);
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid var(--color-lemon);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.commercial-rule-bar strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--color-lemon);
+  letter-spacing: 0.02em;
+}
+
+.commercial-rule-bar span {
+  font-size: 0.92rem;
+  color: var(--color-parchment);
+}
+
+/* Acordeón de Roadmap (4 Fases por Servicio) */
+.roadmap-accordion {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-4);
+}
+
+.roadmap-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem 0.85rem;
+  background-color: rgba(16, 24, 32, 0.55);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  color: var(--color-parchment);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: border-color var(--duration-fast), color var(--duration-fast);
+}
+
+.roadmap-toggle:hover,
+.roadmap-toggle.is-open {
+  border-color: var(--color-lemon);
+  color: var(--color-lemon);
+}
+
+.roadmap-toggle__icon {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform var(--duration-fast) var(--ease-precision);
+}
+
+.roadmap-toggle.is-open .roadmap-toggle__icon {
+  transform: rotate(45deg);
+}
+
+.roadmap-panel {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background-color: rgba(16, 24, 32, 0.45);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.roadmap-phases {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.roadmap-phase {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.roadmap-phase:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.roadmap-phase strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-lemon);
+}
+
+.roadmap-phase span {
+  font-size: 0.88rem;
+  color: var(--color-parchment);
+  line-height: 1.5;
+}
+
+/* Niveles Modulares Servicio 05 (Web de Conversión) */
+.web-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.web-level-card {
+  background-color: rgba(16, 24, 32, 0.55);
+  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.web-level-card__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-lemon);
+}
+
+.web-level-card h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-white);
+}
+
+.web-level-card p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Módulo Opcional Transversal (Respaldo en Nube) */
+.cloud-backup-note {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background-color: rgba(254, 231, 21, 0.06);
+  border: 1px solid var(--color-lemon);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cloud-backup-note__tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-lemon);
+  margin-bottom: var(--space-1);
+}
+
+.cloud-backup-note h3 {
+  font-size: 1.15rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-1);
+}
+
+.cloud-backup-note p {
+  font-size: 0.92rem;
+  color: var(--color-parchment);
+  max-width: 72ch;
+}
+
+/* Bloque Roadmap Maestro (4 Macro-Fases) */
+.master-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.master-phase-card {
+  background-color: var(--color-midnight-2);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 3px solid var(--color-lemon);
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.master-phase-card__num {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-lemon);
+}
+
+.master-phase-card h3 {
+  font-size: 1.18rem;
+  color: var(--color-white);
+}
+
+.master-phase-card p {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.master-phase-card__route {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-parchment);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-3);
+}
+
 .service-filter-block {
   margin-top: var(--space-6);
   background-color: var(--color-midnight-2);
@@ -1398,8 +1622,9 @@
     border-bottom: 1px solid var(--color-border-subtle);
   }
 
-  .criteria-grid {
-    grid-template-columns: 1fr;
+  .criteria-grid,
+  .master-roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
@@ -1480,8 +1705,15 @@
   .about-pillars,
   .service-filter-block__grid,
   .channel-matrix-block__grid,
-  .production-guarantee {
+  .production-guarantee,
+  .web-levels-grid,
+  .master-roadmap-grid,
+  .criteria-grid {
     grid-template-columns: 1fr;
+  }
+
+  .service-card--wide {
+    grid-column: auto;
   }
 }
 

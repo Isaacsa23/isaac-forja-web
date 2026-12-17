@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Brief Privado — Sistema Visual para Redes | ISAAC FORJA</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="stylesheet" href="../css/tokens.css?v=3" />
+  <link rel="stylesheet" href="../css/base.css?v=4" />
+  <link rel="stylesheet" href="../css/brief.css?v=1" />
+</head>
+<body class="brief-page">
+  <header class="brief-header">
+    <div class="container brief-header__inner">
+      <a href="../" aria-label="ISAAC FORJA">
+        <img src="../assets/img/logo-horizontal-dark.png" alt="ISAAC FORJA" width="144" height="31" />
+      </a>
+      <span class="brief-header__badge">BRIEF PRIVADO // 04</span>
+    </div>
+  </header>
+
+  <main class="brief-main">
+    <div class="brief-container">
+      <div class="brief-intro">
+        <span class="tech-label">SERVICIO 04 // ESTRATEGIA + SISTEMA VISUAL PARA REDES</span>
+        <h1>Brief de Sistema Visual para Redes</h1>
+        <p>
+          Define tus objetivos comerciales, líneas de contenido y modalidad de entrega para armar tu
+          lote cerrado sin gestión mensual.
+        </p>
+        <div class="brief-notice">
+          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
+          Siempre abre en blanco para cada nuevo proyecto.
+        </div>
+      </div>
+
+      <form class="brief-form" data-brief-form data-service-name="04. Estrategia + Sistema Visual para Redes" autocomplete="off">
+        <div class="brief-grid-2">
+          <div class="brief-field">
+            <label for="cliente">Tu nombre y apellido *</label>
+            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+          </div>
+          <div class="brief-field">
+            <label for="usuario">Usuario de Instagram / TikTok / LinkedIn *</label>
+            <input id="usuario" name="Perfiles de Redes" type="text" placeholder="Ej: @tumarca" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="brief-grid-2">
+          <div class="brief-field">
+            <label for="whatsapp">WhatsApp de contacto *</label>
+            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          </div>
+          <div class="brief-field">
+            <label for="correo">Correo electrónico *</label>
+            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label for="modalidad">Modalidad acordada para el lote *</label>
+          <select id="modalidad" name="Modalidad de Entrega" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Modalidad A: Piezas cerradas listas para publicar">Modalidad A: Piezas cerradas listas para publicar</option>
+            <option value="Modalidad B: Piezas base + Prompt Maestro con IA">Modalidad B: Piezas base + Prompt Maestro con IA</option>
+            <option value="Modalidad C: Archivos editables madre">Modalidad C: Archivos editables madre</option>
+          </select>
+        </div>
+
+        <div class="brief-field">
+          <label for="oferta">¿Qué productos o servicios estrella quieres impulsar en este lote? *</label>
+          <textarea id="oferta" name="Productos o Servicios Estrella" required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="dudas">¿Cuáles son las 3 preguntas o dudas más frecuentes de tus clientes por DM? *</label>
+          <textarea id="dudas" name="Preguntas Frecuentes de Clientes" required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="insumos">¿Con qué fotos o material propio cuentas ya? (Enlace de Drive o descripción) *</label>
+          <textarea id="insumos" name="Material Disponible" required></textarea>
+        </div>
+
+        <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
+
+        <div class="brief-actions">
+          <button type="submit" class="btn btn--primary">Enviar Brief al Estudio →</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/config.example.js" defer></script>
+  <script src="../js/brief.js?v=1" defer></script>
+</body>
+</html>

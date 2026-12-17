@@ -13,15 +13,17 @@
     hero:
       "Hola Isaac. Quiero cotizar un proyecto de identidad visual a medida para mi empresa y dejar atrás la imagen improvisada. ¿Qué datos necesitas para el diagnóstico?",
     logotipo:
-      "Hola Isaac. Me interesa cotizar el servicio de Diseño de Logotipo (propuestas conceptuales justificadas y entregables vectoriales). Mi negocio se dedica a: ",
+      "Hola Isaac. Me interesa cotizar el servicio de Diseño de Logotipo (2 propuestas conceptuales y entregables finales). Mi negocio se dedica a: ",
     sistema:
-      "Hola Isaac. Me interesa cotizar el Sistema de Identidad Visual a Medida (Servicio Estrella) para estructurar la imagen comercial de mi empresa. Mi rubro es: ",
+      "Hola Isaac. Me interesa cotizar Identidad Visual / Refrescamiento Visual (propuesta integral con Manual de Marca). Mi negocio se dedica a: ",
     branding:
-      "Hola Isaac. Quiero solicitar cotización para un proyecto de Branding Estratégico (mapeo de mercado, plataforma de marca y sistema aplicado). Mi empresa es: ",
+      "Hola Isaac. Quiero solicitar cotización para un proyecto de Branding Integral / Rebranding. Mi empresa es: ",
     social:
-      "Hola Isaac. Me interesa cotizar el servicio de Social Media Estratégico (auditoría, dirección de arte y piezas comerciales). Quedo atento a tu disponibilidad.",
+      "Hola Isaac. Me interesa cotizar Estrategia + Sistema Visual para Redes (lote cerrado sin gestión mensual). Quedo atento a tu disponibilidad.",
+    web:
+      "Hola Isaac. Me interesa cotizar un Activo Web de Conversión (Hub de Enlaces, Landing Page o Catálogo Digital). Mi objetivo es: ",
     footer:
-      "Hola Isaac. Mi negocio creció y necesito actualizar nuestra infraestructura visual con criterio profesional. Me gustaría solicitar una cotización."
+      "Hola Isaac. Mi negocio creció y necesito actualizar nuestra imagen con criterio profesional. Me gustaría solicitar una cotización."
   };
 
   function sanitizePhone(rawPhone) {

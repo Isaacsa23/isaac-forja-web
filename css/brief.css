@@ -1,0 +1,156 @@
+/* ==========================================================================
+   ISAAC FORJA — Rutas Privadas de Brief
+   ========================================================================== */
+.brief-page {
+  min-height: 100dvh;
+  background-color: var(--color-midnight);
+  color: var(--color-text-primary);
+}
+
+.brief-header {
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: var(--space-4) 0;
+  background-color: rgba(16, 24, 32, 0.96);
+}
+
+.brief-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brief-header__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-lemon);
+}
+
+.brief-main {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.brief-container {
+  width: min(780px, 92%);
+  margin-inline: auto;
+}
+
+.brief-intro {
+  margin-bottom: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.brief-intro h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  color: var(--color-white);
+}
+
+.brief-intro p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.brief-notice {
+  padding: var(--space-3) var(--space-4);
+  background-color: rgba(254, 231, 21, 0.06);
+  border-left: 3px solid var(--color-lemon);
+  font-size: 0.88rem;
+  color: var(--color-parchment);
+}
+
+.brief-form {
+  background-color: var(--color-midnight-2);
+  border: 1px solid var(--color-border-strong);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.brief-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.brief-field label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-parchment);
+}
+
+.brief-field small {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.brief-field input,
+.brief-field select,
+.brief-field textarea {
+  width: 100%;
+  padding: 0.82rem 0.95rem;
+  background-color: var(--color-midnight);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--duration-fast);
+}
+
+.brief-field input:focus,
+.brief-field select:focus,
+.brief-field textarea:focus {
+  outline: none;
+  border-color: var(--color-lemon);
+}
+
+.brief-field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.brief-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.brief-status {
+  padding: var(--space-4);
+  border: 1px solid var(--color-lemon);
+  background-color: rgba(254, 231, 21, 0.08);
+  color: var(--color-parchment);
+  font-size: 0.94rem;
+  display: none;
+  gap: var(--space-3);
+}
+
+.brief-status.is-visible {
+  display: grid;
+}
+
+.brief-status.is-error {
+  border-color: #ff6b6b;
+  background-color: rgba(255, 107, 107, 0.08);
+}
+
+@media (max-width: 640px) {
+  .brief-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .brief-actions .btn {
+    width: 100%;
+  }
+}

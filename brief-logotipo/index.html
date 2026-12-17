@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Brief Privado — Diseño de Logotipo | ISAAC FORJA</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="stylesheet" href="../css/tokens.css?v=3" />
+  <link rel="stylesheet" href="../css/base.css?v=4" />
+  <link rel="stylesheet" href="../css/brief.css?v=1" />
+</head>
+<body class="brief-page">
+  <header class="brief-header">
+    <div class="container brief-header__inner">
+      <a href="../" aria-label="ISAAC FORJA">
+        <img src="../assets/img/logo-horizontal-dark.png" alt="ISAAC FORJA" width="144" height="31" />
+      </a>
+      <span class="brief-header__badge">BRIEF PRIVADO // 01</span>
+    </div>
+  </header>
+
+  <main class="brief-main">
+    <div class="brief-container">
+      <div class="brief-intro">
+        <span class="tech-label">SERVICIO 01 // DISEÑO DE LOGOTIPO</span>
+        <h1>Brief de Diseño de Logotipo</h1>
+        <p>
+          Completa estas preguntas con claridad para desarrollar tus 2 propuestas conceptuales con
+          criterio comercial.
+        </p>
+        <div class="brief-notice">
+          Este formulario se habilita tras aprobar tu cotización y confirmar el 50% de anticipo.
+          Siempre abre en blanco para cada nuevo proyecto.
+        </div>
+      </div>
+
+      <form class="brief-form" data-brief-form data-service-name="01. Diseño de Logotipo" autocomplete="off">
+        <div class="brief-grid-2">
+          <div class="brief-field">
+            <label for="cliente">Tu nombre y apellido *</label>
+            <input id="cliente" name="Nombre del Cliente" type="text" required autocomplete="off" />
+          </div>
+          <div class="brief-field">
+            <label for="marca">Nombre exacto para el logotipo *</label>
+            <input id="marca" name="Nombre de la Marca" type="text" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="brief-grid-2">
+          <div class="brief-field">
+            <label for="whatsapp">WhatsApp de contacto *</label>
+            <input id="whatsapp" name="WhatsApp" type="tel" required autocomplete="off" />
+          </div>
+          <div class="brief-field">
+            <label for="correo">Correo electrónico *</label>
+            <input id="correo" name="Correo" type="email" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label for="eslogan">¿Llevará eslogan o texto secundario? (Opcional)</label>
+          <input id="eslogan" name="Eslogan" type="text" autocomplete="off" />
+        </div>
+
+        <div class="brief-field">
+          <label for="negocio">¿A qué se dedica tu negocio y qué vende exactamente? *</label>
+          <textarea id="negocio" name="Actividad del Negocio" required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="publico">¿Quién es tu cliente ideal y qué valora al comprarte? *</label>
+          <textarea id="publico" name="Cliente Ideal" required></textarea>
+        </div>
+
+        <div class="brief-field">
+          <label for="uso">¿Dónde usarás más el logotipo al inicio? *</label>
+          <select id="uso" name="Uso Principal" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Principalmente digital (Redes sociales y WhatsApp)">Principalmente digital (Redes sociales y WhatsApp)</option>
+            <option value="Principalmente físico (Uniformes, papelería, agenda)">Principalmente físico (Uniformes, papelería, agenda)</option>
+            <option value="Uso mixto (Digital + Uniformes y papelería)">Uso mixto (Digital + Uniformes y papelería)</option>
+          </select>
+        </div>
+
+        <div class="brief-field">
+          <label for="personalidad">¿Qué 3 palabras describen la personalidad que quieres proyectar? *</label>
+          <input id="personalidad" name="Personalidad de Marca" type="text" placeholder="Ej: Seria, cercana, confiable" required autocomplete="off" />
+        </div>
+
+        <div class="brief-field">
+          <label for="referencias">Colores o estilos que prefieres (o que deseas evitar) *</label>
+          <textarea id="referencias" name="Preferencias y Restricciones" required></textarea>
+        </div>
+
+        <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
+
+        <div class="brief-actions">
+          <button type="submit" class="btn btn--primary">Enviar Brief al Estudio →</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/config.example.js" defer></script>
+  <script src="../js/brief.js?v=1" defer></script>
+</body>
+</html>
