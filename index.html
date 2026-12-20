@@ -46,7 +46,7 @@
   <!-- Hojas de Estilo Modulares con Design Tokens -->
   <link rel="stylesheet" href="css/tokens.css?v=3" />
   <link rel="stylesheet" href="css/base.css?v=4" />
-  <link rel="stylesheet" href="css/sections.css?v=10" />
+  <link rel="stylesheet" href="css/sections.css?v=11" />
 </head>
 <body>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -168,55 +168,99 @@
           </p>
         </div>
 
-        <!-- Módulo Visual del Hero: Vista previa real de proyectos -->
-        <aside class="hero-blueprint" aria-label="Vista previa de sistemas visuales reales" data-reveal>
-          <div class="blueprint-meta">
-            <span>SISTEMAS EN OPERACIÓN</span>
-            <strong>CASOS REALES</strong>
+        <!-- Visor Interactivo de Casos Apilados (Stacked Showcase con Live Auto-Scroll) -->
+        <aside class="hero-blueprint hero-showcase" id="hero-showcase" aria-label="Visor interactivo de casos de estudio reales">
+          <div class="showcase-stack">
+            <!-- Caso 01: Punto Dorado -->
+            <button
+              type="button"
+              class="showcase-card is-active"
+              data-stack-card="0"
+              data-sheet-src="assets/img/caso-01-punto-dorado-panaderia.webp"
+              data-sheet-alt="Caso 01 — Diseño de logotipo y activos comerciales para Punto Dorado Panadería"
+              data-sheet-title="Caso de Estudio 01 — Punto Dorado Panadería"
+              aria-label="Ampliar lámina del Caso 01: Punto Dorado Panadería"
+            >
+              <span class="showcase-card__bar">
+                <span class="showcase-card__title">01 · Punto Dorado · Logotipo</span>
+                <span class="showcase-card__status"><span class="showcase-dot" aria-hidden="true"></span>EN VIVO</span>
+              </span>
+              <span class="showcase-card__viewport">
+                <img
+                  class="showcase-card__img"
+                  src="assets/img/caso-01-punto-dorado-panaderia.webp"
+                  alt="Lámina vertical del Caso 01 — Punto Dorado Panadería"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+            </button>
+
+            <!-- Caso 02: DETAL TECH -->
+            <button
+              type="button"
+              class="showcase-card is-next"
+              data-stack-card="1"
+              data-sheet-src="assets/img/caso-02-detal-tech-identidad-redes.webp"
+              data-sheet-alt="Caso 02 — Identidad visual y sistema para redes de DETAL TECH"
+              data-sheet-title="Caso de Estudio 02 — DETAL TECH"
+              aria-label="Ampliar lámina del Caso 02: DETAL TECH"
+            >
+              <span class="showcase-card__bar">
+                <span class="showcase-card__title">02 · DETAL TECH · Identidad &amp; Redes</span>
+                <span class="showcase-card__status"><span class="showcase-dot" aria-hidden="true"></span>EN VIVO</span>
+              </span>
+              <span class="showcase-card__viewport">
+                <img
+                  class="showcase-card__img"
+                  src="assets/img/caso-02-detal-tech-identidad-redes.webp"
+                  alt="Lámina vertical del Caso 02 — DETAL TECH"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+            </button>
+
+            <!-- Caso 03: Grupo Shekina -->
+            <button
+              type="button"
+              class="showcase-card is-back"
+              data-stack-card="2"
+              data-sheet-src="assets/img/caso-03-grupo-shekina-rebranding.webp"
+              data-sheet-alt="Caso 03 — Rebranding integral y arquitectura de marcas para Grupo Shekina"
+              data-sheet-title="Caso de Estudio 03 — Grupo Shekina"
+              aria-label="Ampliar lámina del Caso 03: Grupo Shekina"
+            >
+              <span class="showcase-card__bar">
+                <span class="showcase-card__title">03 · Grupo Shekina · Rebranding</span>
+                <span class="showcase-card__status"><span class="showcase-dot" aria-hidden="true"></span>EN VIVO</span>
+              </span>
+              <span class="showcase-card__viewport">
+                <img
+                  class="showcase-card__img"
+                  src="assets/img/caso-03-grupo-shekina-rebranding.webp"
+                  alt="Lámina vertical del Caso 03 — Grupo Shekina"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+            </button>
           </div>
 
-          <div class="hero-mockup-stage">
-            <div class="hero-mockup-main">
-              <img
-                src="assets/img/servicio-02-identidad-visual-detal-tech.webp"
-                alt="Vista previa de sistema de identidad visual — DETAL TECH"
-                width="1200"
-                height="750"
-                fetchpriority="high"
-              />
+          <div class="showcase-controls">
+            <div class="showcase-pills" role="tablist" aria-label="Seleccionar caso de estudio">
+              <button type="button" class="showcase-pill is-active" role="tab" aria-selected="true" data-stack-pill="0">
+                Punto Dorado
+              </button>
+              <button type="button" class="showcase-pill" role="tab" aria-selected="false" data-stack-pill="1">
+                DETAL TECH
+              </button>
+              <button type="button" class="showcase-pill" role="tab" aria-selected="false" data-stack-pill="2">
+                Grupo Shekina
+              </button>
             </div>
-            <div class="hero-mockup-row">
-              <div class="hero-mockup-thumb">
-                <img
-                  src="assets/img/servicio-01-diseno-logotipo-punto-dorado.webp"
-                  alt="Vista previa de logotipo comercial — Punto Dorado"
-                  width="1200"
-                  height="750"
-                />
-              </div>
-              <div class="hero-mockup-thumb">
-                <img
-                  src="assets/img/servicio-branding-estrategico-empresas.webp"
-                  alt="Vista previa de branding corporativo — Grupo Shekina"
-                  width="1200"
-                  height="750"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="blueprint-metrics">
-            <div class="metric-item">
-              <span>Enfoque</span>
-              <strong>Comercial</strong>
-            </div>
-            <div class="metric-item">
-              <span>Entregables</span>
-              <strong>Vectoriales</strong>
-            </div>
-            <div class="metric-item">
-              <span>Escalamiento</span>
-              <strong>Web &amp; Redes</strong>
+            <div class="showcase-progress" aria-hidden="true">
+              <span class="showcase-progress__fill" id="showcase-progress-fill"></span>
             </div>
           </div>
         </aside>
@@ -1647,7 +1691,7 @@
   <!-- Módulos JS (Sin dependencias externas ni compiladores) -->
   <script src="js/config.example.js" defer></script>
   <script src="js/whatsapp.js?v=2" defer></script>
-  <script src="js/ui.js?v=5" defer></script>
+  <script src="js/ui.js?v=6" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

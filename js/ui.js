@@ -324,6 +324,91 @@
     });
   }
 
+  function initHeroShowcase() {
+    var root = document.getElementById("hero-showcase");
+    if (!root) return;
+
+    var cards = Array.prototype.slice.call(root.querySelectorAll("[data-stack-card]"));
+    var pills = Array.prototype.slice.call(root.querySelectorAll("[data-stack-pill]"));
+    var fill = document.getElementById("showcase-progress-fill");
+    if (!cards.length || !pills.length) return;
+
+    var DURATION = 6500;
+    var active = 0;
+    var elapsed = 0;
+    var lastTs = performance.now();
+    var paused = false;
+    var reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function applyStack(index) {
+      active = index;
+      var total = cards.length;
+      cards.forEach(function (card, idx) {
+        var offset = (idx - active + total) % total;
+        card.classList.remove("is-active", "is-next", "is-back");
+        if (offset === 0) {
+          card.classList.add("is-active");
+          card.setAttribute("tabindex", "0");
+        } else if (offset === 1) {
+          card.classList.add("is-next");
+          card.setAttribute("tabindex", "-1");
+        } else {
+          card.classList.add("is-back");
+          card.setAttribute("tabindex", "-1");
+        }
+      });
+
+      pills.forEach(function (pill, idx) {
+        var isCurrent = idx === active;
+        pill.classList.toggle("is-active", isCurrent);
+        pill.setAttribute("aria-selected", String(isCurrent));
+      });
+
+      elapsed = 0;
+      if (fill) {
+        fill.style.transform = "scaleX(0)";
+      }
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        var idx = parseInt(pill.getAttribute("data-stack-pill"), 10);
+        if (!isNaN(idx)) applyStack(idx);
+      });
+    });
+
+    root.addEventListener("mouseenter", function () {
+      paused = true;
+      root.classList.add("is-paused");
+    });
+
+    root.addEventListener("mouseleave", function () {
+      paused = false;
+      root.classList.remove("is-paused");
+      lastTs = performance.now();
+    });
+
+    applyStack(0);
+
+    if (!reduced) {
+      function tick(now) {
+        var dt = now - lastTs;
+        lastTs = now;
+        if (!paused) {
+          elapsed += dt;
+          if (elapsed >= DURATION) {
+            applyStack((active + 1) % cards.length);
+          } else if (fill) {
+            fill.style.transform = "scaleX(" + (elapsed / DURATION).toFixed(4) + ")";
+          }
+        }
+        window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+    }
+  }
+
   window.ISAAC_FORJA = window.ISAAC_FORJA || {};
   window.ISAAC_FORJA.initUI = function () {
     initNavigation();
@@ -332,6 +417,7 @@
     initCurrentYear();
     initSheetLightbox();
     initMotionCards();
+    initHeroShowcase();
     initRoadmaps();
     initMobileServiceAccordions();
     initFaqAccordion();
