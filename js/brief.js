@@ -3,14 +3,19 @@
  * - Abre siempre en blanco para cada cliente nuevo
  * - Validación estricta de obligatoriedad con scroll a la primera pregunta faltante
  * - Lógica condicional (Brief 04 Manual de Marca)
- * - Validación de archivos de imagen (JPG/PNG/WEBP, máx. 10 MB por archivo)
+ * - Validación de archivos de imagen (extensión + MIME real JPG/PNG/WEBP, máx. 10 MB c/u, máx. 5 archivos)
+ * - Protección anti-spam (honeypot + cooldown de 30s) y renderizado seguro sin innerHTML dinámico
  * - Envío al correo configurado en config.example.js
  */
 (function () {
   "use strict";
 
   var MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+  var MAX_FILES = 5;
   var ALLOWED_EXTS = [".jpg", ".jpeg", ".png", ".webp"];
+  var ALLOWED_MIMES = ["image/jpeg", "image/png", "image/webp"];
+  var SUBMIT_COOLDOWN_MS = 30000;
+  var lastSuccessAt = 0;
 
   function clearForm(form) {
     if (!form) return;
@@ -54,6 +59,31 @@
     fieldBox.classList.remove("has-error");
   }
 
+  function renderStatus(statusBox, isError, titleText, bodyText, actionUrl, actionLabel) {
+    if (!statusBox) return;
+    statusBox.textContent = "";
+    statusBox.classList.add("is-visible");
+    statusBox.classList.toggle("is-error", Boolean(isError));
+
+    var strong = document.createElement("strong");
+    strong.textContent = titleText;
+    statusBox.appendChild(strong);
+
+    var span = document.createElement("span");
+    span.textContent = bodyText;
+    if (actionUrl && actionLabel) {
+      span.appendChild(document.createTextNode(" "));
+      var link = document.createElement("a");
+      link.className = "btn btn--primary btn--compact";
+      link.href = actionUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = actionLabel;
+      span.appendChild(link);
+    }
+    statusBox.appendChild(span);
+  }
+
   function validateFileInput(input) {
     var fieldBox = input.closest(".brief-field");
     var listEl = fieldBox ? fieldBox.querySelector(".brief-file-list") : null;
@@ -65,6 +95,13 @@
       return true;
     }
 
+    if (files.length > MAX_FILES) {
+      input.value = "";
+      if (listEl) listEl.textContent = "";
+      setFieldError(fieldBox, "Puedes subir máximo " + MAX_FILES + " imágenes por envío.");
+      return false;
+    }
+
     var names = [];
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
@@ -72,10 +109,12 @@
       var validExt = ALLOWED_EXTS.some(function (ext) {
         return lower.endsWith(ext);
       });
-      if (!validExt) {
+      var validMime = !file.type || ALLOWED_MIMES.indexOf(file.type.toLowerCase()) !== -1;
+
+      if (!validExt || !validMime) {
         input.value = "";
         if (listEl) listEl.textContent = "";
-        setFieldError(fieldBox, "Formato no permitido (" + file.name + "). Usa JPG, PNG o WEBP.");
+        setFieldError(fieldBox, "Formato no permitido (" + file.name + "). Usa solo JPG, PNG o WEBP.");
         return false;
       }
       if (file.size > MAX_FILE_BYTES) {
@@ -83,7 +122,7 @@
         if (listEl) listEl.textContent = "";
         setFieldError(
           fieldBox,
-          "El archivo \"" + file.name + "\" supera el límite de 10 MB. Envíalo por WhatsApp."
+          'El archivo "' + file.name + '" supera el límite de 10 MB. Envíalo por WhatsApp.'
         );
         return false;
       }
@@ -238,12 +277,23 @@
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
 
+      if (lastSuccessAt && Date.now() - lastSuccessAt < SUBMIT_COOLDOWN_MS) {
+        renderStatus(
+          statusBox,
+          true,
+          "Espera unos segundos.",
+          "Por seguridad, espera 30 segundos antes de enviar otro formulario."
+        );
+        return;
+      }
+
       if (!validateForm(form)) {
-        if (statusBox) {
-          statusBox.classList.add("is-visible", "is-error");
-          statusBox.innerHTML =
-            "<strong>Faltan preguntas obligatorias.</strong><span>Por favor completa los campos marcados en rojo antes de enviar.</span>";
-        }
+        renderStatus(
+          statusBox,
+          true,
+          "Faltan preguntas obligatorias.",
+          "Por favor completa los campos marcados en rojo antes de enviar."
+        );
         return;
       }
 
@@ -255,8 +305,8 @@
       formData.append("_subject", "Nuevo Brief Privado: " + serviceName);
       formData.append("_template", "table");
       formData.append("_captcha", "false");
+      formData.append("_honey", "");
 
-      // Solo serializar campos visibles (oculta condicionales cuando no aplican)
       form.querySelectorAll(".brief-field").forEach(function (box) {
         if (!isFieldVisible(box)) return;
 
@@ -290,7 +340,7 @@
 
         box.querySelectorAll("input:not([type='file']):not([type='checkbox']):not([type='radio']), textarea, select").forEach(function (ctrl) {
           if (ctrl.name && String(ctrl.value || "").trim()) {
-            formData.append(ctrl.name, ctrl.value.trim());
+            formData.append(ctrl.name, ctrl.value.trim().slice(0, 4000));
           }
         });
       });
@@ -310,26 +360,27 @@
           return res.json();
         })
         .then(function () {
-          if (statusBox) {
-            statusBox.classList.remove("is-error");
-            statusBox.classList.add("is-visible");
-            statusBox.innerHTML =
-              "<strong>Brief enviado correctamente.</strong><span>Gracias. Ya recibí tus respuestas para iniciar la siguiente fase de tu proyecto.</span>";
-          }
+          lastSuccessAt = Date.now();
+          renderStatus(
+            statusBox,
+            false,
+            "Brief enviado correctamente.",
+            "Gracias. Ya recibí tus respuestas para iniciar la siguiente fase de tu proyecto."
+          );
           clearForm(form);
           initConditionalLogic(form);
         })
         .catch(function () {
           var summary = buildPlainSummary(serviceName, formData);
           var waUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(summary);
-          if (statusBox) {
-            statusBox.classList.add("is-visible", "is-error");
-            statusBox.innerHTML =
-              "<strong>No se pudo completar el envío automático por correo en este momento.</strong>" +
-              '<span>Puedes enviarlo directo por WhatsApp haciendo clic aquí: <a class="btn btn--primary btn--compact" href="' +
-              waUrl +
-              '" target="_blank" rel="noopener noreferrer">Enviar Brief por WhatsApp →</a></span>';
-          }
+          renderStatus(
+            statusBox,
+            true,
+            "No se pudo completar el envío automático por correo en este momento.",
+            "Puedes enviarlo directo por WhatsApp haciendo clic aquí:",
+            waUrl,
+            "Enviar Brief por WhatsApp →"
+          );
         })
         .finally(function () {
           if (submitBtn) {
