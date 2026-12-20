@@ -1,0 +1,243 @@
+/* ==========================================================================
+   ISAAC FORJA — Hub de Enlaces (/hub/)
+   Mobile-first (390×844), centrado en desktop (max-width: 480px)
+   ========================================================================== */
+.hub-page {
+  min-height: 100dvh;
+  background-color: var(--color-midnight);
+  background-image:
+    linear-gradient(to right, rgba(237, 232, 220, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 232, 220, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  color: var(--color-parchment);
+}
+
+.hub-shell {
+  width: min(480px, 100%);
+  background-color: var(--color-midnight);
+  border: 1px solid var(--color-border-strong);
+  border-top: 3px solid var(--color-lemon);
+  padding: clamp(24px, 5vw, 32px) clamp(18px, 4.5vw, 28px);
+  display: grid;
+  gap: 20px;
+}
+
+/* 1. Header compacto (Above the fold) */
+.hub-header {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.hub-avatar-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid var(--color-lemon);
+  overflow: hidden;
+  background-color: var(--color-midnight-2);
+}
+
+.hub-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hub-isotype {
+  height: 18px;
+  width: auto;
+  object-fit: contain;
+}
+
+.hub-brand {
+  display: grid;
+  gap: 2px;
+}
+
+.hub-brand h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--color-parchment);
+  letter-spacing: 0.01em;
+}
+
+.hub-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+}
+
+.hub-positioning {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-parchment);
+  opacity: 0.9;
+  max-width: 38ch;
+}
+
+/* 2. CTA Primario ÚNICO */
+.hub-primary-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  background-color: var(--color-lemon);
+  color: var(--color-midnight);
+  border: 1px solid var(--color-lemon);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-precision),
+    border-color var(--duration-fast) var(--ease-precision),
+    transform var(--duration-fast) var(--ease-precision);
+}
+
+.hub-primary-cta:hover {
+  background-color: var(--color-lemon-hover);
+  border-color: var(--color-lemon-hover);
+  transform: translateY(-1px);
+}
+
+.hub-primary-cta:active {
+  transform: translateY(1px);
+}
+
+/* 3. Enlaces Secundarios */
+.hub-links {
+  display: grid;
+  gap: 10px;
+}
+
+.hub-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  background-color: var(--color-midnight-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition:
+    border-color var(--duration-fast) var(--ease-precision),
+    color var(--duration-fast) var(--ease-precision),
+    transform var(--duration-fast) var(--ease-precision);
+}
+
+.hub-card-link:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+.hub-card-link:active {
+  transform: translateY(1px);
+}
+
+.hub-card-link__arrow {
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+/* 4. Mini Logo Cloud */
+.hub-trust {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+
+.hub-trust__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+
+.hub-logos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 12px;
+}
+
+.hub-logos img {
+  height: 50px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  opacity: 0.72;
+  transition: opacity 220ms var(--ease-precision), transform 220ms var(--ease-precision);
+}
+
+.hub-logos img.hub-logo--wide {
+  height: 60px;
+}
+
+.hub-logos img:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* 5. Pie mínimo */
+.hub-footer {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 14px;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.hub-footer strong {
+  color: var(--color-parchment);
+  font-weight: 600;
+}
+
+@media (max-width: 380px) {
+  .hub-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .hub-logos img {
+    height: 54px;
+  }
+
+  .hub-logos img.hub-logo--wide {
+    height: 64px;
+  }
+}

@@ -370,6 +370,56 @@
   color: var(--color-parchment);
 }
 
+/* Animación de entrada escalonada del Hero (ligera y sin bloquear lectura) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content .tech-label,
+.hero-content h1,
+.hero-content .hero-subtitle,
+.hero-content .hero-actions,
+.hero-content .hero-trust,
+.hero-blueprint {
+  animation: heroRise 520ms var(--ease-precision) both;
+}
+
+.hero-content .tech-label {
+  animation-delay: 20ms;
+}
+
+.hero-content h1 {
+  animation-delay: 80ms;
+}
+
+.hero-content .hero-subtitle {
+  animation-delay: 140ms;
+}
+
+.hero-content .hero-actions {
+  animation-delay: 200ms;
+}
+
+.hero-content .hero-trust {
+  animation-delay: 260ms;
+}
+
+.hero-blueprint {
+  animation-delay: 160ms;
+}
+
+.hero-actions .btn--primary:active,
+.mobile-sticky-cta .btn--primary:active {
+  transform: translateY(1px) scale(0.99);
+}
+
 /* Vista previa real de proyectos en el Hero (Product Mockup Hero) */
 .hero-mockup-stage {
   display: grid;
@@ -445,16 +495,27 @@
 }
 
 .logo-cloud__item img {
-  height: 84px;
+  height: 82px;
   width: auto;
-  max-width: 112px;
+  max-width: 128px;
   object-fit: contain;
-  opacity: 0.7;
-  transition: opacity 220ms var(--ease-precision);
+  opacity: 0.72;
+  transition: opacity 220ms var(--ease-precision), transform 220ms var(--ease-precision);
+}
+
+.logo-cloud__item--detal img,
+.logo-cloud__item--shekina img {
+  height: 100px;
+}
+
+.logo-cloud__item--dorado img,
+.logo-cloud__item--castro img {
+  height: 82px;
 }
 
 .logo-cloud__item:hover img {
   opacity: 1;
+  transform: scale(1.03);
 }
 
 /* Acordeón móvil de servicios (solo activo en <= 820px) */
@@ -772,6 +833,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-content .tech-label,
+  .hero-content h1,
+  .hero-content .hero-subtitle,
+  .hero-content .hero-actions,
+  .hero-content .hero-trust,
   .blueprint-stage,
   .blueprint-stage::after,
   .blueprint-orbit,
@@ -1935,12 +2001,24 @@
   }
 
   .logo-cloud__list {
-    gap: 1.25rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    place-items: center;
+    gap: 1.25rem 1.75rem;
+    max-width: 340px;
+    margin-inline: auto;
   }
 
-  .logo-cloud__item img {
-    height: 68px;
-    max-width: 96px;
+  .logo-cloud__item--detal img,
+  .logo-cloud__item--shekina img {
+    height: 86px;
+    max-width: 118px;
+  }
+
+  .logo-cloud__item--dorado img,
+  .logo-cloud__item--castro img {
+    height: 72px;
+    max-width: 104px;
   }
 
   .header-socials {
