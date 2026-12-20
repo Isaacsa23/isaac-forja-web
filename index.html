@@ -46,9 +46,10 @@
   <!-- Hojas de Estilo Modulares con Design Tokens -->
   <link rel="stylesheet" href="css/tokens.css?v=3" />
   <link rel="stylesheet" href="css/base.css?v=4" />
-  <link rel="stylesheet" href="css/sections.css?v=7" />
+  <link rel="stylesheet" href="css/sections.css?v=9" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
   <!-- =====================================================================
@@ -81,9 +82,10 @@
       <nav id="primary-navigation" class="primary-nav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a class="nav-link" href="#criterio">Criterio</a></li>
-          <li><a class="nav-link" href="#casos-de-estudio">Casos de Estudio</a></li>
+          <li><a class="nav-link" href="#casos-de-estudio">Casos</a></li>
           <li><a class="nav-link" href="#servicios">Servicios</a></li>
-          <li><a class="nav-link" href="#sobre-mi">Sobre Mí</a></li>
+          <li><a class="nav-link" href="#metodo">Método</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
         </ul>
 
         <div class="header-socials" aria-label="Redes sociales oficiales">
@@ -138,13 +140,12 @@
           <span class="tech-label">DISEÑO DE IDENTIDAD VISUAL &amp; BRANDING ESTRATÉGICO</span>
 
           <h1 id="hero-heading">
-            Forjo sistemas visuales que hacen que tu negocio venda sin competir por precio.
+            Sistemas visuales para vender sin competir por precio.
           </h1>
 
           <h2 class="hero-subtitle">
             Ayudo a dueños de PYMEs de comercio y consumo a proyectar solidez real en WhatsApp,
-            empaques y puntos de venta para reducir la desconfianza del comprador y sostener
-            tarifas rentables.
+            empaques y punto de venta para respaldar tarifas rentables.
           </h2>
 
           <div class="hero-actions">
@@ -167,40 +168,109 @@
           </p>
         </div>
 
-        <!-- Módulo Estructural con Logotipo Principal Oficial -->
-        <aside class="hero-blueprint" aria-label="Identidad oficial ISAAC FORJA" data-reveal>
+        <!-- Módulo Visual del Hero: Vista previa real de proyectos -->
+        <aside class="hero-blueprint" aria-label="Vista previa de sistemas visuales reales" data-reveal>
           <div class="blueprint-meta">
-            <span>ARQUITECTURA DE MARCA // IF-01</span>
-            <strong>IDENTIDAD CON ESTRUCTURA</strong>
+            <span>SISTEMAS EN OPERACIÓN</span>
+            <strong>CASOS REALES</strong>
           </div>
 
-          <div class="blueprint-stage">
-            <div class="blueprint-orbit" aria-hidden="true"></div>
-            <div class="blueprint-scan" aria-hidden="true"></div>
-            <img
-              class="blueprint-brand-mark"
-              src="assets/img/logo-dark.png"
-              alt="Logotipo principal de ISAAC FORJA — Símbolo de forja y tipografía estructural"
-              width="752"
-              height="554"
-            />
+          <div class="hero-mockup-stage">
+            <div class="hero-mockup-main">
+              <img
+                src="assets/img/servicio-02-identidad-visual-detal-tech.webp"
+                alt="Vista previa de sistema de identidad visual — DETAL TECH"
+                width="1200"
+                height="750"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="hero-mockup-row">
+              <div class="hero-mockup-thumb">
+                <img
+                  src="assets/img/servicio-01-diseno-logotipo-punto-dorado.webp"
+                  alt="Vista previa de logotipo comercial — Punto Dorado"
+                  width="1200"
+                  height="750"
+                />
+              </div>
+              <div class="hero-mockup-thumb">
+                <img
+                  src="assets/img/servicio-branding-estrategico-empresas.webp"
+                  alt="Vista previa de branding corporativo — Grupo Shekina"
+                  width="1200"
+                  height="750"
+                />
+              </div>
+            </div>
           </div>
 
           <div class="blueprint-metrics">
             <div class="metric-item">
               <span>Enfoque</span>
-              <strong>Infraestructura</strong>
+              <strong>Comercial</strong>
             </div>
             <div class="metric-item">
               <span>Entregables</span>
-              <strong>100% Vectorial</strong>
+              <strong>Vectoriales</strong>
             </div>
             <div class="metric-item">
-              <span>Escalabilidad</span>
-              <strong>Multi-soporte</strong>
+              <span>Escalamiento</span>
+              <strong>Web &amp; Redes</strong>
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2.1 LOGO CLOUD (Banda sobria de respaldo debajo del Hero)
+         =================================================================== -->
+    <section class="logo-cloud" aria-label="Marcas atendidas">
+      <div class="container logo-cloud__inner">
+        <p class="logo-cloud__label">Marcas que operan con sistemas forjados por nosotros</p>
+        <ul class="logo-cloud__list">
+          <li class="logo-cloud__item">
+            <img
+              src="assets/img/logo-cliente-detal-tech.svg"
+              alt="DETAL TECH"
+              width="84"
+              height="84"
+              loading="eager"
+              decoding="async"
+            />
+          </li>
+          <li class="logo-cloud__item">
+            <img
+              src="assets/img/logo-cliente-grupo-shekina.svg"
+              alt="Grupo Shekina"
+              width="84"
+              height="84"
+              loading="eager"
+              decoding="async"
+            />
+          </li>
+          <li class="logo-cloud__item">
+            <img
+              src="assets/img/logo-cliente-punto-dorado.svg"
+              alt="Punto Dorado"
+              width="84"
+              height="84"
+              loading="eager"
+              decoding="async"
+            />
+          </li>
+          <li class="logo-cloud__item">
+            <img
+              src="assets/img/logo-cliente-grupo-alimenticio-castro.svg"
+              alt="Grupo Alimenticio Castro"
+              width="84"
+              height="84"
+              loading="eager"
+              decoding="async"
+            />
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -588,6 +658,14 @@
                 />
               </div>
               <h3>Diseño de Logotipo (2 Propuestas Conceptuales)</h3>
+              <p class="service-card__summary">
+                Logotipo profesional con lectura clara y 2 propuestas pensadas para tu sector.
+              </p>
+              <button type="button" class="service-mobile-toggle" aria-expanded="false">
+                <span class="service-mobile-toggle__label">Ver alcance</span>
+                <span class="service-mobile-toggle__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-card__details">
               <p class="service-card__desc">
                 Creación de tu logotipo principal con lectura clara y profesional para negocios que
                 necesitan una base sólida para darse a conocer.
@@ -634,6 +712,7 @@
                   </ol>
                 </div>
               </div>
+              </div>
             </div>
             <a
               class="service-cta"
@@ -672,6 +751,14 @@
                 />
               </div>
               <h3>Identidad Visual / Refrescamiento Visual (1 Propuesta Integral)</h3>
+              <p class="service-card__summary">
+                Sistema gráfico completo con Manual de Marca incluido para proyectar orden y confianza.
+              </p>
+              <button type="button" class="service-mobile-toggle" aria-expanded="false">
+                <span class="service-mobile-toggle__label">Ver alcance</span>
+                <span class="service-mobile-toggle__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-card__details">
               <p class="service-card__desc">
                 Sistema visual completo para negocios en crecimiento que buscan orden, coherencia y
                 una imagen confiable en todos sus materiales físicos y digitales.
@@ -718,6 +805,7 @@
                   </ol>
                 </div>
               </div>
+              </div>
             </div>
             <a
               class="service-cta"
@@ -755,6 +843,14 @@
                 />
               </div>
               <h3>Branding Integral / Rebranding</h3>
+              <p class="service-card__summary">
+                Estrategia, identidad verbal, sistema visual completo y Brand OS Skill con IA.
+              </p>
+              <button type="button" class="service-mobile-toggle" aria-expanded="false">
+                <span class="service-mobile-toggle__label">Ver alcance</span>
+                <span class="service-mobile-toggle__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-card__details">
               <p class="service-card__desc">
                 Construcción profunda de marca desde la estrategia hasta lo visual para empresas que
                 necesitan diferenciarse, ordenar su discurso y subir de nivel comercial.
@@ -800,6 +896,7 @@
                   </ol>
                 </div>
               </div>
+              </div>
             </div>
             <a
               class="service-cta"
@@ -837,6 +934,14 @@
                 />
               </div>
               <h3>Estrategia + Sistema Visual para Redes</h3>
+              <p class="service-card__summary">
+                Lote cerrado de piezas y dirección de arte para tu feed, sin gestión mensual.
+              </p>
+              <button type="button" class="service-mobile-toggle" aria-expanded="false">
+                <span class="service-mobile-toggle__label">Ver alcance</span>
+                <span class="service-mobile-toggle__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-card__details">
               <p class="service-card__desc">
                 Lote cerrado de piezas estratégicas y dirección visual para tu feed, sin ataduras ni
                 gestión mensual. Tu equipo publica con orden desde el primer día.
@@ -879,6 +984,7 @@
                   </ol>
                 </div>
               </div>
+              </div>
             </div>
             <a
               class="service-cta"
@@ -900,6 +1006,14 @@
                 <span class="service-badge">Móvil-First · Sin Mensualidades Complejas</span>
               </div>
               <h3>Activos Web de Conversión (Hub de Enlaces, Landing Page y Catálogo Digital)</h3>
+              <p class="service-card__summary">
+                Páginas rápidas pensadas para celular y orientadas a cerrar consultas en WhatsApp.
+              </p>
+              <button type="button" class="service-mobile-toggle" aria-expanded="false">
+                <span class="service-mobile-toggle__label">Ver alcance</span>
+                <span class="service-mobile-toggle__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-card__details">
               <p class="service-card__desc">
                 Páginas rápidas, pensadas primero para celular, con botones directos a WhatsApp y sin
                 mantenimientos mensuales complejos. Elige el nivel según tu objetivo comercial:
@@ -962,6 +1076,7 @@
                     </li>
                   </ol>
                 </div>
+              </div>
               </div>
             </div>
             <a
@@ -1236,6 +1351,172 @@
         </div>
       </div>
     </section>
+
+    <!-- ===================================================================
+         6.5 PREGUNTAS FRECUENTES (FAQ Accordion)
+         =================================================================== -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="tech-label">PREGUNTAS FRECUENTES</span>
+          <h2 id="faq-heading">Respuestas claras antes de iniciar tu proyecto.</h2>
+          <p>
+            Todo lo que necesitas saber sobre plazos, inversión, alcance y dinámica de trabajo antes
+            de escribirnos por WhatsApp.
+          </p>
+        </header>
+
+        <div class="faq-list" data-reveal>
+          <article class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-1"
+              >
+                <span>¿Cuáles son los plazos reales de entrega?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel">
+              <div class="faq-panel__inner">
+                <p>
+                  Depende de la profundidad del servicio y de qué tan rápido recibamos tu Brief
+                  completo y las aprobaciones de cada fase. En promedio, un Logotipo toma de 7 a 10
+                  días hábiles; una Identidad Visual o Sistema para Redes, de 2 a 3 semanas; y un
+                  Branding Integral o Activo Web, de 3 a 5 semanas. Confirmamos fechas exactas en
+                  la cotización antes de iniciar.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+              >
+                <span>¿Cómo funciona la inversión y el esquema de pago?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel">
+              <div class="faq-panel__inner">
+                <p>
+                  Todos los proyectos se respaldan con un contrato de alcance blindado y un
+                  <strong>anticipo del 50%</strong> para reservar agenda y habilitar el Brief
+                  privado. El 50% restante se cancela al aprobar el arte final, antes de la entrega
+                  de archivos editables. En proyectos de mayor alcance manejamos 50 / 25 / 25. Los
+                  pagos en bolívares se calculan a la tasa oficial BCV del día.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+              >
+                <span>¿Por qué no publican precios fijos en la web?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel">
+              <div class="faq-panel__inner">
+                <p>
+                  Porque no vendemos paquetes enlatados. No cuesta lo mismo ordenar la imagen de un
+                  negocio digital recién creado que estructurar una distribuidora con varias líneas
+                  de producto, empaques y puntos de venta. Cada proyecto se cotiza a medida tras
+                  diagnóstico, complejidad real y objetivos comerciales.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+              >
+                <span>¿Cuántas rondas de cambios incluye cada servicio?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="faq-panel">
+              <div class="faq-panel__inner">
+                <p>
+                  Definimos límites claros desde el inicio para proteger el cronograma y el criterio
+                  estratégico: <strong>Diseño de Logotipo</strong> incluye hasta 3 cambios
+                  puntuales; <strong>Identidad Visual, Branding Integral y Activos Web</strong>
+                  incluyen hasta 2 rondas de ajuste dentro de la dirección aprobada. Cambios que
+                  transformen el proyecto en otro rumbo distinto requieren una nueva cotización.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-5"
+              >
+                <span>¿Qué pasa si ya tengo logotipo y solo necesito ordenar mis redes o mi web?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-5" class="faq-panel">
+              <div class="faq-panel__inner">
+                <p>
+                  No siempre hace falta rediseñar el logo. En el diagnóstico evaluamos si tu base
+                  actual funciona y, si es así, trabajamos directamente con un
+                  <strong>Refrescamiento Visual</strong>, un <strong>Sistema Visual para Redes</strong>
+                  en lote cerrado o un <strong>Activo Web de Conversión</strong> adaptado a lo que ya
+                  tienes.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-6"
+              >
+                <span>¿Cómo es la dinámica de trabajo?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-6" class="faq-panel">
+              <div class="faq-panel__inner">
+                <p>
+                  Trato directo conmigo de principio a fin, sin intermediarios: empezamos con un
+                  diagnóstico comercial y acuerdo (cotización + 50%), pasamos a dirección creativa
+                  (Moodboard y estrategia), construimos y ajustamos sobre aplicaciones reales, y
+                  cerramos con la entrega organizada de archivos y acompañamiento de implementación.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =====================================================================
@@ -1348,10 +1629,23 @@
     </div>
   </div>
 
+  <!-- Barra fija inferior CTA solo en móvil (<= 820px) -->
+  <div id="mobile-sticky-cta" class="mobile-sticky-cta" aria-hidden="true">
+    <a
+      class="btn btn--primary"
+      href="https://wa.me/584126479197?text=Hola%20Isaac.%20Estuve%20revisando%20tu%20portafolio%20desde%20el%20celular%20y%20quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio."
+      target="_blank"
+      rel="noopener noreferrer"
+      data-wa-intent="sticky"
+    >
+      Cotizar por WhatsApp →
+    </a>
+  </div>
+
   <!-- Módulos JS (Sin dependencias externas ni compiladores) -->
   <script src="js/config.example.js" defer></script>
-  <script src="js/whatsapp.js" defer></script>
-  <script src="js/ui.js?v=4" defer></script>
+  <script src="js/whatsapp.js?v=2" defer></script>
+  <script src="js/ui.js?v=5" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

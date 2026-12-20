@@ -204,6 +204,108 @@
     });
   }
 
+  function initScrollProgress() {
+    var bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+
+    function updateProgress() {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - doc.clientHeight;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  function initMobileStickyCta() {
+    var ctaBar = document.getElementById("mobile-sticky-cta");
+    var hero = document.getElementById("inicio");
+    var footer = document.querySelector("footer.site-footer");
+    if (!ctaBar || !hero || !("IntersectionObserver" in window)) return;
+
+    var heroVisible = true;
+    var footerVisible = false;
+
+    function syncVisibility() {
+      var shouldShow = !heroVisible && !footerVisible;
+      ctaBar.classList.toggle("is-visible", shouldShow);
+      ctaBar.setAttribute("aria-hidden", String(!shouldShow));
+    }
+
+    var heroObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          heroVisible = entry.isIntersecting;
+        });
+        syncVisibility();
+      },
+      { threshold: 0.05 }
+    );
+    heroObserver.observe(hero);
+
+    if (footer) {
+      var footerObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            footerVisible = entry.isIntersecting;
+          });
+          syncVisibility();
+        },
+        { threshold: 0.02 }
+      );
+      footerObserver.observe(footer);
+    }
+
+    syncVisibility();
+  }
+
+  function initMobileServiceAccordions() {
+    var toggles = document.querySelectorAll(".service-mobile-toggle");
+    if (!toggles.length) return;
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".service-card");
+        if (!card) return;
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        var nextState = !expanded;
+        btn.setAttribute("aria-expanded", String(nextState));
+        card.classList.toggle("is-expanded", nextState);
+        var label = btn.querySelector(".service-mobile-toggle__label");
+        if (label) {
+          label.textContent = nextState ? "Ocultar alcance" : "Ver alcance";
+        }
+      });
+    });
+  }
+
+  function initFaqAccordion() {
+    var triggers = document.querySelectorAll(".faq-trigger");
+    if (!triggers.length) return;
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var currentItem = btn.closest(".faq-item");
+        if (!currentItem) return;
+        var wasOpen = btn.getAttribute("aria-expanded") === "true";
+
+        triggers.forEach(function (otherBtn) {
+          var otherItem = otherBtn.closest(".faq-item");
+          otherBtn.setAttribute("aria-expanded", "false");
+          if (otherItem) otherItem.classList.remove("is-open");
+        });
+
+        if (!wasOpen) {
+          btn.setAttribute("aria-expanded", "true");
+          currentItem.classList.add("is-open");
+        }
+      });
+    });
+  }
+
   function initRoadmaps() {
     var toggles = document.querySelectorAll(".roadmap-toggle");
     if (!toggles.length) return;
@@ -225,10 +327,14 @@
   window.ISAAC_FORJA = window.ISAAC_FORJA || {};
   window.ISAAC_FORJA.initUI = function () {
     initNavigation();
+    initScrollProgress();
     initReveal();
     initCurrentYear();
     initSheetLightbox();
     initMotionCards();
     initRoadmaps();
+    initMobileServiceAccordions();
+    initFaqAccordion();
+    initMobileStickyCta();
   };
 })();

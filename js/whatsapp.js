@@ -22,6 +22,8 @@
       "Hola Isaac. Me interesa cotizar Estrategia + Sistema Visual para Redes (lote cerrado sin gestión mensual). Quedo atento a tu disponibilidad.",
     web:
       "Hola Isaac. Me interesa cotizar un Activo Web de Conversión (Hub de Enlaces, Landing Page o Catálogo Digital). Mi objetivo es: ",
+    sticky:
+      "Hola Isaac. Estuve revisando tu portafolio desde el celular y quiero cotizar un proyecto para mi negocio.",
     footer:
       "Hola Isaac. Mi negocio creció y necesito actualizar nuestra imagen con criterio profesional. Me gustaría solicitar una cotización."
   };
