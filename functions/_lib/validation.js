@@ -1,0 +1,255 @@
+/**
+ * ISAAC FORJA — Validación estricta server-side para propuestas y cotizaciones.
+ */
+
+const SLUG_REGEX = /^[a-z0-9](?:[a-z0-9-]{1,46}[a-z0-9])?$/;
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const ALLOWED_PAYMENT_PLANS = new Set(["50/50", "50/25/25"]);
+const ALLOWED_MATURITY_LEVELS = new Set(["", "Básico", "Intermedio", "Crítico"]);
+const ALLOWED_PRIORITIES = new Set(["Alta", "Media", "Baja"]);
+const MIN_FINDINGS = 3;
+const MAX_FINDINGS = 10;
+
+function cleanString(value, maxLen) {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").trim().slice(0, maxLen);
+}
+
+function cleanSingleLine(value, maxLen) {
+  return cleanString(value, maxLen).replace(/\s+/g, " ");
+}
+
+export function normalizeSlug(raw) {
+  if (typeof raw !== "string") return "";
+  return raw
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function isValidSlug(slug) {
+  return typeof slug === "string" && SLUG_REGEX.test(slug) && slug.length >= 2 && slug.length <= 48;
+}
+
+function parseDeliverables(input) {
+  if (Array.isArray(input)) {
+    return input
+      .map((item) => cleanSingleLine(String(item || ""), 220))
+      .filter(Boolean)
+      .slice(0, 14);
+  }
+  if (typeof input === "string") {
+    return input
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .map((line) => cleanSingleLine(line.replace(/^[-*•]\s*/, ""), 220))
+      .filter(Boolean)
+      .slice(0, 14);
+  }
+  return [];
+}
+
+function parsePositiveNumber(value) {
+  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+    return Math.round(value * 100) / 100;
+  }
+  if (typeof value === "string") {
+    const normalized = value.trim().replace(/\s+/g, "").replace(",", ".");
+    if (!normalized) return null;
+    const parsed = Number(normalized);
+    if (Number.isFinite(parsed) && parsed > 0) {
+      return Math.round(parsed * 100) / 100;
+    }
+  }
+  return null;
+}
+
+/**
+ * Valida y normaliza un objeto de propuesta recibido desde el panel /admin o API.
+ */
+export function validateProposalPayload(payload, forcedSlug) {
+  const errors = [];
+  if (!payload || typeof payload !== "object") {
+    return { ok: false, errors: ["El cuerpo de la solicitud no es un JSON válido."] };
+  }
+
+  const slug = forcedSlug ? normalizeSlug(forcedSlug) : normalizeSlug(payload.slug);
+  if (!isValidSlug(slug)) {
+    errors.push(
+      "El slug debe tener entre 2 y 48 caracteres y contener solo letras minúsculas, números y guiones (ej. grupo-shekina o gs-2026)."
+    );
+  }
+
+  const client = payload.client && typeof payload.client === "object" ? payload.client : payload;
+  const clientName = cleanSingleLine(client.name ?? payload.clientName, 120);
+  const company = cleanSingleLine(client.company ?? payload.company, 140);
+  const date = cleanSingleLine(client.date ?? payload.date, 10);
+  const validityRaw = Number(client.validityDays ?? payload.validityDays);
+
+  if (!clientName) errors.push("El nombre del cliente es obligatorio.");
+  if (!company) errors.push("La marca o empresa del cliente es obligatoria.");
+  if (!DATE_REGEX.test(date)) {
+    errors.push("La fecha debe tener formato válido AAAA-MM-DD.");
+  } else {
+    const parsedDate = new Date(`${date}T12:00:00Z`);
+    if (Number.isNaN(parsedDate.getTime())) {
+      errors.push("La fecha ingresada no es válida.");
+    }
+  }
+  if (!Number.isInteger(validityRaw) || validityRaw < 1 || validityRaw > 180) {
+    errors.push("La validez de la propuesta debe ser un número entero entre 1 y 180 días.");
+  }
+
+  // Diagnóstico de Puntos de Fuga (compatible con formato anterior y extendido)
+  const diagnosisInput = payload.diagnosis && typeof payload.diagnosis === "object" ? payload.diagnosis : {};
+  const diagTitle = cleanSingleLine(diagnosisInput.title, 180);
+  const executiveSummary = cleanString(diagnosisInput.executiveSummary, 2000);
+  const maturityLevelRaw = cleanSingleLine(diagnosisInput.maturityLevel, 30);
+  const conclusion = cleanString(diagnosisInput.conclusion, 2000);
+  const rawFindings = Array.isArray(diagnosisInput.findings) ? diagnosisInput.findings : [];
+
+  if (!diagTitle) errors.push("El título del Diagnóstico de Puntos de Fuga es obligatorio.");
+  if (!executiveSummary) errors.push("El resumen ejecutivo del diagnóstico es obligatorio.");
+  if (!ALLOWED_MATURITY_LEVELS.has(maturityLevelRaw)) {
+    errors.push("El nivel de madurez debe ser 'Básico', 'Intermedio', 'Crítico' o dejarse vacío.");
+  }
+  if (rawFindings.length < MIN_FINDINGS || rawFindings.length > MAX_FINDINGS) {
+    errors.push(`El diagnóstico debe incluir entre ${MIN_FINDINGS} y ${MAX_FINDINGS} hallazgos.`);
+  }
+
+  const findings = [];
+  for (let i = 0; i < Math.min(rawFindings.length, MAX_FINDINGS); i += 1) {
+    const f = rawFindings[i] && typeof rawFindings[i] === "object" ? rawFindings[i] : {};
+    const title = cleanSingleLine(f.title, 140);
+    const category = cleanSingleLine(f.category, 60);
+    const priorityRaw = cleanSingleLine(f.priority, 20);
+    const problem = cleanString(f.problem, 1200);
+    const evidence = cleanString(f.evidence, 900);
+    const impact = cleanString(f.impact, 900);
+    const solution = cleanString(f.solution, 900);
+
+    if (priorityRaw && !ALLOWED_PRIORITIES.has(priorityRaw)) {
+      errors.push(`La prioridad del hallazgo ${i + 1} debe ser 'Alta', 'Media' o 'Baja'.`);
+    }
+    if (!problem || !impact || !solution) {
+      errors.push(
+        `El hallazgo ${i + 1} debe completar diagnóstico detallado (problema), impacto comercial y solución recomendada.`
+      );
+    }
+
+    findings.push({
+      title,
+      category,
+      priority: priorityRaw,
+      problem,
+      evidence,
+      impact,
+      solution
+    });
+  }
+
+  // Cotización Formal
+  const quoteInput = payload.quote && typeof payload.quote === "object" ? payload.quote : {};
+  const rawTiers = Array.isArray(quoteInput.tiers) ? quoteInput.tiers : [];
+  if (rawTiers.length < 1 || rawTiers.length > 3) {
+    errors.push("La cotización debe incluir entre 1 y 3 niveles de inversión.");
+  }
+
+  const tiers = [];
+  for (let i = 0; i < Math.min(rawTiers.length, 3); i += 1) {
+    const t = rawTiers[i] && typeof rawTiers[i] === "object" ? rawTiers[i] : {};
+    const name = cleanSingleLine(t.name, 100);
+    const description = cleanString(t.description, 450);
+    const deliverables = parseDeliverables(t.deliverables);
+    const priceUsd = parsePositiveNumber(t.priceUsd);
+    const recommended = Boolean(t.recommended);
+
+    if (!name) errors.push(`El nivel ${i + 1} debe tener un nombre.`);
+    if (!description) errors.push(`El nivel ${i + 1} debe incluir una descripción.`);
+    if (deliverables.length < 1) {
+      errors.push(`El nivel ${i + 1} debe incluir al menos 1 entregable.`);
+    }
+    if (priceUsd === null || priceUsd > 500000) {
+      errors.push(`El nivel ${i + 1} debe tener un precio válido en USD mayor a 0.`);
+    }
+
+    tiers.push({
+      name,
+      description,
+      deliverables,
+      priceUsd: priceUsd ?? 0,
+      recommended
+    });
+  }
+
+  const paymentPlan = cleanSingleLine(quoteInput.paymentPlan, 20);
+  if (!ALLOWED_PAYMENT_PLANS.has(paymentPlan)) {
+    errors.push("El esquema de pago debe ser '50/50' o '50/25/25'.");
+  }
+
+  const bcvRate = parsePositiveNumber(quoteInput.bcvRate);
+  if (bcvRate === null || bcvRate > 1000000) {
+    errors.push("La tasa BCV de referencia debe ser un número positivo válido.");
+  }
+
+  const deliveryEstimate = cleanSingleLine(quoteInput.deliveryEstimate, 160);
+  if (!deliveryEstimate) {
+    errors.push("El plazo estimado de entrega es obligatorio.");
+  }
+
+  const conditions = cleanString(quoteInput.conditions, 1800);
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  const nowIso = new Date().toISOString();
+  const data = {
+    slug,
+    client: {
+      name: clientName,
+      company,
+      date,
+      validityDays: validityRaw
+    },
+    diagnosis: {
+      title: diagTitle,
+      executiveSummary,
+      maturityLevel: maturityLevelRaw,
+      findings,
+      conclusion
+    },
+    quote: {
+      tiers,
+      paymentPlan,
+      bcvRate,
+      deliveryEstimate,
+      conditions
+    },
+    updatedAt: nowIso
+  };
+
+  return { ok: true, data };
+}
+
+export function buildProposalMetadata(proposal) {
+  const prices = proposal.quote.tiers.map((t) => Number(t.priceUsd)).filter((n) => Number.isFinite(n));
+  const minPrice = prices.length ? Math.min(...prices) : 0;
+  const maxPrice = prices.length ? Math.max(...prices) : 0;
+
+  return {
+    slug: proposal.slug,
+    clientName: proposal.client.name.slice(0, 80),
+    company: proposal.client.company.slice(0, 80),
+    date: proposal.client.date,
+    validityDays: proposal.client.validityDays,
+    tierCount: proposal.quote.tiers.length,
+    minPrice,
+    maxPrice,
+    updatedAt: proposal.updatedAt
+  };
+}
