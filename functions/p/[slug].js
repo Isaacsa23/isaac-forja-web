@@ -39,7 +39,7 @@ function renderNotFoundPage(slug) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=1" />
+  <link rel="stylesheet" href="/css/proposals.css?v=2" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -83,7 +83,7 @@ function renderKvUnavailablePage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=1" />
+  <link rel="stylesheet" href="/css/proposals.css?v=2" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -287,7 +287,7 @@ function renderProposalPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=1" />
+  <link rel="stylesheet" href="/css/proposals.css?v=2" />
 </head>
 <body class="proposal-body" data-proposal-slug="${safeSlug}" data-stage="diagnosis">
   <!-- Barra fija de progreso de lectura (0% a 100%, oculta en PDF) -->
@@ -414,7 +414,24 @@ function renderProposalPage(proposal) {
                 height="37"
               />
               <p class="quote-tagline">Identidad visual con estructura y carácter.</p>
-              <p class="quote-location">Isaac Santana Parra · San Diego, Valencia, Carabobo, Venezuela</p>
+              <dl class="quote-issuer-info">
+                <div>
+                  <dt>Prestador del servicio</dt>
+                  <dd>Isaac Santana Parra</dd>
+                </div>
+                <div>
+                  <dt>RIF</dt>
+                  <dd>V-18178885-9 (Persona Natural)</dd>
+                </div>
+                <div>
+                  <dt>Ubicación</dt>
+                  <dd>San Diego, Valencia, Edo. Carabobo, Venezuela</dd>
+                </div>
+                <div>
+                  <dt>Contacto</dt>
+                  <dd>0412-6479197 · <a href="https://isaacforja.pages.dev" target="_blank" rel="noopener noreferrer">https://isaacforja.pages.dev</a></dd>
+                </div>
+              </dl>
             </div>
             <div class="quote-header__meta">
               <span class="tech-label tech-label--dark">SECCIÓN 02 · COTIZACIÓN FORMAL</span>
@@ -493,12 +510,17 @@ function renderProposalPage(proposal) {
 
           <!-- Pie institucional para impresión PDF -->
           <footer class="quote-print-footer">
-            <div>
-              <strong>ISAAC FORJA</strong> · Identidad Visual &amp; Branding Estratégico
+            <div class="quote-print-footer__top">
+              <div>
+                <strong>ISAAC FORJA</strong> · Isaac Santana Parra · RIF: V-18178885-9 (Persona Natural)
+              </div>
+              <div>
+                0412-6479197 · https://isaacforja.pages.dev · Propuesta <strong>${safeSlug}</strong>
+              </div>
             </div>
-            <div>
-              WhatsApp: +58 412-6479197 · Propuesta <strong>${safeSlug}</strong>
-            </div>
+            <p class="quote-fiscal-disclaimer">
+              Documento comercial de presupuesto; no constituye factura fiscal.
+            </p>
           </footer>
 
           <!-- Acciones web (ocultas al imprimir PDF) -->

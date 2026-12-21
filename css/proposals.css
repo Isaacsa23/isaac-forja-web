@@ -473,6 +473,79 @@
   cursor: pointer;
 }
 
+.template-picker-group {
+  background-color: rgba(254, 231, 21, 0.05);
+  border: 1px solid rgba(254, 231, 21, 0.25);
+  border-radius: var(--radius-xs);
+  padding: 0.7rem 0.85rem;
+}
+
+.template-picker-group .field-label {
+  color: var(--color-lemon);
+}
+
+.clauses-panel {
+  background-color: rgba(16, 24, 32, 0.55);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.clauses-panel__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.clauses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.clause-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  background-color: var(--color-midnight);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-precision);
+}
+
+.clause-check-item:hover {
+  border-color: var(--color-lemon);
+}
+
+.clause-check-item input[type="checkbox"] {
+  margin-top: 0.18rem;
+  accent-color: var(--color-lemon);
+  flex-shrink: 0;
+}
+
+.clause-check-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--color-parchment);
+  line-height: 1.3;
+}
+
+.clause-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-lemon);
+}
+
 .form-alert {
   padding: 0.85rem 1rem;
   border-radius: var(--radius-xs);
@@ -1006,6 +1079,33 @@
   color: var(--color-midnight);
 }
 
+.quote-issuer-info {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--color-midnight);
+}
+
+.quote-issuer-info dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-dark-muted);
+}
+
+.quote-issuer-info dd {
+  font-weight: 600;
+  color: var(--color-midnight);
+}
+
+.quote-issuer-info a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .quote-location {
   font-size: 0.85rem;
   color: var(--color-text-dark-muted);
@@ -1278,13 +1378,27 @@
 
 .quote-print-footer {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.45rem;
   border-top: 1px solid rgba(16, 24, 32, 0.18);
   padding-top: 0.95rem;
   font-size: 0.8rem;
   color: var(--color-text-dark-muted);
+}
+
+.quote-print-footer__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.quote-fiscal-disclaimer {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: var(--color-text-dark-muted);
+  border-top: 1px dashed rgba(16, 24, 32, 0.16);
+  padding-top: 0.4rem;
 }
 
 .quote-actions {
@@ -1336,7 +1450,8 @@
   .tiers-grid--2,
   .tiers-grid--3,
   .form-row--2,
-  .form-row--3 {
+  .form-row--3,
+  .clauses-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .proposal-stage-status {
@@ -1480,8 +1595,18 @@
     font-size: 0.78rem !important;
   }
 
+  .quote-issuer-info {
+    font-size: 0.74rem !important;
+    gap: 0.22rem !important;
+    margin-top: 0.45rem !important;
+  }
+
   .quote-print-footer {
     margin-top: 0.5rem !important;
-    font-size: 0.74rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  .quote-fiscal-disclaimer {
+    font-size: 0.68rem !important;
   }
 }

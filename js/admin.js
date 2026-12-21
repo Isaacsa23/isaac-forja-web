@@ -10,6 +10,176 @@
   var minFindings = 3;
   var maxFindings = 10;
 
+  var SERVICE_TEMPLATES = [
+    {
+      id: "logo",
+      label: "Diseño de Logotipo ($120)",
+      name: "Diseño de Logotipo",
+      priceUsd: 120,
+      description: "Desarrollo de logotipo con criterio comercial, listo para operar en soportes digitales e impresos.",
+      deliverables: [
+        "2 propuestas conceptuales justificadas",
+        "Mockups de referencia para visualización real",
+        "Entrega en archivo vectorial .EPS",
+        "Variantes oficiales (claro, oscuro y una tinta)"
+      ]
+    },
+    {
+      id: "identidad",
+      label: "Identidad Visual / Refrescamiento ($300)",
+      name: "Identidad Visual / Refrescamiento",
+      priceUsd: 300,
+      description: "Sistema visual coherente y escalable para dejar atrás la imagen improvisada y elevar el valor percibido.",
+      deliverables: [
+        "Logotipo principal y variantes",
+        "Paleta de colores oficial y tipografías",
+        "Marcos fotográficos y patrones gráficos",
+        "Manual de Marca Base",
+        "1 aplicación gráfica incluida sin costo a elegir (papelería corporativa, uniforme, valla/fachada, volantes o equivalente)"
+      ]
+    },
+    {
+      id: "branding",
+      label: "Branding Integral / Rebranding ($600)",
+      name: "Branding Integral / Rebranding",
+      priceUsd: 600,
+      description: "Reestructuración estratégica completa de la marca para posicionamiento sólido y escalabilidad comercial.",
+      deliverables: [
+        "Diagnóstico estratégico y plataforma de marca",
+        "Identidad verbal (tono, voz y mensajes clave)",
+        "Dirección visual completa y sistema gráfico",
+        "Manual de marca integral",
+        "Prompts Maestros / Brand OS"
+      ]
+    },
+    {
+      id: "redes-base",
+      label: "Redes — Plan Base ($250/mes)",
+      name: "Redes — Plan Base (Mensual)",
+      priceUsd: 250,
+      description: "Presencia mensual estructurada con estrategia base, contenido comercial y activación en Meta Ads.",
+      deliverables: [
+        "Estrategia inicial (competidores, nicho, tono y voz)",
+        "Cronograma mensual de contenidos",
+        "9 piezas totales (hasta 2 carruseles máx. 5 láminas, hasta 2 Reels edición básica + portada, 5 posts estáticos)",
+        "Activación de 1 campaña en Meta Ads",
+        "Reporte final de resultados"
+      ]
+    },
+    {
+      id: "redes-estandar",
+      label: "Redes — Plan Estándar ($330/mes)",
+      name: "Redes — Plan Estándar (Mensual)",
+      priceUsd: 330,
+      description: "Ritmo constante de contenido y pauta publicitaria para marcas en etapa de consolidación comercial.",
+      deliverables: [
+        "Estrategia inicial y cronograma mensual",
+        "12 piezas totales (hasta 3 carruseles máx. 5–6 láminas, hasta 3 Reels edición básica + portada, 6 posts estáticos)",
+        "Activación de hasta 2 campañas en Meta Ads",
+        "Reporte final con ajustes en renovación"
+      ]
+    },
+    {
+      id: "redes-crecimiento",
+      label: "Redes — Plan Crecimiento ($390/mes)",
+      name: "Redes — Plan Crecimiento (Mensual)",
+      priceUsd: 390,
+      description: "Mayor volumen creativo y experimentación con pruebas A/B en pauta para acelerar adquisición.",
+      deliverables: [
+        "Estrategia inicial y cronograma mensual",
+        "15 piezas totales (hasta 4 carruseles máx. 5–6 láminas, hasta 4 Reels edición básica + portada, 7 posts estáticos)",
+        "Activación de hasta 3 campañas en Meta Ads con pruebas A/B",
+        "Reporte final de resultados"
+      ]
+    },
+    {
+      id: "redes-presencia",
+      label: "Redes — Plan Presencia Total ($500/mes)",
+      name: "Redes — Plan Presencia Total (Mensual)",
+      priceUsd: 500,
+      description: "Cobertura integral de alto impacto con optimización quincenal de campañas y volumen completo mensual.",
+      deliverables: [
+        "Estrategia inicial y cronograma mensual",
+        "20 piezas totales (hasta 5 carruseles máx. 6 láminas, hasta 5 Reels edición básica + portada, 10 posts estáticos)",
+        "Activación de hasta 4 campañas en Meta Ads con optimización quincenal",
+        "Reporte final de resultados"
+      ]
+    },
+    {
+      id: "web-landing",
+      label: "Web — Landing Page de Conversión ($220)",
+      name: "Web — Landing Page de Conversión",
+      priceUsd: 220,
+      description: "Página de aterrizaje optimizada para convertir tráfico de redes y anuncios en contactos directos por WhatsApp.",
+      deliverables: [
+        "Diseño a medida Mobile-First y responsive",
+        "CTA directo a WhatsApp",
+        "SEO base on-page",
+        "Analítica instalada (GTM / GA4)",
+        "Configuración técnica DNS"
+      ]
+    },
+    {
+      id: "web-corporativo",
+      label: "Web — Sitio Corporativo / Catálogo ($450)",
+      name: "Web — Sitio Corporativo / Catálogo",
+      priceUsd: 450,
+      description: "Infraestructura web completa para presentar portafolio, productos o propiedades con captura de leads.",
+      deliverables: [
+        "Múltiples secciones o catálogo con filtros",
+        "Fichas de productos / propiedades",
+        "Captura de leads directa a WhatsApp",
+        "Analítica instalada (GTM / GA4)",
+        "Configuración técnica DNS"
+      ]
+    }
+  ];
+
+  var CLAUSE_PRESETS = [
+    {
+      id: "respaldo-anual",
+      label: "Respaldo Anual ($30/año)",
+      group: "Add-on",
+      text: "Opcional — Respaldo Anual de Archivos en la Nube: $30 USD pago único anual (custodia de editables, vectores y activos finales durante 12 meses)."
+    },
+    {
+      id: "prompts-maestros",
+      label: "Prompts Maestros ($50–$80)",
+      group: "Add-on",
+      text: "Opcional — Módulo de Prompts Maestros de IA para la marca: inversión adicional entre $50 y $80 USD según alcance."
+    },
+    {
+      id: "aplicacion-extra",
+      label: "Aplicación Extra ($35–$50)",
+      group: "Add-on",
+      text: "Opcional — Aplicaciones gráficas adicionales de identidad visual (fuera de la 1 incluida): desde $35 a $50 USD c/u según complejidad."
+    },
+    {
+      id: "meta-ads",
+      label: "Cláusula Meta Ads",
+      group: "Cláusula",
+      text: "Meta Ads: incluye configuración, segmentación y activación hasta el límite del plan. El presupuesto de pauta corre por cuenta del cliente directamente en Meta."
+    },
+    {
+      id: "reels-carruseles",
+      label: "Cláusula Reels y Carruseles",
+      group: "Cláusula",
+      text: "Reels y Carruseles: los Reels incluidos son de edición básica (hasta 45–60 s, cortes, subtítulos, música y portada; el cliente suministra las tomas). Carruseles con tope de 5–6 láminas. Ambos cuentan dentro del total de piezas del mes."
+    },
+    {
+      id: "dominio-web",
+      label: "Cláusula Dominio Web",
+      group: "Cláusula",
+      text: "Dominio Web: el dominio (.com o similar) corre por cuenta del cliente (aprox. $12–$15/año). La configuración técnica y vinculación DNS están incluidas."
+    },
+    {
+      id: "nota-inicio",
+      label: "Nota de inicio estándar",
+      group: "Cláusula",
+      text: "El proyecto inicia con el pago del anticipo acordado y la entrega del brief. Las condiciones detalladas de propiedad intelectual, revisiones y plazos se formalizan en el Contrato de Prestación de Servicios tras aprobar esta cotización."
+    }
+  ];
+
   var form = document.getElementById("proposal-form");
   var listEl = document.getElementById("proposals-list");
   var statusEl = document.getElementById("admin-status");
@@ -19,6 +189,8 @@
   var findingsContainer = document.getElementById("findings-container");
   var addFindingBtn = document.getElementById("btn-add-finding");
   var tiersContainer = document.getElementById("tiers-container");
+  var clausesContainer = document.getElementById("clauses-checkboxes");
+  var conditionsInput = document.getElementById("quote-conditions");
   var addTierBtn = document.getElementById("btn-add-tier");
   var saveBtn = document.getElementById("btn-save-proposal");
   var resetBtn = document.getElementById("btn-reset-form");
@@ -196,6 +368,72 @@
     return result;
   }
 
+  function buildTemplateOptionsHtml() {
+    var html = '<option value="">— Selecciona una plantilla para rellenar —</option>';
+    for (var i = 0; i < SERVICE_TEMPLATES.length; i += 1) {
+      var tpl = SERVICE_TEMPLATES[i];
+      html += '<option value="' + escapeText(tpl.id) + '">' + escapeText(tpl.label) + "</option>";
+    }
+    return html;
+  }
+
+  function findTemplateById(id) {
+    for (var i = 0; i < SERVICE_TEMPLATES.length; i += 1) {
+      if (SERVICE_TEMPLATES[i].id === id) return SERVICE_TEMPLATES[i];
+    }
+    return null;
+  }
+
+  function syncClauseCheckboxes() {
+    if (!clausesContainer || !conditionsInput) return;
+    var current = conditionsInput.value || "";
+    var boxes = clausesContainer.querySelectorAll(".js-clause-checkbox");
+    for (var i = 0; i < boxes.length; i += 1) {
+      var text = boxes[i].getAttribute("data-clause-text") || "";
+      boxes[i].checked = Boolean(text) && current.indexOf(text) !== -1;
+    }
+  }
+
+  function toggleClauseText(text, shouldInclude) {
+    if (!conditionsInput || !text) return;
+    var lines = (conditionsInput.value || "")
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .map(function (line) { return line.trim(); })
+      .filter(Boolean);
+
+    var existingIdx = lines.indexOf(text);
+    if (shouldInclude) {
+      if (existingIdx === -1) lines.push(text);
+    } else if (existingIdx !== -1) {
+      lines.splice(existingIdx, 1);
+    }
+    conditionsInput.value = lines.join("\n");
+  }
+
+  function renderClauseCheckboxes() {
+    if (!clausesContainer) return;
+    clausesContainer.innerHTML = "";
+    for (var i = 0; i < CLAUSE_PRESETS.length; i += 1) {
+      (function (preset) {
+        var label = document.createElement("label");
+        label.className = "clause-check-item";
+        label.innerHTML =
+          '<input type="checkbox" class="js-clause-checkbox" data-clause-text="' + escapeText(preset.text) + '" />' +
+          '<span class="clause-check-copy">' +
+            '<strong>' + escapeText(preset.label) + "</strong>" +
+            '<span class="clause-tag">' + escapeText(preset.group) + "</span>" +
+          "</span>";
+        var cb = label.querySelector(".js-clause-checkbox");
+        cb.addEventListener("change", function () {
+          toggleClauseText(preset.text, cb.checked);
+        });
+        clausesContainer.appendChild(label);
+      })(CLAUSE_PRESETS[i]);
+    }
+    syncClauseCheckboxes();
+  }
+
   function createTierCard(tier, index) {
     var card = document.createElement("div");
     card.className = "tier-editor-card";
@@ -211,6 +449,10 @@
           "</label>" +
           '<button type="button" class="mini-btn mini-btn--danger js-remove-tier">Quitar</button>' +
         "</div>" +
+      "</div>" +
+      '<div class="field-group template-picker-group">' +
+        '<label class="field-label">Cargar plantilla de servicio</label>' +
+        '<select class="field-input js-tier-template">' + buildTemplateOptionsHtml() + "</select>" +
       "</div>" +
       '<div class="form-row form-row--2">' +
         '<div class="field-group">' +
@@ -230,6 +472,16 @@
         '<label class="field-label">Entregables (uno por línea) *</label>' +
         '<textarea rows="4" class="field-textarea js-tier-deliverables" placeholder="Logotipo principal + variantes&#10;Paleta cromática y tipografías&#10;Archivos vectoriales editables" required>' + escapeText(deliverablesText) + "</textarea>" +
       "</div>";
+
+    var templateSelect = card.querySelector(".js-tier-template");
+    templateSelect.addEventListener("change", function () {
+      var tpl = findTemplateById(templateSelect.value);
+      if (!tpl) return;
+      card.querySelector(".js-tier-name").value = tpl.name;
+      card.querySelector(".js-tier-price").value = String(tpl.priceUsd);
+      card.querySelector(".js-tier-desc").value = tpl.description;
+      card.querySelector(".js-tier-deliverables").value = tpl.deliverables.join("\n");
+    });
 
     var removeBtn = card.querySelector(".js-remove-tier");
     removeBtn.addEventListener("click", function () {
@@ -317,6 +569,7 @@
     ]);
     setEditingMode(null, null);
     highlightActiveListItem(null);
+    syncClauseCheckboxes();
   }
 
   function highlightActiveListItem(slug) {
@@ -353,6 +606,7 @@
     document.getElementById("bcv-rate").value = proposal.quote?.bcvRate || "";
     document.getElementById("delivery-estimate").value = proposal.quote?.deliveryEstimate || "";
     document.getElementById("quote-conditions").value = proposal.quote?.conditions || "";
+    syncClauseCheckboxes();
 
     setEditingMode(proposal.slug, proposal.client?.company);
     highlightActiveListItem(proposal.slug);
@@ -562,6 +816,10 @@
   });
 
   // Inicialización
+  renderClauseCheckboxes();
+  if (conditionsInput) {
+    conditionsInput.addEventListener("input", syncClauseCheckboxes);
+  }
   resetForm();
   loadList();
 })();

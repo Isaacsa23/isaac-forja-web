@@ -21,7 +21,7 @@ function renderConfigErrorPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=1" />
+  <link rel="stylesheet" href="/css/proposals.css?v=2" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -54,7 +54,7 @@ function renderLoginPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=1" />
+  <link rel="stylesheet" href="/css/proposals.css?v=2" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -146,7 +146,7 @@ function renderAdminDashboard(hasKvBinding) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=1" />
+  <link rel="stylesheet" href="/css/proposals.css?v=2" />
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -307,8 +307,16 @@ function renderAdminDashboard(hasKvBinding) {
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="quote-conditions">Condiciones breves</label>
-              <textarea id="quote-conditions" name="conditions" rows="3" class="field-textarea" placeholder="Ej. Los montos expresados en bolívares son referenciales según tasa oficial BCV del día de pago. No incluye impresión ni costos de terceros."></textarea>
+              <div class="clauses-panel">
+                <div class="clauses-panel__head">
+                  <span class="field-label">Opcionales / Add-ons y cláusulas rápidas</span>
+                  <span class="field-hint">Marca o desmarca para insertar/retirar cada línea sin borrar tu texto personalizado.</span>
+                </div>
+                <div id="clauses-checkboxes" class="clauses-grid"></div>
+              </div>
+
+              <label class="field-label" for="quote-conditions">Condiciones comerciales</label>
+              <textarea id="quote-conditions" name="conditions" rows="5" class="field-textarea" placeholder="Ej. Los montos expresados en bolívares son referenciales según tasa oficial BCV del día de pago. No incluye impresión ni costos de terceros."></textarea>
             </div>
           </fieldset>
 
@@ -325,7 +333,7 @@ function renderAdminDashboard(hasKvBinding) {
     </div>
   </main>
 
-  <script src="/js/admin.js?v=1" defer></script>
+  <script src="/js/admin.js?v=2" defer></script>
 </body>
 </html>`;
 }
