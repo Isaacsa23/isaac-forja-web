@@ -7,6 +7,7 @@ const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const ALLOWED_PAYMENT_PLANS = new Set(["50/50", "50/25/25"]);
 const ALLOWED_MATURITY_LEVELS = new Set(["", "Básico", "Intermedio", "Crítico"]);
 const ALLOWED_PRIORITIES = new Set(["Alta", "Media", "Baja"]);
+const ALLOWED_JURISDICTIONS = new Set(["VE", "INTL"]);
 const MIN_FINDINGS = 3;
 const MAX_FINDINGS = 10;
 
@@ -203,6 +204,29 @@ export function validateProposalPayload(payload, forcedSlug) {
 
   const conditions = cleanString(quoteInput.conditions, 1800);
 
+  // Contrato y estado de aprobación (opcional — retrocompatible con propuestas existentes)
+  const contractInput = payload.contract && typeof payload.contract === "object" ? payload.contract : {};
+  const contractApproved = Boolean(contractInput.approved);
+  const selectedTierRaw = Number(contractInput.selectedTierIndex);
+  const maxTierIndex = Math.max(0, tiers.length - 1);
+  const selectedTierIndex =
+    Number.isInteger(selectedTierRaw) && selectedTierRaw >= 0 && selectedTierRaw <= maxTierIndex
+      ? selectedTierRaw
+      : 0;
+  const clientDocument = cleanSingleLine(contractInput.clientDocument, 80);
+  const clientLocation = cleanSingleLine(contractInput.clientLocation, 140);
+  const clientEmail = cleanSingleLine(contractInput.clientEmail, 160);
+  const clientPhone = cleanSingleLine(contractInput.clientPhone, 60);
+  const paymentMethod = cleanSingleLine(contractInput.paymentMethod, 140);
+  const jurisdictionRaw = cleanSingleLine(contractInput.jurisdiction, 10).toUpperCase();
+  const jurisdiction = ALLOWED_JURISDICTIONS.has(jurisdictionRaw) ? jurisdictionRaw : "VE";
+  const contractDateRaw = cleanSingleLine(contractInput.contractDate, 10);
+  const contractDate = DATE_REGEX.test(contractDateRaw) ? contractDateRaw : "";
+
+  if (clientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+    errors.push("El correo electrónico del cliente para el contrato no tiene un formato válido.");
+  }
+
   if (errors.length > 0) {
     return { ok: false, errors };
   }
@@ -230,6 +254,17 @@ export function validateProposalPayload(payload, forcedSlug) {
       deliveryEstimate,
       conditions
     },
+    contract: {
+      approved: contractApproved,
+      selectedTierIndex,
+      clientDocument,
+      clientLocation,
+      clientEmail,
+      clientPhone,
+      paymentMethod,
+      jurisdiction,
+      contractDate
+    },
     updatedAt: nowIso
   };
 
@@ -250,6 +285,7 @@ export function buildProposalMetadata(proposal) {
     tierCount: proposal.quote.tiers.length,
     minPrice,
     maxPrice,
+    contractApproved: Boolean(proposal.contract && proposal.contract.approved),
     updatedAt: proposal.updatedAt
   };
 }

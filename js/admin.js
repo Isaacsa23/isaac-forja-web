@@ -201,7 +201,19 @@
   var editorHeading = document.getElementById("editor-heading");
   var editorQuickLinks = document.getElementById("editor-quick-links");
   var editorOpenLink = document.getElementById("editor-open-link");
+  var editorOpenContractLink = document.getElementById("editor-open-contract-link");
   var editorCopyWaBtn = document.getElementById("editor-copy-wa-btn");
+  var editorCopyContractBtn = document.getElementById("editor-copy-contract-btn");
+  var contractApprovedInput = document.getElementById("contract-approved");
+  var contractTierSelect = document.getElementById("contract-tier-index");
+  var contractSlugPreview = document.getElementById("contract-slug-preview");
+  var contractJurisdictionInput = document.getElementById("contract-jurisdiction");
+  var contractDocInput = document.getElementById("contract-doc");
+  var contractLocationInput = document.getElementById("contract-location");
+  var contractDateInput = document.getElementById("contract-date");
+  var contractEmailInput = document.getElementById("contract-email");
+  var contractPhoneInput = document.getElementById("contract-phone");
+  var contractPaymentMethodInput = document.getElementById("contract-payment-method");
 
   function todayIso() {
     var now = new Date();
@@ -262,6 +274,43 @@
   function updateSlugPreview() {
     var clean = normalizeSlug(slugInput.value);
     slugPreview.textContent = "/p/" + (clean || "tu-slug");
+    if (contractSlugPreview) {
+      contractSlugPreview.textContent = "/c/" + (clean || "tu-slug");
+    }
+  }
+
+  function refreshContractTierOptions(preferredIndex) {
+    if (!contractTierSelect) return;
+    var currentIdx =
+      typeof preferredIndex === "number"
+        ? preferredIndex
+        : Number(contractTierSelect.value || 0);
+    var cards = tiersContainer.querySelectorAll(".tier-editor-card");
+    contractTierSelect.innerHTML = "";
+    for (var i = 0; i < cards.length; i += 1) {
+      var nameVal = cards[i].querySelector(".js-tier-name")?.value.trim() || "Nivel " + (i + 1);
+      var priceVal = cards[i].querySelector(".js-tier-price")?.value.trim() || "";
+      var opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = "Nivel " + (i + 1) + ": " + nameVal + (priceVal ? " ($" + priceVal + " USD)" : "");
+      contractTierSelect.appendChild(opt);
+    }
+    if (currentIdx >= 0 && currentIdx < cards.length) {
+      contractTierSelect.value = String(currentIdx);
+    } else if (cards.length > 0) {
+      contractTierSelect.value = "0";
+    }
+  }
+
+  function updateContractQuickLinks(slug, isApproved) {
+    var showContract = Boolean(slug) && Boolean(isApproved);
+    if (editorOpenContractLink) {
+      editorOpenContractLink.hidden = !showContract;
+      if (showContract) editorOpenContractLink.href = "/c/" + slug;
+    }
+    if (editorCopyContractBtn) {
+      editorCopyContractBtn.hidden = !showContract;
+    }
   }
 
   function createFindingCard(finding, index) {
@@ -481,6 +530,14 @@
       card.querySelector(".js-tier-price").value = String(tpl.priceUsd);
       card.querySelector(".js-tier-desc").value = tpl.description;
       card.querySelector(".js-tier-deliverables").value = tpl.deliverables.join("\n");
+      refreshContractTierOptions();
+    });
+
+    card.querySelector(".js-tier-name").addEventListener("input", function () {
+      refreshContractTierOptions();
+    });
+    card.querySelector(".js-tier-price").addEventListener("input", function () {
+      refreshContractTierOptions();
     });
 
     var removeBtn = card.querySelector(".js-remove-tier");
@@ -503,6 +560,7 @@
       if (title) title.textContent = "Nivel " + (i + 1);
     }
     addTierBtn.disabled = cards.length >= maxTiers;
+    refreshContractTierOptions();
   }
 
   function renderTiers(tiers) {
@@ -534,7 +592,7 @@
     return result;
   }
 
-  function setEditingMode(slug, company) {
+  function setEditingMode(slug, company, isContractApproved) {
     editingSlug = slug || null;
     if (editingSlug) {
       editorModeLabel.textContent = "EDITANDO · " + editingSlug.toUpperCase();
@@ -544,12 +602,14 @@
       editorQuickLinks.hidden = false;
       editorOpenLink.href = "/p/" + editingSlug;
       saveBtn.textContent = "Actualizar Propuesta";
+      updateContractQuickLinks(editingSlug, isContractApproved);
     } else {
       editorModeLabel.textContent = "NUEVA PROPUESTA";
       editorHeading.textContent = "Crear Propuesta Comercial";
       slugInput.readOnly = false;
       editorQuickLinks.hidden = true;
       saveBtn.textContent = "Guardar Propuesta";
+      updateContractQuickLinks(null, false);
     }
     updateSlugPreview();
   }
@@ -567,7 +627,16 @@
       { name: "Opción Esencial", description: "", deliverables: [], priceUsd: "", recommended: false },
       { name: "Sistema Completo", description: "", deliverables: [], priceUsd: "", recommended: true }
     ]);
-    setEditingMode(null, null);
+    if (contractApprovedInput) contractApprovedInput.checked = false;
+    if (contractJurisdictionInput) contractJurisdictionInput.value = "VE";
+    if (contractDocInput) contractDocInput.value = "";
+    if (contractLocationInput) contractLocationInput.value = "";
+    if (contractDateInput) contractDateInput.value = "";
+    if (contractEmailInput) contractEmailInput.value = "";
+    if (contractPhoneInput) contractPhoneInput.value = "";
+    if (contractPaymentMethodInput) contractPaymentMethodInput.value = "";
+    refreshContractTierOptions(0);
+    setEditingMode(null, null, false);
     highlightActiveListItem(null);
     syncClauseCheckboxes();
   }
@@ -608,7 +677,18 @@
     document.getElementById("quote-conditions").value = proposal.quote?.conditions || "";
     syncClauseCheckboxes();
 
-    setEditingMode(proposal.slug, proposal.client?.company);
+    var contract = proposal.contract && typeof proposal.contract === "object" ? proposal.contract : {};
+    if (contractApprovedInput) contractApprovedInput.checked = Boolean(contract.approved);
+    if (contractJurisdictionInput) contractJurisdictionInput.value = contract.jurisdiction || "VE";
+    if (contractDocInput) contractDocInput.value = contract.clientDocument || "";
+    if (contractLocationInput) contractLocationInput.value = contract.clientLocation || "";
+    if (contractDateInput) contractDateInput.value = contract.contractDate || "";
+    if (contractEmailInput) contractEmailInput.value = contract.clientEmail || "";
+    if (contractPhoneInput) contractPhoneInput.value = contract.clientPhone || "";
+    if (contractPaymentMethodInput) contractPaymentMethodInput.value = contract.paymentMethod || "";
+    refreshContractTierOptions(Number(contract.selectedTierIndex || 0));
+
+    setEditingMode(proposal.slug, proposal.client?.company, Boolean(contract.approved));
     highlightActiveListItem(proposal.slug);
     clearStatus();
   }
@@ -633,8 +713,18 @@
             : "$" + item.minPrice + " – $" + item.maxPrice + " USD";
         }
 
+        var contractBadge = item.contractApproved
+          ? '<span class="contract-status-badge">Contrato activo</span>'
+          : "";
+        var contractLinkBtn = item.contractApproved
+          ? '<a class="mini-btn" href="/c/' + encodeURIComponent(item.slug) + '" target="_blank" rel="noopener noreferrer">Contrato ↗</a>'
+          : "";
+
         el.innerHTML =
-          '<div class="proposal-list-item__title">' + escapeText(item.company || item.slug) + "</div>" +
+          '<div class="proposal-list-item__head">' +
+            '<div class="proposal-list-item__title">' + escapeText(item.company || item.slug) + "</div>" +
+            contractBadge +
+          "</div>" +
           '<div class="proposal-list-item__meta">' +
             '<span class="proposal-list-item__slug">/p/' + escapeText(item.slug) + "</span>" +
             "<span>" + escapeText(item.clientName || "") + " · " + escapeText(item.date || "") + "</span>" +
@@ -643,6 +733,7 @@
           '<div class="proposal-list-item__actions">' +
             '<button type="button" class="mini-btn js-edit">Editar</button>' +
             '<a class="mini-btn" href="/p/' + encodeURIComponent(item.slug) + '" target="_blank" rel="noopener noreferrer">Ver ↗</a>' +
+            contractLinkBtn +
             '<button type="button" class="mini-btn js-copy">Copiar</button>' +
             '<button type="button" class="mini-btn mini-btn--danger js-delete">Eliminar</button>' +
           "</div>";
@@ -737,6 +828,17 @@
         bcvRate: Number(document.getElementById("bcv-rate").value),
         deliveryEstimate: document.getElementById("delivery-estimate").value.trim(),
         conditions: document.getElementById("quote-conditions").value.trim()
+      },
+      contract: {
+        approved: Boolean(contractApprovedInput && contractApprovedInput.checked),
+        selectedTierIndex: Number(contractTierSelect ? contractTierSelect.value : 0),
+        jurisdiction: contractJurisdictionInput ? contractJurisdictionInput.value : "VE",
+        clientDocument: contractDocInput ? contractDocInput.value.trim() : "",
+        clientLocation: contractLocationInput ? contractLocationInput.value.trim() : "",
+        contractDate: contractDateInput ? contractDateInput.value : "",
+        clientEmail: contractEmailInput ? contractEmailInput.value.trim() : "",
+        clientPhone: contractPhoneInput ? contractPhoneInput.value.trim() : "",
+        paymentMethod: contractPaymentMethodInput ? contractPaymentMethodInput.value.trim() : ""
       }
     };
   }
@@ -769,9 +871,12 @@
       }
 
       var saved = result.data.proposal;
-      setEditingMode(saved.slug, saved.client?.company);
+      var approved = Boolean(saved.contract && saved.contract.approved);
+      setEditingMode(saved.slug, saved.client?.company, approved);
       showStatus(
-        "Propuesta guardada correctamente. Enlace listo: " + buildShortUrl(saved.slug),
+        approved
+          ? "Propuesta guardada y contrato habilitado: " + window.location.origin + "/c/" + saved.slug
+          : "Propuesta guardada correctamente. Enlace listo: " + buildShortUrl(saved.slug),
         "success"
       );
       loadList();
@@ -809,6 +914,20 @@
       (company || "tu marca") + ": " + url;
     copyText(waText, "Enlace y mensaje copiados para WhatsApp.");
   });
+
+  if (editorCopyContractBtn) {
+    editorCopyContractBtn.addEventListener("click", function () {
+      if (!editingSlug) return;
+      var clientName = document.getElementById("client-name").value.trim();
+      var company = document.getElementById("client-company").value.trim();
+      var url = window.location.origin + "/c/" + editingSlug;
+      var waText =
+        "Hola " + clientName +
+        ", con la propuesta aprobada te comparto el Contrato de Prestación de Servicios para " +
+        (company || "tu marca") + ": " + url;
+      copyText(waText, "Enlace del contrato copiado para WhatsApp: " + url);
+    });
+  }
 
   logoutBtn.addEventListener("click", async function () {
     await fetch("/api/auth/logout", { method: "POST" });

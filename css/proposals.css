@@ -1610,3 +1610,418 @@
     font-size: 0.68rem !important;
   }
 }
+
+/* ==========================================================================
+   Bloque 4 en /admin — Aprobación y Contrato Formal
+   ========================================================================== */
+.proposal-list-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.contract-status-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(254, 231, 21, 0.16);
+  color: var(--color-lemon);
+  border: 1px solid rgba(254, 231, 21, 0.45);
+  padding: 0.14rem 0.42rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.form-card--contract {
+  border-color: rgba(254, 231, 21, 0.35);
+}
+
+.approval-toggle-card {
+  background-color: rgba(16, 24, 32, 0.65);
+  border: 1px solid rgba(254, 231, 21, 0.32);
+  border-radius: var(--radius-xs);
+  padding: 0.95rem 1.05rem;
+}
+
+.approval-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+}
+
+.approval-switch input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.approval-switch__track {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  background-color: rgba(169, 180, 194, 0.25);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-precision), border-color var(--duration-fast) var(--ease-precision);
+}
+
+.approval-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-parchment);
+  transition: transform var(--duration-fast) var(--ease-precision), background-color var(--duration-fast) var(--ease-precision);
+}
+
+.approval-switch input:checked + .approval-switch__track {
+  background-color: var(--color-lemon);
+  border-color: var(--color-lemon);
+}
+
+.approval-switch input:checked + .approval-switch__track::after {
+  transform: translateX(22px);
+  background-color: var(--color-midnight);
+}
+
+.approval-switch__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.approval-switch__label strong {
+  color: var(--color-parchment);
+  font-size: 0.95rem;
+}
+
+.approval-switch__label strong#contract-slug-preview {
+  color: var(--color-lemon);
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   Vista Pública /c/:slug — Contrato Formal e Impresión PDF Limpia
+   ========================================================================== */
+.contract-body {
+  background-color: var(--color-parchment);
+  color: var(--color-midnight);
+  min-height: 100vh;
+}
+
+.contract-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-midnight);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-parchment);
+}
+
+.contract-topbar__inner {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 0.65rem;
+}
+
+.contract-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.contract-topbar__brand img {
+  height: 28px;
+  width: auto;
+}
+
+.contract-ref-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-lemon);
+  border: 1px solid rgba(254, 231, 21, 0.35);
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--radius-xs);
+}
+
+.contract-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.contract-main {
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem 4rem;
+}
+
+.contract-sheet {
+  max-width: 820px;
+  margin-inline: auto;
+  background-color: var(--color-white);
+  color: var(--color-midnight);
+  border: 1px solid rgba(16, 24, 32, 0.16);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.6rem, 4vw, 3.2rem);
+  box-shadow: 0 14px 36px rgba(16, 24, 32, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+
+.contract-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid var(--color-midnight);
+  flex-wrap: wrap;
+}
+
+.contract-logo {
+  height: 32px;
+  width: auto;
+  margin-bottom: 0.45rem;
+}
+
+.contract-header__sub {
+  font-size: 0.78rem;
+  color: var(--color-text-dark-muted);
+}
+
+.contract-header__right {
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--color-midnight);
+}
+
+.contract-doc-label {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-midnight);
+  background-color: var(--color-lemon);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  margin-bottom: 0.35rem;
+}
+
+.contract-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-midnight);
+  text-align: center;
+  margin-block: 0.35rem 0.5rem;
+}
+
+.contract-parties {
+  background-color: var(--color-parchment);
+  border: 1px solid rgba(16, 24, 32, 0.14);
+  border-radius: var(--radius-xs);
+  padding: 1.05rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contract-parties-list {
+  list-style: decimal;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contract-blank {
+  display: inline-block;
+  color: var(--color-text-dark-muted);
+  font-weight: 500;
+  border-bottom: 1px solid rgba(16, 24, 32, 0.4);
+  padding-inline: 0.25rem;
+  font-size: 0.9em;
+}
+
+.contract-clause {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.contract-clause h2 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-midnight);
+  border-bottom: 1px solid rgba(16, 24, 32, 0.16);
+  padding-bottom: 0.25rem;
+  margin-top: 0.2rem;
+}
+
+.contract-clause-note {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--color-text-dark-muted);
+}
+
+.contract-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 0.25rem;
+}
+
+.contract-check-list li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.45rem 0.65rem;
+  border-radius: 2px;
+  border: 1px solid rgba(16, 24, 32, 0.12);
+  color: var(--color-text-dark-muted);
+}
+
+.contract-check-list li.is-checked {
+  background-color: var(--color-parchment);
+  border-color: var(--color-midnight);
+  color: var(--color-midnight);
+  font-weight: 600;
+}
+
+.check-box {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.contract-bullet-list {
+  list-style: disc;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contract-closing-box {
+  background-color: var(--color-parchment);
+  border-left: 3px solid var(--color-midnight);
+  padding: 0.95rem 1.15rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.contract-closing-box h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-midnight);
+  margin-bottom: 0.35rem;
+}
+
+.contract-signatures {
+  margin-top: 0.85rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-midnight);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.contract-signatures__lead {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--color-text-dark-muted);
+  margin-bottom: 2.25rem;
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.signature-box {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--color-midnight);
+}
+
+.signature-line {
+  border-bottom: 1px solid var(--color-midnight);
+  height: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.signature-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-dark-muted);
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 720px) {
+  .contract-header__right {
+    text-align: left;
+  }
+  .signature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media print {
+  .contract-body {
+    background: #FFFFFF !important;
+    color: #101820 !important;
+  }
+  .contract-topbar {
+    display: none !important;
+  }
+  .contract-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .contract-sheet {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 0.85rem !important;
+    font-size: 0.84rem !important;
+    line-height: 1.46 !important;
+  }
+  .contract-title {
+    font-size: 1.2rem !important;
+  }
+  .contract-clause h2 {
+    font-size: 0.86rem !important;
+  }
+  .contract-parties,
+  .contract-closing-box,
+  .contract-check-list li.is-checked {
+    background: #EDE8DC !important;
+  }
+  .contract-signatures__lead {
+    margin-bottom: 1.8rem !important;
+  }
+}

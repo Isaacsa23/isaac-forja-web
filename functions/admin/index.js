@@ -21,7 +21,7 @@ function renderConfigErrorPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=2" />
+  <link rel="stylesheet" href="/css/proposals.css?v=3" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -54,7 +54,7 @@ function renderLoginPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=2" />
+  <link rel="stylesheet" href="/css/proposals.css?v=3" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -146,7 +146,7 @@ function renderAdminDashboard(hasKvBinding) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=2" />
+  <link rel="stylesheet" href="/css/proposals.css?v=3" />
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -192,7 +192,9 @@ function renderAdminDashboard(hasKvBinding) {
           </div>
           <div id="editor-quick-links" class="editor-quick-links" hidden>
             <a id="editor-open-link" class="btn btn--outline btn--compact" href="#" target="_blank" rel="noopener noreferrer">Ver /p/slug ↗</a>
+            <a id="editor-open-contract-link" class="btn btn--outline btn--compact" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver /c/slug ↗</a>
             <button id="editor-copy-wa-btn" type="button" class="btn btn--outline btn--compact">Copiar para WhatsApp</button>
+            <button id="editor-copy-contract-btn" type="button" class="btn btn--outline btn--compact" hidden>Copiar contrato WA</button>
           </div>
         </div>
 
@@ -320,6 +322,66 @@ function renderAdminDashboard(hasKvBinding) {
             </div>
           </fieldset>
 
+          <!-- Bloque 4: Aprobación y Contrato Formal (/c/:slug) -->
+          <fieldset class="form-card form-card--contract">
+            <legend>4. Aprobación y Contrato Formal (/c/:slug)</legend>
+
+            <div class="approval-toggle-card">
+              <label class="approval-switch" for="contract-approved">
+                <input id="contract-approved" name="contractApproved" type="checkbox" />
+                <span class="approval-switch__track" aria-hidden="true"></span>
+                <span class="approval-switch__label">
+                  <strong>Cliente aprobó presupuesto</strong>
+                  <span>Al activar y guardar, se habilita la vista pública y descarga PDF en <strong id="contract-slug-preview">/c/tu-slug</strong>.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-row form-row--2">
+              <div class="field-group">
+                <label class="field-label" for="contract-tier-index">Nivel de inversión aprobado</label>
+                <select id="contract-tier-index" name="selectedTierIndex" class="field-input"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contract-jurisdiction">Bloque de cierre del contrato</label>
+                <select id="contract-jurisdiction" name="jurisdiction" class="field-input">
+                  <option value="VE">Bloque A — Clientes en Venezuela (BCV / SENIAT)</option>
+                  <option value="INTL">Bloque B — Clientes Internacionales (USD / W-8BEN / Invoice)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row form-row--3">
+              <div class="field-group">
+                <label class="field-label" for="contract-doc">C.I. / RIF / ID fiscal o pasaporte (opcional)</label>
+                <input id="contract-doc" name="clientDocument" type="text" class="field-input" placeholder="Ej. J-12345678-9 o V-12.345.678" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contract-location">Ciudad, País (opcional)</label>
+                <input id="contract-location" name="clientLocation" type="text" class="field-input" placeholder="Ej. Valencia, Venezuela" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contract-date">Fecha del contrato (opcional)</label>
+                <input id="contract-date" name="contractDate" type="date" class="field-input" />
+              </div>
+            </div>
+
+            <div class="form-row form-row--3">
+              <div class="field-group">
+                <label class="field-label" for="contract-email">Correo del cliente (opcional)</label>
+                <input id="contract-email" name="clientEmail" type="email" class="field-input" placeholder="cliente@empresa.com" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contract-phone">Teléfono del cliente (opcional)</label>
+                <input id="contract-phone" name="clientPhone" type="text" class="field-input" placeholder="Ej. +58 412-0000000" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contract-payment-method">Método de pago (opcional)</label>
+                <input id="contract-payment-method" name="paymentMethod" type="text" class="field-input" placeholder="Ej. Zelle / Pago Móvil / Transferencia" />
+              </div>
+            </div>
+          </fieldset>
+
           <div class="form-actions">
             <button id="btn-save-proposal" type="submit" class="btn btn--primary">
               Guardar Propuesta
@@ -333,7 +395,7 @@ function renderAdminDashboard(hasKvBinding) {
     </div>
   </main>
 
-  <script src="/js/admin.js?v=2" defer></script>
+  <script src="/js/admin.js?v=3" defer></script>
 </body>
 </html>`;
 }

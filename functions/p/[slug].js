@@ -39,7 +39,7 @@ function renderNotFoundPage(slug) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=2" />
+  <link rel="stylesheet" href="/css/proposals.css?v=3" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -83,7 +83,7 @@ function renderKvUnavailablePage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=2" />
+  <link rel="stylesheet" href="/css/proposals.css?v=3" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -287,7 +287,7 @@ function renderProposalPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=2" />
+  <link rel="stylesheet" href="/css/proposals.css?v=3" />
 </head>
 <body class="proposal-body" data-proposal-slug="${safeSlug}" data-stage="diagnosis">
   <!-- Barra fija de progreso de lectura (0% a 100%, oculta en PDF) -->

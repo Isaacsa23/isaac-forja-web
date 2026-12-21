@@ -58,6 +58,63 @@ export function formatDateEs(isoDate) {
   return `${day} de ${months[month - 1] || ""} de ${year}`;
 }
 
+export function formatDateShort(isoDate) {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "";
+  const [year, month, day] = isoDate.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+/**
+ * Convierte un monto entero/decimal en USD a palabras en español (ej. 300 -> "trescientos").
+ */
+export function numberToSpanishWords(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num < 0) return "";
+  const integer = Math.floor(num);
+  const cents = Math.round((num - integer) * 100);
+
+  const units = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"];
+  const teens = ["diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve"];
+  const twenties = ["veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"];
+  const tens = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+  const hundreds = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+
+  function chunk(n) {
+    if (n === 0) return "";
+    if (n === 100) return "cien";
+    if (n < 10) return units[n];
+    if (n < 20) return teens[n - 10];
+    if (n < 30) return twenties[n - 20];
+    if (n < 100) {
+      const t = Math.floor(n / 10);
+      const u = n % 10;
+      return u === 0 ? tens[t] : `${tens[t]} y ${units[u]}`;
+    }
+    const h = Math.floor(n / 100);
+    const rest = n % 100;
+    return rest === 0 ? hundreds[h] : `${hundreds[h]} ${chunk(rest)}`;
+  }
+
+  let words = "";
+  if (integer === 0) {
+    words = "cero";
+  } else if (integer < 1000) {
+    words = chunk(integer);
+  } else if (integer < 1000000) {
+    const thousands = Math.floor(integer / 1000);
+    const rest = integer % 1000;
+    const thWords = thousands === 1 ? "mil" : `${chunk(thousands).replace(/uno$/, "un")} mil`;
+    words = rest === 0 ? thWords : `${thWords} ${chunk(rest)}`;
+  } else {
+    words = String(integer);
+  }
+
+  if (cents > 0) {
+    return `${words} con ${String(cents).padStart(2, "0")}/100`;
+  }
+  return words;
+}
+
 export function addDaysIso(isoDate, days) {
   if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "";
   const dt = new Date(`${isoDate}T12:00:00Z`);
