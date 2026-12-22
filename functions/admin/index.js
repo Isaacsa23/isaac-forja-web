@@ -21,7 +21,7 @@ function renderConfigErrorPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -54,7 +54,7 @@ function renderLoginPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -146,7 +146,7 @@ function renderAdminDashboard(hasKvBinding) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -395,7 +395,7 @@ function renderAdminDashboard(hasKvBinding) {
     </div>
   </main>
 
-  <script src="/js/admin.js?v=3" defer></script>
+  <script src="/js/admin.js?v=4" defer></script>
 </body>
 </html>`;
 }

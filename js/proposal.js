@@ -156,4 +156,62 @@
       window.print();
     });
   }
+
+  // 5. Lightbox / zoom para capturas de evidencia visual (solo Etapa 1)
+  var lightbox = document.getElementById("evidence-lightbox");
+  var lightboxImg = document.getElementById("evidence-lightbox-img");
+  var lightboxCaption = document.getElementById("evidence-lightbox-caption");
+  var zoomButtons = document.querySelectorAll(".js-evidence-zoom");
+  var closeTargets = document.querySelectorAll(".js-lightbox-close");
+  var lastFocusedEl = null;
+
+  function openLightbox(src, caption, triggerEl) {
+    if (!lightbox || !lightboxImg || !src) return;
+    lastFocusedEl = triggerEl || document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "Captura de evidencia visual ampliada";
+    if (lightboxCaption) {
+      if (caption) {
+        lightboxCaption.textContent = caption;
+        lightboxCaption.hidden = false;
+      } else {
+        lightboxCaption.textContent = "";
+        lightboxCaption.hidden = true;
+      }
+    }
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = lightbox.querySelector(".evidence-lightbox__close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (lightboxImg) lightboxImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  for (var j = 0; j < zoomButtons.length; j += 1) {
+    zoomButtons[j].addEventListener("click", function () {
+      openLightbox(
+        this.getAttribute("data-zoom-src") || "",
+        this.getAttribute("data-zoom-caption") || "",
+        this
+      );
+    });
+  }
+
+  for (var k = 0; k < closeTargets.length; k += 1) {
+    closeTargets[k].addEventListener("click", closeLightbox);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox && !lightbox.hidden) {
+      closeLightbox();
+    }
+  });
 })();

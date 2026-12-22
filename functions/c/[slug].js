@@ -35,7 +35,7 @@ function renderNoticePage({ title, label, heading, message, status, slug }) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -135,7 +135,7 @@ function renderContractPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="contract-body">
   <!-- Barra superior solo web (oculta en PDF) -->

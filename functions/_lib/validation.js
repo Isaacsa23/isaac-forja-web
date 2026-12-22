@@ -8,6 +8,7 @@ const ALLOWED_PAYMENT_PLANS = new Set(["50/50", "50/25/25"]);
 const ALLOWED_MATURITY_LEVELS = new Set(["", "Básico", "Intermedio", "Crítico"]);
 const ALLOWED_PRIORITIES = new Set(["Alta", "Media", "Baja"]);
 const ALLOWED_JURISDICTIONS = new Set(["VE", "INTL"]);
+const EVIDENCE_URL_REGEX = /^\/api\/evidence\/[a-z0-9](?:[a-z0-9-]{1,46}[a-z0-9])?__[0-9a-f]{8,32}$/;
 const MIN_FINDINGS = 3;
 const MAX_FINDINGS = 10;
 
@@ -142,12 +143,29 @@ export function validateProposalPayload(payload, forcedSlug) {
       );
     }
 
+    let evidenceImage = null;
+    if (f.evidenceImage && typeof f.evidenceImage === "object") {
+      const imgUrl = cleanSingleLine(f.evidenceImage.url, 160);
+      const imgCaption = cleanSingleLine(f.evidenceImage.caption, 260);
+      if (imgUrl) {
+        if (!EVIDENCE_URL_REGEX.test(imgUrl)) {
+          errors.push(`La URL de captura visual del hallazgo ${i + 1} no es válida.`);
+        } else {
+          evidenceImage = {
+            url: imgUrl,
+            caption: imgCaption
+          };
+        }
+      }
+    }
+
     findings.push({
       title,
       category,
       priority: priorityRaw,
       problem,
       evidence,
+      evidenceImage,
       impact,
       solution
     });

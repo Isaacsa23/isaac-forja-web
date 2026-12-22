@@ -54,54 +54,57 @@
     },
     {
       id: "redes-base",
-      label: "Redes — Plan Base ($250/mes)",
+      label: "Redes — Plan Base ($180/mes)",
       name: "Redes — Plan Base (Mensual)",
-      priceUsd: 250,
-      description: "Presencia mensual estructurada con estrategia base, contenido comercial y activación en Meta Ads.",
+      priceUsd: 180,
+      description: "Presencia mensual ordenada con estrategia puntual, cronograma y activación inicial en Meta Ads.",
       deliverables: [
-        "Estrategia inicial (competidores, nicho, tono y voz)",
+        "Estrategia puntual (1 pág.: 3 pilares, ángulo y CTA)",
         "Cronograma mensual de contenidos",
-        "9 piezas totales (hasta 2 carruseles máx. 5 láminas, hasta 2 Reels edición básica + portada, 5 posts estáticos)",
-        "Activación de 1 campaña en Meta Ads",
+        "9 piezas totales (hasta 2 carruseles máx. 5 láminas, hasta 2 Reels ed. básica + portada, 5 estáticos)",
+        "Activación de 1 campaña en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
       ]
     },
     {
       id: "redes-estandar",
-      label: "Redes — Plan Estándar ($330/mes)",
+      label: "Redes — Plan Estándar ($240/mes)",
       name: "Redes — Plan Estándar (Mensual)",
-      priceUsd: 330,
-      description: "Ritmo constante de contenido y pauta publicitaria para marcas en etapa de consolidación comercial.",
+      priceUsd: 240,
+      description: "Estrategia intermedia con revisión de competidores y ritmo constante de contenido y pauta.",
       deliverables: [
-        "Estrategia inicial y cronograma mensual",
-        "12 piezas totales (hasta 3 carruseles máx. 5–6 láminas, hasta 3 Reels edición básica + portada, 6 posts estáticos)",
-        "Activación de hasta 2 campañas en Meta Ads",
-        "Reporte final con ajustes en renovación"
+        "Estrategia intermedia (pilares + revisión breve de 2–3 competidores y ajuste por formato)",
+        "Cronograma mensual de contenidos",
+        "12 piezas totales (hasta 3 carruseles máx. 5–6 láminas, hasta 3 Reels ed. básica + portada, 6 estáticos)",
+        "Activación de hasta 2 campañas en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
+        "Reporte final de resultados"
       ]
     },
     {
       id: "redes-crecimiento",
-      label: "Redes — Plan Crecimiento ($390/mes)",
+      label: "Redes — Plan Crecimiento ($300/mes)",
       name: "Redes — Plan Crecimiento (Mensual)",
-      priceUsd: 390,
-      description: "Mayor volumen creativo y experimentación con pruebas A/B en pauta para acelerar adquisición.",
+      priceUsd: 300,
+      description: "Enfoque de conversión con embudo simple, ganchos por objeción y pruebas A/B en pauta.",
       deliverables: [
-        "Estrategia inicial y cronograma mensual",
-        "15 piezas totales (hasta 4 carruseles máx. 5–6 láminas, hasta 4 Reels edición básica + portada, 7 posts estáticos)",
-        "Activación de hasta 3 campañas en Meta Ads con pruebas A/B",
+        "Estrategia de conversión (embudo simple, ganchos por objeción y pruebas A/B)",
+        "Cronograma mensual de contenidos",
+        "15 piezas totales (hasta 4 carruseles máx. 5–6 láminas, hasta 4 Reels ed. básica + portada, 7 estáticos)",
+        "Activación de hasta 3 campañas en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
       ]
     },
     {
       id: "redes-presencia",
-      label: "Redes — Plan Presencia Total ($500/mes)",
+      label: "Redes — Plan Presencia Total ($380/mes)",
       name: "Redes — Plan Presencia Total (Mensual)",
-      priceUsd: 500,
-      description: "Cobertura integral de alto impacto con optimización quincenal de campañas y volumen completo mensual.",
+      priceUsd: 380,
+      description: "Estrategia integral mensual con benchmarking, mapa de objeciones, hoja de ruta y volumen completo.",
       deliverables: [
-        "Estrategia inicial y cronograma mensual",
-        "20 piezas totales (hasta 5 carruseles máx. 6 láminas, hasta 5 Reels edición básica + portada, 10 posts estáticos)",
-        "Activación de hasta 4 campañas en Meta Ads con optimización quincenal",
+        "Estrategia integral mensual (diagnóstico, benchmarking, tono y voz aplicado, mapa de objeciones y hoja de ruta)",
+        "Cronograma mensual de contenidos",
+        "20 piezas totales (hasta 5 carruseles máx. 6 láminas, hasta 5 Reels ed. básica + portada, 10 estáticos)",
+        "Activación de hasta 4 campañas en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
       ]
     },
@@ -158,7 +161,13 @@
       id: "meta-ads",
       label: "Cláusula Meta Ads",
       group: "Cláusula",
-      text: "Meta Ads: incluye configuración, segmentación y activación hasta el límite del plan. El presupuesto de pauta corre por cuenta del cliente directamente en Meta."
+      text: "Meta Ads: incluye configuración, segmentación y activación hasta el límite del plan, con 3 puntos de control (lanzamiento, mitad y cierre). No incluye monitoreo diario ni respuesta de DMs. El presupuesto de pauta corre por cuenta del cliente directamente en Meta."
+    },
+    {
+      id: "alcance-resultados",
+      label: "Alcance de resultados",
+      group: "Cláusula",
+      text: "Enfoque y alcance: el servicio se orienta a mejorar la percepción de marca y atraer consultas calificadas. Los resultados de ventas finales dependen de factores externos del cliente (precio, disponibilidad y atención comercial)."
     },
     {
       id: "reels-carruseles",
@@ -313,11 +322,85 @@
     }
   }
 
+  function compressImageToWebP(file) {
+    return new Promise(function (resolve, reject) {
+      var validTypes = ["image/png", "image/jpeg", "image/webp"];
+      if (!file || validTypes.indexOf(file.type) === -1) {
+        reject(new Error("Selecciona una imagen válida (.png, .jpg, .jpeg o .webp)."));
+        return;
+      }
+      var objectUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(objectUrl);
+        var maxWidth = 1280;
+        var targetW = img.naturalWidth || img.width;
+        var targetH = img.naturalHeight || img.height;
+        if (targetW > maxWidth) {
+          targetH = Math.round((targetH * maxWidth) / targetW);
+          targetW = maxWidth;
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, targetW);
+        canvas.height = Math.max(1, targetH);
+        var ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("No se pudo inicializar la compresión de imagen."));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) {
+              reject(new Error("No se pudo comprimir la imagen."));
+              return;
+            }
+            resolve(blob);
+          },
+          "image/webp",
+          0.8
+        );
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error("No se pudo leer el archivo de imagen."));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  async function uploadEvidenceBlob(blob, statusNode) {
+    var rawSlug = normalizeSlug(editingSlug || slugInput.value) || "borrador";
+    var formData = new FormData();
+    formData.append("slug", rawSlug);
+    var ext = blob.type === "image/png" ? "png" : blob.type === "image/jpeg" ? "jpg" : "webp";
+    formData.append("file", blob, "evidencia." + ext);
+
+    if (statusNode) {
+      statusNode.textContent = "Subiendo captura (" + Math.max(1, Math.round(blob.size / 1024)) + " KB)...";
+      statusNode.className = "evidence-upload-status";
+    }
+
+    var res = await fetch("/api/evidence", { method: "POST", body: formData });
+    if (res.status === 401) {
+      window.location.reload();
+      throw new Error("Sesión expirada.");
+    }
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok || !data.ok || !data.url) {
+      throw new Error(data.error || "No se pudo subir la imagen al servidor.");
+    }
+    return data;
+  }
+
   function createFindingCard(finding, index) {
     var card = document.createElement("div");
     card.className = "tier-editor-card finding-editor-card";
     var f = finding && typeof finding === "object" ? finding : {};
     var priority = f.priority || "Alta";
+    var evImg = f.evidenceImage && typeof f.evidenceImage === "object" && f.evidenceImage.url
+      ? { url: f.evidenceImage.url, caption: f.evidenceImage.caption || "" }
+      : null;
 
     card.innerHTML =
       '<div class="tier-editor-card__head">' +
@@ -352,6 +435,32 @@
           '<textarea rows="3" class="field-textarea js-finding-evidence" placeholder="Ej. Inconsistencia entre logotipo en Instagram y empaques físicos.">' + escapeText(f.evidence || "") + "</textarea>" +
         "</div>" +
       "</div>" +
+      '<div class="evidence-uploader-box">' +
+        '<div class="evidence-uploader-head">' +
+          '<span class="field-label">Captura / Evidencia visual (opcional)</span>' +
+          '<span class="field-hint">PNG, JPG o WebP · Se comprime a WebP (máx. 1280px)</span>' +
+        "</div>" +
+        '<input type="hidden" class="js-evidence-url" value="' + escapeText(evImg ? evImg.url : "") + '" />' +
+        '<div class="evidence-dropzone js-evidence-dropzone" tabindex="0">' +
+          '<input type="file" accept="image/png,image/jpeg,image/webp" class="js-evidence-file" hidden />' +
+          '<div class="evidence-dropzone__empty js-evidence-empty"' + (evImg ? " hidden" : "") + ">" +
+            '<p>Arrastra una imagen aquí, pega con <strong>Ctrl + V</strong> o</p>' +
+            '<button type="button" class="mini-btn js-evidence-pick">Seleccionar captura</button>' +
+          "</div>" +
+          '<div class="evidence-preview js-evidence-preview"' + (evImg ? "" : " hidden") + ">" +
+            '<img class="evidence-preview__img js-evidence-img" src="' + escapeText(evImg ? evImg.url : "") + '" alt="Vista previa de evidencia visual" />' +
+            '<div class="evidence-preview__actions">' +
+              '<button type="button" class="mini-btn js-evidence-replace">Reemplazar</button>' +
+              '<button type="button" class="mini-btn mini-btn--danger js-evidence-clear">Eliminar</button>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        '<span class="evidence-upload-status js-evidence-status"></span>' +
+        '<div class="field-group">' +
+          '<label class="field-label">Pie de foto / Qué señalar (opcional)</label>' +
+          '<input type="text" class="field-input js-evidence-caption" maxlength="240" placeholder="Ej. Falta de contraste en el CTA principal de la biografía." value="' + escapeText(evImg ? evImg.caption : "") + '" />' +
+        "</div>" +
+      "</div>" +
       '<div class="form-row form-row--2">' +
         '<div class="field-group">' +
           '<label class="field-label">Impacto comercial *</label>' +
@@ -362,6 +471,89 @@
           '<textarea rows="2" class="field-textarea js-finding-solution" placeholder="Intervención técnica concreta propuesta." required>' + escapeText(f.solution || "") + "</textarea>" +
         "</div>" +
       "</div>";
+
+    var urlInput = card.querySelector(".js-evidence-url");
+    var fileInput = card.querySelector(".js-evidence-file");
+    var dropzone = card.querySelector(".js-evidence-dropzone");
+    var emptyState = card.querySelector(".js-evidence-empty");
+    var previewState = card.querySelector(".js-evidence-preview");
+    var previewImg = card.querySelector(".js-evidence-img");
+    var statusNode = card.querySelector(".js-evidence-status");
+    var pickBtn = card.querySelector(".js-evidence-pick");
+    var replaceBtn = card.querySelector(".js-evidence-replace");
+    var clearBtn = card.querySelector(".js-evidence-clear");
+    var captionInput = card.querySelector(".js-evidence-caption");
+
+    function setPreviewUrl(url) {
+      urlInput.value = url || "";
+      if (url) {
+        previewImg.src = url;
+        previewState.hidden = false;
+        emptyState.hidden = true;
+      } else {
+        previewImg.removeAttribute("src");
+        previewState.hidden = true;
+        emptyState.hidden = false;
+        captionInput.value = "";
+      }
+    }
+
+    async function handleImageFile(file) {
+      if (!file) return;
+      try {
+        statusNode.textContent = "Comprimiendo imagen a WebP...";
+        statusNode.className = "evidence-upload-status";
+        var compressed = await compressImageToWebP(file);
+        var uploaded = await uploadEvidenceBlob(compressed, statusNode);
+        setPreviewUrl(uploaded.url);
+        statusNode.textContent = "Captura lista (" + Math.max(1, Math.round(uploaded.size / 1024)) + " KB · WebP). Recuerda guardar la propuesta.";
+        statusNode.className = "evidence-upload-status is-ok";
+      } catch (err) {
+        statusNode.textContent = err.message || "Error al procesar la captura.";
+        statusNode.className = "evidence-upload-status is-error";
+      } finally {
+        fileInput.value = "";
+      }
+    }
+
+    pickBtn.addEventListener("click", function () { fileInput.click(); });
+    replaceBtn.addEventListener("click", function () { fileInput.click(); });
+    clearBtn.addEventListener("click", function () {
+      setPreviewUrl("");
+      statusNode.textContent = "";
+      statusNode.className = "evidence-upload-status";
+    });
+    fileInput.addEventListener("change", function () {
+      if (fileInput.files && fileInput.files[0]) handleImageFile(fileInput.files[0]);
+    });
+
+    dropzone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropzone.classList.add("is-dragover");
+    });
+    dropzone.addEventListener("dragleave", function () {
+      dropzone.classList.remove("is-dragover");
+    });
+    dropzone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropzone.classList.remove("is-dragover");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImageFile(e.dataTransfer.files[0]);
+      }
+    });
+    dropzone.addEventListener("paste", function (e) {
+      var items = e.clipboardData && e.clipboardData.items ? e.clipboardData.items : [];
+      for (var i = 0; i < items.length; i += 1) {
+        if (items[i].type && items[i].type.indexOf("image/") === 0) {
+          var pastedFile = items[i].getAsFile();
+          if (pastedFile) {
+            e.preventDefault();
+            handleImageFile(pastedFile);
+            break;
+          }
+        }
+      }
+    });
 
     var removeBtn = card.querySelector(".js-remove-finding");
     removeBtn.addEventListener("click", function () {
@@ -404,12 +596,15 @@
     var result = [];
     for (var i = 0; i < cards.length; i += 1) {
       var card = cards[i];
+      var evUrl = card.querySelector(".js-evidence-url").value.trim();
+      var evCaption = card.querySelector(".js-evidence-caption").value.trim();
       result.push({
         title: card.querySelector(".js-finding-heading").value.trim(),
         category: card.querySelector(".js-finding-category").value.trim(),
         priority: card.querySelector(".js-finding-priority").value,
         problem: card.querySelector(".js-finding-problem").value.trim(),
         evidence: card.querySelector(".js-finding-evidence").value.trim(),
+        evidenceImage: evUrl ? { url: evUrl, caption: evCaption } : null,
         impact: card.querySelector(".js-finding-impact").value.trim(),
         solution: card.querySelector(".js-finding-solution").value.trim()
       });

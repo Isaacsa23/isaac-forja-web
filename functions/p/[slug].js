@@ -39,7 +39,7 @@ function renderNotFoundPage(slug) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -83,7 +83,7 @@ function renderKvUnavailablePage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -144,11 +144,36 @@ function renderProposalPage(proposal) {
           : priority === "Media"
             ? "prio-badge--mid"
             : "prio-badge--low";
+      const hasEvidenceText = Boolean(f.evidence && f.evidence.trim());
+      const evImg =
+        f.evidenceImage && typeof f.evidenceImage === "object" && f.evidenceImage.url
+          ? f.evidenceImage
+          : null;
+      const evidenceImgHtml = evImg
+        ? `<figure class="finding-evidence-figure no-print">
+            <button
+              type="button"
+              class="finding-evidence-zoom js-evidence-zoom"
+              data-zoom-src="${escapeHtml(evImg.url)}"
+              data-zoom-caption="${escapeHtml(evImg.caption || "")}"
+              aria-label="Ampliar captura de evidencia${evImg.caption ? `: ${escapeHtml(evImg.caption)}` : ""}"
+            >
+              <img
+                src="${escapeHtml(evImg.url)}"
+                alt="${escapeHtml(evImg.caption || `Captura de evidencia del hallazgo 0${idx + 1}`)}"
+                loading="lazy"
+              />
+              <span class="finding-evidence-zoom__hint">Ampliar captura</span>
+            </button>
+            ${evImg.caption ? `<figcaption>${escapeHtml(evImg.caption)}</figcaption>` : ""}
+          </figure>`
+        : "";
       const evidenceBlock =
-        f.evidence && f.evidence.trim()
+        hasEvidenceText || evidenceImgHtml
           ? `<div class="finding-bento-cell finding-bento-cell--evidence">
               <h4>Evidencia observada</h4>
-              <p>${nl2brEscaped(f.evidence)}</p>
+              ${hasEvidenceText ? `<p>${nl2brEscaped(f.evidence)}</p>` : ""}
+              ${evidenceImgHtml}
             </div>`
           : "";
 
@@ -287,7 +312,7 @@ function renderProposalPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=3" />
+  <link rel="stylesheet" href="/css/proposals.css?v=4" />
 </head>
 <body class="proposal-body" data-proposal-slug="${safeSlug}" data-stage="diagnosis">
   <!-- Barra fija de progreso de lectura (0% a 100%, oculta en PDF) -->
@@ -548,7 +573,17 @@ function renderProposalPage(proposal) {
     </div>
   </footer>
 
-  <script src="/js/proposal.js?v=1" defer></script>
+  <!-- Lightbox de evidencia visual (solo web, oculto en PDF) -->
+  <div id="evidence-lightbox" class="evidence-lightbox no-print" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de captura de evidencia">
+    <div class="evidence-lightbox__backdrop js-lightbox-close"></div>
+    <div class="evidence-lightbox__dialog">
+      <button type="button" class="evidence-lightbox__close js-lightbox-close" aria-label="Cerrar vista ampliada">×</button>
+      <img id="evidence-lightbox-img" src="" alt="" />
+      <p id="evidence-lightbox-caption" class="evidence-lightbox__caption" hidden></p>
+    </div>
+  </div>
+
+  <script src="/js/proposal.js?v=2" defer></script>
 </body>
 </html>`;
 }
