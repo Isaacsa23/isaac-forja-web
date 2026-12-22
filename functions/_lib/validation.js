@@ -42,7 +42,7 @@ function parseDeliverables(input) {
     return input
       .map((item) => cleanSingleLine(String(item || ""), 220))
       .filter(Boolean)
-      .slice(0, 14);
+      .slice(0, 28);
   }
   if (typeof input === "string") {
     return input
@@ -50,7 +50,7 @@ function parseDeliverables(input) {
       .split("\n")
       .map((line) => cleanSingleLine(line.replace(/^[-*•]\s*/, ""), 220))
       .filter(Boolean)
-      .slice(0, 14);
+      .slice(0, 28);
   }
   return [];
 }
@@ -174,18 +174,34 @@ export function validateProposalPayload(payload, forcedSlug) {
   // Cotización Formal
   const quoteInput = payload.quote && typeof payload.quote === "object" ? payload.quote : {};
   const rawTiers = Array.isArray(quoteInput.tiers) ? quoteInput.tiers : [];
-  if (rawTiers.length < 1 || rawTiers.length > 3) {
-    errors.push("La cotización debe incluir entre 1 y 3 niveles de inversión.");
+  if (rawTiers.length < 1 || rawTiers.length > 4) {
+    errors.push("La cotización debe incluir entre 1 y 4 niveles de inversión.");
   }
 
   const tiers = [];
-  for (let i = 0; i < Math.min(rawTiers.length, 3); i += 1) {
+  for (let i = 0; i < Math.min(rawTiers.length, 4); i += 1) {
     const t = rawTiers[i] && typeof rawTiers[i] === "object" ? rawTiers[i] : {};
     const name = cleanSingleLine(t.name, 100);
-    const description = cleanString(t.description, 450);
+    const description = cleanString(t.description, 600);
     const deliverables = parseDeliverables(t.deliverables);
     const priceUsd = parsePositiveNumber(t.priceUsd);
     const recommended = Boolean(t.recommended);
+    const rawSubtotal = parsePositiveNumber(t.subtotalUsd);
+    const rawDiscount = Number(t.discountPercent);
+    const discountPercent =
+      Number.isFinite(rawDiscount) && rawDiscount >= 0 && rawDiscount <= 50
+        ? Math.round(rawDiscount * 100) / 100
+        : 0;
+    const subtotalUsd =
+      rawSubtotal !== null && priceUsd !== null && rawSubtotal > priceUsd
+        ? rawSubtotal
+        : null;
+    const bundleServiceIds = Array.isArray(t.bundleServiceIds)
+      ? t.bundleServiceIds
+          .map((id) => cleanSingleLine(String(id || ""), 40))
+          .filter(Boolean)
+          .slice(0, 10)
+      : [];
 
     if (!name) errors.push(`El nivel ${i + 1} debe tener un nombre.`);
     if (!description) errors.push(`El nivel ${i + 1} debe incluir una descripción.`);
@@ -201,7 +217,10 @@ export function validateProposalPayload(payload, forcedSlug) {
       description,
       deliverables,
       priceUsd: priceUsd ?? 0,
-      recommended
+      recommended,
+      subtotalUsd,
+      discountPercent: subtotalUsd ? discountPercent : 0,
+      bundleServiceIds
     });
   }
 

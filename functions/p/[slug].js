@@ -39,7 +39,7 @@ function renderNotFoundPage(slug) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=4" />
+  <link rel="stylesheet" href="/css/proposals.css?v=5" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -83,7 +83,7 @@ function renderKvUnavailablePage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=4" />
+  <link rel="stylesheet" href="/css/proposals.css?v=5" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -219,11 +219,27 @@ function renderProposalPage(proposal) {
       : "";
 
   const tierCount = (quote.tiers || []).length;
-  const tiersGridClass = tierCount === 1 ? "tiers-grid tiers-grid--1" : tierCount === 2 ? "tiers-grid tiers-grid--2" : "tiers-grid tiers-grid--3";
+  const tiersGridClass =
+    tierCount === 1
+      ? "tiers-grid tiers-grid--1"
+      : tierCount === 2
+        ? "tiers-grid tiers-grid--2"
+        : tierCount >= 4
+          ? "tiers-grid tiers-grid--4"
+          : "tiers-grid tiers-grid--3";
+
+  const hasAnyBundleSavings = (quote.tiers || []).some((t) => Number(t.subtotalUsd) > Number(t.priceUsd));
 
   const tiersHtml = (quote.tiers || [])
     .map((tier, idx) => {
       const priceUsd = Number(tier.priceUsd) || 0;
+      const subtotalUsd = Number(tier.subtotalUsd) || 0;
+      const hasSavings = subtotalUsd > priceUsd;
+      const savingsUsd = hasSavings ? Math.round((subtotalUsd - priceUsd) * 100) / 100 : 0;
+      const rawPct = hasSavings
+        ? Number(tier.discountPercent) || Math.round(((subtotalUsd - priceUsd) / subtotalUsd) * 1000) / 10
+        : 0;
+      const pctLabel = String(rawPct).replace(".", ",");
       const priceVes = priceUsd * bcvRate;
       const deliverablesList = (tier.deliverables || [])
         .map((item) => `<li>${escapeHtml(item)}</li>`)
@@ -231,6 +247,12 @@ function renderProposalPage(proposal) {
       const badge = tier.recommended
         ? `<span class="tier-badge">OPCIÓN RECOMENDADA</span>`
         : `<span class="tier-option">OPCIÓN 0${idx + 1}</span>`;
+      const savingsHtml = hasSavings
+        ? `<div class="tier-savings-row">
+            <span class="tier-subtotal-strike">Subtotal: ${escapeHtml(formatUsd(subtotalUsd))}</span>
+            <span class="tier-savings-badge">Ahorro por paquete (-${escapeHtml(pctLabel)}%): -${escapeHtml(formatUsd(savingsUsd))}</span>
+          </div>`
+        : "";
 
       return `
       <article class="tier-card ${tier.recommended ? "tier-card--recommended" : ""}">
@@ -241,6 +263,7 @@ function renderProposalPage(proposal) {
         </div>
 
         <div class="tier-card__price">
+          ${savingsHtml}
           <div class="tier-price-usd">${escapeHtml(formatUsd(priceUsd))} <span>USD</span></div>
           <div class="tier-price-ves">Ref. ${escapeHtml(formatVes(priceVes))} <span>(tasa BCV ${escapeHtml(formatRate(bcvRate))})</span></div>
         </div>
@@ -252,6 +275,10 @@ function renderProposalPage(proposal) {
       </article>`;
     })
     .join("\n");
+
+  const bundleSavingsNoteHtml = hasAnyBundleSavings
+    ? `<p class="bundle-validity-note">El ahorro por paquete aplica contratando dentro de los ${escapeHtml(String(client.validityDays))} días de vigencia de esta cotización.</p>`
+    : "";
 
   const summaryRowsHtml = (quote.tiers || [])
     .map((tier) => {
@@ -312,7 +339,7 @@ function renderProposalPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=4" />
+  <link rel="stylesheet" href="/css/proposals.css?v=5" />
 </head>
 <body class="proposal-body" data-proposal-slug="${safeSlug}" data-stage="diagnosis">
   <!-- Barra fija de progreso de lectura (0% a 100%, oculta en PDF) -->
@@ -494,6 +521,7 @@ function renderProposalPage(proposal) {
           <div class="${tiersGridClass}">
             ${tiersHtml}
           </div>
+          ${bundleSavingsNoteHtml}
 
           <!-- Tabla resumen de inversión y desglose por hitos -->
           <div class="quote-summary-wrap">

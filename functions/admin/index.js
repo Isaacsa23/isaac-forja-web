@@ -21,7 +21,7 @@ function renderConfigErrorPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=4" />
+  <link rel="stylesheet" href="/css/proposals.css?v=5" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -54,7 +54,7 @@ function renderLoginPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=4" />
+  <link rel="stylesheet" href="/css/proposals.css?v=5" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -146,7 +146,7 @@ function renderAdminDashboard(hasKvBinding) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=4" />
+  <link rel="stylesheet" href="/css/proposals.css?v=5" />
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -227,7 +227,7 @@ function renderAdminDashboard(hasKvBinding) {
               </div>
               <div class="field-group">
                 <label class="field-label" for="validity-days">Validez (días) *</label>
-                <input id="validity-days" name="validityDays" type="number" min="1" max="180" value="15" class="field-input" required />
+                <input id="validity-days" name="validityDays" type="number" min="1" max="180" value="5" class="field-input" required />
               </div>
             </div>
           </fieldset>
@@ -284,7 +284,7 @@ function renderAdminDashboard(hasKvBinding) {
             <legend>3. Cotización Formal (Sección 2 — Exportable a PDF)</legend>
 
             <div class="tier-controls">
-              <p class="field-hint">Puedes definir de 1 a 3 niveles de inversión.</p>
+              <p class="field-hint">Puedes definir de 1 a 4 niveles de inversión (arranca con 3 por defecto).</p>
               <button id="btn-add-tier" type="button" class="btn btn--outline btn--compact">+ Agregar nivel</button>
             </div>
 
@@ -395,7 +395,7 @@ function renderAdminDashboard(hasKvBinding) {
     </div>
   </main>
 
-  <script src="/js/admin.js?v=4" defer></script>
+  <script src="/js/admin.js?v=5" defer></script>
 </body>
 </html>`;
 }

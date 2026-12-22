@@ -2265,3 +2265,160 @@
     visibility: hidden !important;
   }
 }
+
+/* ==========================================================================
+   Armador multi-servicio (/admin), 4 niveles y ahorro por paquete (/p/:slug)
+   ========================================================================== */
+.bundle-builder-box {
+  background-color: rgba(254, 231, 21, 0.04);
+  border: 1px solid rgba(254, 231, 21, 0.24);
+  border-radius: var(--radius-xs);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.bundle-builder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bundle-builder-head .field-label {
+  color: var(--color-lemon);
+}
+
+.bundle-discount-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bundle-discount-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-parchment);
+  white-space: nowrap;
+}
+
+.bundle-discount-select {
+  width: auto;
+  min-width: 175px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.bundle-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bundle-group__title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.bundle-group__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.bundle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-midnight);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  padding: 0.36rem 0.62rem;
+  font-size: 0.79rem;
+  color: var(--color-parchment);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-precision);
+}
+
+.bundle-chip:hover {
+  border-color: var(--color-lemon);
+}
+
+.bundle-chip input[type="checkbox"] {
+  accent-color: var(--color-lemon);
+  margin: 0;
+}
+
+.bundle-summary {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-lemon);
+  background-color: rgba(16, 24, 32, 0.75);
+  border-left: 2px solid var(--color-lemon);
+  padding: 0.48rem 0.7rem;
+}
+
+/* Grid de 4 niveles */
+.tiers-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Ahorro por paquete visible en /p/:slug y PDF */
+.tier-savings-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.tier-subtotal-strike {
+  font-size: 0.82rem;
+  color: var(--color-text-dark-muted);
+  text-decoration: line-through;
+}
+
+.tier-savings-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-midnight);
+  background-color: var(--color-lemon);
+  padding: 0.16rem 0.45rem;
+  border-radius: 2px;
+}
+
+.bundle-validity-note {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--color-text-dark-muted);
+  text-align: center;
+  margin-top: -0.6rem;
+}
+
+@media (max-width: 820px) {
+  .tiers-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .tiers-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+  .tier-savings-badge {
+    background-color: #FEE715 !important;
+    color: #101820 !important;
+    font-size: 0.66rem !important;
+  }
+  .bundle-validity-note {
+    font-size: 0.72rem !important;
+    margin-top: -0.35rem !important;
+  }
+}

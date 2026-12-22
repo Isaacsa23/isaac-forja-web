@@ -6,13 +6,20 @@
   "use strict";
 
   var editingSlug = null;
-  var maxTiers = 3;
+  var maxTiers = 4;
   var minFindings = 3;
   var maxFindings = 10;
+
+  var SERVICE_GROUPS = [
+    { id: "marca", label: "Marca", singleSelect: false },
+    { id: "redes", label: "Sistema Visual para Redes (máx. 1)", singleSelect: true },
+    { id: "web", label: "Activos Web (máx. 1)", singleSelect: true }
+  ];
 
   var SERVICE_TEMPLATES = [
     {
       id: "logo",
+      group: "marca",
       label: "Diseño de Logotipo ($120)",
       name: "Diseño de Logotipo",
       priceUsd: 120,
@@ -26,6 +33,7 @@
     },
     {
       id: "identidad",
+      group: "marca",
       label: "Identidad Visual / Refrescamiento ($300)",
       name: "Identidad Visual / Refrescamiento",
       priceUsd: 300,
@@ -40,6 +48,7 @@
     },
     {
       id: "branding",
+      group: "marca",
       label: "Branding Integral / Rebranding ($600)",
       name: "Branding Integral / Rebranding",
       priceUsd: 600,
@@ -54,7 +63,8 @@
     },
     {
       id: "redes-base",
-      label: "Redes — Plan Base ($180/mes)",
+      group: "redes",
+      label: "Plan Base ($180/mes)",
       name: "Redes — Plan Base (Mensual)",
       priceUsd: 180,
       description: "Presencia mensual ordenada con estrategia puntual, cronograma y activación inicial en Meta Ads.",
@@ -68,7 +78,8 @@
     },
     {
       id: "redes-estandar",
-      label: "Redes — Plan Estándar ($240/mes)",
+      group: "redes",
+      label: "Plan Estándar ($240/mes)",
       name: "Redes — Plan Estándar (Mensual)",
       priceUsd: 240,
       description: "Estrategia intermedia con revisión de competidores y ritmo constante de contenido y pauta.",
@@ -82,7 +93,8 @@
     },
     {
       id: "redes-crecimiento",
-      label: "Redes — Plan Crecimiento ($300/mes)",
+      group: "redes",
+      label: "Plan Crecimiento ($300/mes)",
       name: "Redes — Plan Crecimiento (Mensual)",
       priceUsd: 300,
       description: "Enfoque de conversión con embudo simple, ganchos por objeción y pruebas A/B en pauta.",
@@ -96,7 +108,8 @@
     },
     {
       id: "redes-presencia",
-      label: "Redes — Plan Presencia Total ($380/mes)",
+      group: "redes",
+      label: "Plan Presencia Total ($380/mes)",
       name: "Redes — Plan Presencia Total (Mensual)",
       priceUsd: 380,
       description: "Estrategia integral mensual con benchmarking, mapa de objeciones, hoja de ruta y volumen completo.",
@@ -110,7 +123,8 @@
     },
     {
       id: "web-landing",
-      label: "Web — Landing Page de Conversión ($220)",
+      group: "web",
+      label: "Landing Page de Conversión ($220)",
       name: "Web — Landing Page de Conversión",
       priceUsd: 220,
       description: "Página de aterrizaje optimizada para convertir tráfico de redes y anuncios en contactos directos por WhatsApp.",
@@ -124,7 +138,8 @@
     },
     {
       id: "web-corporativo",
-      label: "Web — Sitio Corporativo / Catálogo ($450)",
+      group: "web",
+      label: "Sitio Corporativo / Catálogo ($450)",
       name: "Web — Sitio Corporativo / Catálogo",
       priceUsd: 450,
       description: "Infraestructura web completa para presentar portafolio, productos o propiedades con captura de leads.",
@@ -612,15 +627,6 @@
     return result;
   }
 
-  function buildTemplateOptionsHtml() {
-    var html = '<option value="">— Selecciona una plantilla para rellenar —</option>';
-    for (var i = 0; i < SERVICE_TEMPLATES.length; i += 1) {
-      var tpl = SERVICE_TEMPLATES[i];
-      html += '<option value="' + escapeText(tpl.id) + '">' + escapeText(tpl.label) + "</option>";
-    }
-    return html;
-  }
-
   function findTemplateById(id) {
     for (var i = 0; i < SERVICE_TEMPLATES.length; i += 1) {
       if (SERVICE_TEMPLATES[i].id === id) return SERVICE_TEMPLATES[i];
@@ -678,10 +684,48 @@
     syncClauseCheckboxes();
   }
 
+  function buildBundleBuilderHtml(selectedIds) {
+    var chosen = Array.isArray(selectedIds) ? selectedIds : [];
+    var html = "";
+    for (var g = 0; g < SERVICE_GROUPS.length; g += 1) {
+      var group = SERVICE_GROUPS[g];
+      html += '<div class="bundle-group">';
+      html += '<span class="bundle-group__title">' + escapeText(group.label) + "</span>";
+      html += '<div class="bundle-group__items">';
+      for (var i = 0; i < SERVICE_TEMPLATES.length; i += 1) {
+        var tpl = SERVICE_TEMPLATES[i];
+        if (tpl.group !== group.id) continue;
+        var checkedAttr = chosen.indexOf(tpl.id) !== -1 ? " checked" : "";
+        html +=
+          '<label class="bundle-chip">' +
+            '<input type="checkbox" class="js-bundle-service" value="' + escapeText(tpl.id) + '" data-group="' + escapeText(group.id) + '"' + checkedAttr + " />" +
+            "<span>" + escapeText(tpl.label) + "</span>" +
+          "</label>";
+      }
+      html += "</div></div>";
+    }
+    return html;
+  }
+
+  function formatPctLabel(pct) {
+    return String(pct).replace(".", ",") + "%";
+  }
+
   function createTierCard(tier, index) {
     var card = document.createElement("div");
     card.className = "tier-editor-card";
     var deliverablesText = Array.isArray(tier.deliverables) ? tier.deliverables.join("\n") : "";
+    var savedServiceIds = Array.isArray(tier.bundleServiceIds) ? tier.bundleServiceIds : [];
+    var savedDiscount = Number(tier.discountPercent || 0);
+    var savedSubtotal = Number(tier.subtotalUsd || 0);
+    var discountOptions = [0, 5, 10, 12, 15];
+    var discountOptionsHtml = discountOptions
+      .map(function (pct) {
+        return '<option value="' + pct + '"' + (savedDiscount === pct ? " selected" : "") + ">" +
+          (pct === 0 ? "0% (sin descuento)" : pct + "% de ahorro por paquete") +
+          "</option>";
+      })
+      .join("");
 
     card.innerHTML =
       '<div class="tier-editor-card__head">' +
@@ -694,17 +738,25 @@
           '<button type="button" class="mini-btn mini-btn--danger js-remove-tier">Quitar</button>' +
         "</div>" +
       "</div>" +
-      '<div class="field-group template-picker-group">' +
-        '<label class="field-label">Cargar plantilla de servicio</label>' +
-        '<select class="field-input js-tier-template">' + buildTemplateOptionsHtml() + "</select>" +
+      '<div class="bundle-builder-box">' +
+        '<div class="bundle-builder-head">' +
+          '<span class="field-label">Combinar servicios en este nivel</span>' +
+          '<div class="bundle-discount-wrap">' +
+            '<label class="bundle-discount-label">Ahorro por paquete</label>' +
+            '<select class="field-input bundle-discount-select js-tier-discount">' + discountOptionsHtml + "</select>" +
+          "</div>" +
+        "</div>" +
+        buildBundleBuilderHtml(savedServiceIds) +
+        '<div class="bundle-summary js-bundle-summary" hidden></div>' +
       "</div>" +
+      '<input type="hidden" class="js-tier-subtotal" value="' + (savedSubtotal > 0 ? escapeText(savedSubtotal) : "") + '" />' +
       '<div class="form-row form-row--2">' +
         '<div class="field-group">' +
           '<label class="field-label">Nombre del nivel *</label>' +
           '<input type="text" class="field-input js-tier-name" placeholder="Ej. Sistema Esencial" required value="' + escapeText(tier.name || "") + '" />' +
         "</div>" +
         '<div class="field-group">' +
-          '<label class="field-label">Precio (USD) *</label>' +
+          '<label class="field-label">Precio final (USD) *</label>' +
           '<input type="number" step="0.01" min="1" class="field-input js-tier-price" placeholder="Ej. 450" required value="' + escapeText(tier.priceUsd || "") + '" />' +
         "</div>" +
       "</div>" +
@@ -717,23 +769,136 @@
         '<textarea rows="4" class="field-textarea js-tier-deliverables" placeholder="Logotipo principal + variantes&#10;Paleta cromática y tipografías&#10;Archivos vectoriales editables" required>' + escapeText(deliverablesText) + "</textarea>" +
       "</div>";
 
-    var templateSelect = card.querySelector(".js-tier-template");
-    templateSelect.addEventListener("change", function () {
-      var tpl = findTemplateById(templateSelect.value);
-      if (!tpl) return;
-      card.querySelector(".js-tier-name").value = tpl.name;
-      card.querySelector(".js-tier-price").value = String(tpl.priceUsd);
-      card.querySelector(".js-tier-desc").value = tpl.description;
-      card.querySelector(".js-tier-deliverables").value = tpl.deliverables.join("\n");
+    var serviceBoxes = card.querySelectorAll(".js-bundle-service");
+    var discountSelect = card.querySelector(".js-tier-discount");
+    var subtotalInput = card.querySelector(".js-tier-subtotal");
+    var bundleSummary = card.querySelector(".js-bundle-summary");
+    var nameInput = card.querySelector(".js-tier-name");
+    var priceInput = card.querySelector(".js-tier-price");
+    var descInput = card.querySelector(".js-tier-desc");
+    var deliverablesInput = card.querySelector(".js-tier-deliverables");
+
+    function getSelectedTemplates() {
+      var list = [];
+      for (var i = 0; i < serviceBoxes.length; i += 1) {
+        if (serviceBoxes[i].checked) {
+          var tpl = findTemplateById(serviceBoxes[i].value);
+          if (tpl) list.push(tpl);
+        }
+      }
+      return list;
+    }
+
+    function updateBundleSummaryLine(subtotal, finalPrice, discountPct) {
+      if (!subtotal || subtotal <= finalPrice || discountPct <= 0) {
+        if (subtotal > 0) {
+          bundleSummary.hidden = false;
+          bundleSummary.textContent = "Subtotal: $" + subtotal + " USD · Sin descuento aplicado · Final: $" + finalPrice + " USD";
+        } else {
+          bundleSummary.hidden = true;
+          bundleSummary.textContent = "";
+        }
+        return;
+      }
+      var savings = Math.round((subtotal - finalPrice) * 100) / 100;
+      bundleSummary.hidden = false;
+      bundleSummary.textContent =
+        "Subtotal: $" + subtotal +
+        " · Ahorro por paquete (" + formatPctLabel(discountPct) + "): -$" + savings +
+        " · Final: $" + finalPrice + " USD";
+    }
+
+    function applyBundleSelection(updateTextFields) {
+      var selected = getSelectedTemplates();
+      var discountPct = Number(discountSelect.value || 0);
+
+      if (selected.length === 0) {
+        subtotalInput.value = "";
+        bundleSummary.hidden = true;
+        bundleSummary.textContent = "";
+        refreshContractTierOptions();
+        return;
+      }
+
+      var subtotal = 0;
+      for (var i = 0; i < selected.length; i += 1) {
+        subtotal += selected[i].priceUsd;
+      }
+      var finalPrice = discountPct > 0
+        ? Math.round(subtotal * (1 - discountPct / 100))
+        : subtotal;
+
+      subtotalInput.value = discountPct > 0 ? String(subtotal) : "";
+      priceInput.value = String(finalPrice);
+      updateBundleSummaryLine(subtotal, finalPrice, discountPct);
+
+      if (updateTextFields) {
+        if (selected.length === 1) {
+          nameInput.value = selected[0].name;
+          descInput.value = selected[0].description;
+          deliverablesInput.value = selected[0].deliverables.join("\n");
+        } else {
+          var names = selected.map(function (t) { return t.name; });
+          nameInput.value = "Paquete: " + names.slice(0, 2).join(" + ") + (names.length > 2 ? " + " + (names.length - 2) + " más" : "");
+          descInput.value = "Solución integrada que combina: " + names.join(", ") + ". Diseñada para operar como un sistema cohesivo con mayor retorno comercial.";
+          var merged = [];
+          for (var s = 0; s < selected.length; s += 1) {
+            for (var d = 0; d < selected[s].deliverables.length; d += 1) {
+              merged.push(selected[s].name + ": " + selected[s].deliverables[d]);
+            }
+          }
+          deliverablesInput.value = merged.join("\n");
+        }
+      }
+
+      refreshContractTierOptions();
+    }
+
+    for (var b = 0; b < serviceBoxes.length; b += 1) {
+      serviceBoxes[b].addEventListener("change", function () {
+        var box = this;
+        var groupId = box.getAttribute("data-group");
+        var isSingle = groupId === "redes" || groupId === "web";
+        if (box.checked && isSingle) {
+          for (var o = 0; o < serviceBoxes.length; o += 1) {
+            if (serviceBoxes[o] !== box && serviceBoxes[o].getAttribute("data-group") === groupId) {
+              serviceBoxes[o].checked = false;
+            }
+          }
+        }
+        applyBundleSelection(true);
+      });
+    }
+
+    discountSelect.addEventListener("change", function () {
+      var selected = getSelectedTemplates();
+      if (selected.length > 0) {
+        applyBundleSelection(false);
+      } else {
+        // Si no hay servicios marcados, aplica sobre subtotal guardado o precio actual
+        var base = Number(subtotalInput.value || priceInput.value || 0);
+        var pct = Number(discountSelect.value || 0);
+        if (base > 0) {
+          var finalP = pct > 0 ? Math.round(base * (1 - pct / 100)) : base;
+          subtotalInput.value = pct > 0 ? String(base) : "";
+          priceInput.value = String(finalP);
+          updateBundleSummaryLine(base, finalP, pct);
+          refreshContractTierOptions();
+        }
+      }
+    });
+
+    nameInput.addEventListener("input", function () {
+      refreshContractTierOptions();
+    });
+    priceInput.addEventListener("input", function () {
       refreshContractTierOptions();
     });
 
-    card.querySelector(".js-tier-name").addEventListener("input", function () {
-      refreshContractTierOptions();
-    });
-    card.querySelector(".js-tier-price").addEventListener("input", function () {
-      refreshContractTierOptions();
-    });
+    // Mostrar resumen inicial si la propuesta guardada ya traía ahorro por paquete
+    if (savedSubtotal > Number(tier.priceUsd || 0) && savedDiscount > 0) {
+      updateBundleSummaryLine(savedSubtotal, Number(tier.priceUsd || 0), savedDiscount);
+    }
 
     var removeBtn = card.querySelector(".js-remove-tier");
     removeBtn.addEventListener("click", function () {
@@ -773,15 +938,26 @@
     for (var i = 0; i < cards.length; i += 1) {
       var card = cards[i];
       var deliverablesRaw = card.querySelector(".js-tier-deliverables").value || "";
+      var subtotalRaw = Number(card.querySelector(".js-tier-subtotal")?.value || 0);
+      var discountPct = Number(card.querySelector(".js-tier-discount")?.value || 0);
+      var priceUsd = Number(card.querySelector(".js-tier-price").value);
+      var selectedIds = [];
+      var serviceBoxes = card.querySelectorAll(".js-bundle-service");
+      for (var s = 0; s < serviceBoxes.length; s += 1) {
+        if (serviceBoxes[s].checked) selectedIds.push(serviceBoxes[s].value);
+      }
       result.push({
         name: card.querySelector(".js-tier-name").value.trim(),
-        priceUsd: Number(card.querySelector(".js-tier-price").value),
+        priceUsd: priceUsd,
         description: card.querySelector(".js-tier-desc").value.trim(),
         deliverables: deliverablesRaw
           .split("\n")
           .map(function (line) { return line.trim(); })
           .filter(Boolean),
-        recommended: card.querySelector(".js-tier-rec").checked
+        recommended: card.querySelector(".js-tier-rec").checked,
+        subtotalUsd: subtotalRaw > priceUsd ? subtotalRaw : null,
+        discountPercent: subtotalRaw > priceUsd ? discountPct : 0,
+        bundleServiceIds: selectedIds
       });
     }
     return result;
@@ -813,14 +989,15 @@
     form.reset();
     clearStatus();
     dateInput.value = todayIso();
-    document.getElementById("validity-days").value = "15";
+    document.getElementById("validity-days").value = "5";
     document.getElementById("payment-plan").value = "50/50";
     document.getElementById("diag-maturity").value = "";
     document.getElementById("diag-conclusion").value = "";
     renderFindings([{}, {}, {}]);
     renderTiers([
-      { name: "Opción Esencial", description: "", deliverables: [], priceUsd: "", recommended: false },
-      { name: "Sistema Completo", description: "", deliverables: [], priceUsd: "", recommended: true }
+      { name: "Nivel 1 — Base", description: "", deliverables: [], priceUsd: "", recommended: false },
+      { name: "Nivel 2 — Recomendado", description: "", deliverables: [], priceUsd: "", recommended: true },
+      { name: "Nivel 3 — Integral", description: "", deliverables: [], priceUsd: "", recommended: false }
     ]);
     if (contractApprovedInput) contractApprovedInput.checked = false;
     if (contractJurisdictionInput) contractJurisdictionInput.value = "VE";
