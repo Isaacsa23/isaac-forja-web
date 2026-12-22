@@ -39,7 +39,7 @@ function renderNotFoundPage(slug) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=5" />
+  <link rel="stylesheet" href="/css/proposals.css?v=6" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -83,7 +83,7 @@ function renderKvUnavailablePage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=5" />
+  <link rel="stylesheet" href="/css/proposals.css?v=6" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -107,7 +107,7 @@ function renderProposalPage(proposal) {
   const formattedDate = formatDateEs(client.date);
   const validUntilIso = addDaysIso(client.date, client.validityDays);
   const formattedValidUntil = validUntilIso ? formatDateEs(validUntilIso) : "";
-  const bcvRate = Number(quote.bcvRate) || 0;
+  const isIntl = (quote.market || "VE") === "INTL";
   const schedule = computePaymentSchedule(quote.paymentPlan);
 
   const waMessage = `Hola Isaac, revisé la propuesta "${diagnosis.title}" para ${client.company} (ref: ${slug}) preparada para ${client.name}. Me gustaría avanzar o aclarar algunos detalles.`;
@@ -240,7 +240,7 @@ function renderProposalPage(proposal) {
         ? Number(tier.discountPercent) || Math.round(((subtotalUsd - priceUsd) / subtotalUsd) * 1000) / 10
         : 0;
       const pctLabel = String(rawPct).replace(".", ",");
-      const priceVes = priceUsd * bcvRate;
+      const tierDelivery = (tier.deliveryEstimate && tier.deliveryEstimate.trim()) || quote.deliveryEstimate || "";
       const deliverablesList = (tier.deliverables || [])
         .map((item) => `<li>${escapeHtml(item)}</li>`)
         .join("");
@@ -251,6 +251,12 @@ function renderProposalPage(proposal) {
         ? `<div class="tier-savings-row">
             <span class="tier-subtotal-strike">Subtotal: ${escapeHtml(formatUsd(subtotalUsd))}</span>
             <span class="tier-savings-badge">Ahorro por paquete (-${escapeHtml(pctLabel)}%): -${escapeHtml(formatUsd(savingsUsd))}</span>
+          </div>`
+        : "";
+      const deliveryRowHtml = tierDelivery
+        ? `<div class="tier-delivery-row">
+            <span class="tier-delivery-label">Tiempo estimado de entrega:</span>
+            <strong>${escapeHtml(tierDelivery)}</strong>
           </div>`
         : "";
 
@@ -265,8 +271,10 @@ function renderProposalPage(proposal) {
         <div class="tier-card__price">
           ${savingsHtml}
           <div class="tier-price-usd">${escapeHtml(formatUsd(priceUsd))} <span>USD</span></div>
-          <div class="tier-price-ves">Ref. ${escapeHtml(formatVes(priceVes))} <span>(tasa BCV ${escapeHtml(formatRate(bcvRate))})</span></div>
+          ${isIntl ? `<div class="tier-price-ves">Mercado Internacional · USD</div>` : ""}
         </div>
+
+        ${deliveryRowHtml}
 
         <div class="tier-card__deliverables">
           <h4>Entregables incluidos</h4>
@@ -283,7 +291,7 @@ function renderProposalPage(proposal) {
   const summaryRowsHtml = (quote.tiers || [])
     .map((tier) => {
       const priceUsd = Number(tier.priceUsd) || 0;
-      const priceVes = priceUsd * bcvRate;
+      const tierDelivery = (tier.deliveryEstimate && tier.deliveryEstimate.trim()) || quote.deliveryEstimate || "";
       const milestoneCells = schedule
         .map((m) => {
           const amt = (priceUsd * m.percent) / 100;
@@ -297,7 +305,7 @@ function renderProposalPage(proposal) {
           ${tier.recommended ? `<span class="table-rec-tag">Recomendada</span>` : ""}
         </td>
         <td class="num-col"><strong>${escapeHtml(formatUsd(priceUsd))} USD</strong></td>
-        <td class="num-col">${escapeHtml(formatVes(priceVes))}</td>
+        <td>${escapeHtml(tierDelivery)}</td>
         ${milestoneCells}
       </tr>`;
     })
@@ -339,7 +347,7 @@ function renderProposalPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=5" />
+  <link rel="stylesheet" href="/css/proposals.css?v=6" />
 </head>
 <body class="proposal-body" data-proposal-slug="${safeSlug}" data-stage="diagnosis">
   <!-- Barra fija de progreso de lectura (0% a 100%, oculta en PDF) -->
@@ -481,7 +489,7 @@ function renderProposalPage(proposal) {
                 </div>
                 <div>
                   <dt>Contacto</dt>
-                  <dd>0412-6479197 · <a href="https://isaacforja.pages.dev" target="_blank" rel="noopener noreferrer">https://isaacforja.pages.dev</a></dd>
+                  <dd>+58 412-6479197 · <a href="https://isaacforja.pages.dev" target="_blank" rel="noopener noreferrer">https://isaacforja.pages.dev</a></dd>
                 </div>
               </dl>
             </div>
@@ -510,8 +518,8 @@ function renderProposalPage(proposal) {
                   <dd><code>${safeSlug}</code></dd>
                 </div>
                 <div>
-                  <dt>Tasa BCV ref.</dt>
-                  <dd>Bs. ${escapeHtml(formatRate(bcvRate))} / USD</dd>
+                  <dt>Mercado / Moneda</dt>
+                  <dd>${isIntl ? "Internacional (USD)" : "Nacional (Venezuela)"}</dd>
                 </div>
               </dl>
             </div>
@@ -532,7 +540,7 @@ function renderProposalPage(proposal) {
                   <tr>
                     <th>Nivel de inversión</th>
                     <th class="num-col">Total USD</th>
-                    <th class="num-col">Ref. Bs. (BCV)</th>
+                    <th>Entrega estimada</th>
                     ${scheduleHeadersHtml}
                   </tr>
                 </thead>
@@ -552,10 +560,13 @@ function renderProposalPage(proposal) {
               </div>
             </div>
             <div class="quote-detail-box">
-              <h3>Plazo estimado y referencia cambiaria</h3>
-              <p><strong>Plazo estimado de entrega:</strong> ${escapeHtml(quote.deliveryEstimate)}</p>
-              <p><strong>Tasa BCV de referencia:</strong> Bs. ${escapeHtml(formatRate(bcvRate))} por 1 USD (calculado el ${escapeHtml(formattedDate)}).</p>
-              <p class="quote-note-small">El equivalente en bolívares es estrictamente referencial y se ajusta a la tasa oficial BCV vigente al momento de cada pago.</p>
+              <h3>${isIntl ? "Plazo estimado y moneda de pago" : "Plazo estimado y referencia de cambio"}</h3>
+              <p><strong>Plazo estimado general:</strong> ${escapeHtml(quote.deliveryEstimate)}</p>
+              ${
+                isIntl
+                  ? `<p><strong>Moneda de pago:</strong> Todos los montos se expresan y liquidan en dólares estadounidenses (USD) mediante el método internacional acordado.</p>`
+                  : `<p class="bcv-dynamic-note"><strong>Referencia de cambio:</strong> los pagos en moneda local (Bs.) se calcularán obligatoriamente a la tasa oficial BCV vigente el día en que se realice el pago.</p>`
+              }
             </div>
           </div>
 
@@ -568,7 +579,7 @@ function renderProposalPage(proposal) {
                 <strong>ISAAC FORJA</strong> · Isaac Santana Parra · RIF: V-18178885-9 (Persona Natural)
               </div>
               <div>
-                0412-6479197 · https://isaacforja.pages.dev · Propuesta <strong>${safeSlug}</strong>
+                +58 412-6479197 · https://isaacforja.pages.dev · Propuesta <strong>${safeSlug}</strong>
               </div>
             </div>
             <p class="quote-fiscal-disclaimer">

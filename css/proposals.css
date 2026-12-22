@@ -2422,3 +2422,47 @@
     margin-top: -0.35rem !important;
   }
 }
+
+/* ==========================================================================
+   Tiempo estimado por nivel y nota dinámica BCV (/p/:slug y PDF)
+   ========================================================================== */
+.tier-delivery-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-size: 0.82rem;
+  color: var(--color-midnight);
+  background-color: rgba(16, 24, 32, 0.05);
+  border-left: 2px solid var(--color-midnight);
+  padding: 0.45rem 0.65rem;
+}
+
+.tier-delivery-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-dark-muted);
+}
+
+.bcv-dynamic-note {
+  background-color: var(--color-white);
+  border: 1px solid rgba(16, 24, 32, 0.16);
+  border-left: 3px solid var(--color-midnight);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--color-midnight);
+}
+
+@media print {
+  .tier-delivery-row {
+    font-size: 0.72rem !important;
+    padding: 0.35rem 0.5rem !important;
+  }
+  .bcv-dynamic-note {
+    background-color: #FFFFFF !important;
+    font-size: 0.74rem !important;
+    padding: 0.48rem 0.62rem !important;
+  }
+}

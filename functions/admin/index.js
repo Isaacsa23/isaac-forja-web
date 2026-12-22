@@ -21,7 +21,7 @@ function renderConfigErrorPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=5" />
+  <link rel="stylesheet" href="/css/proposals.css?v=6" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -54,7 +54,7 @@ function renderLoginPage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=5" />
+  <link rel="stylesheet" href="/css/proposals.css?v=6" />
 </head>
 <body class="admin-body">
   <main class="auth-gate">
@@ -146,7 +146,7 @@ function renderAdminDashboard(hasKvBinding) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=5" />
+  <link rel="stylesheet" href="/css/proposals.css?v=6" />
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -204,7 +204,7 @@ function renderAdminDashboard(hasKvBinding) {
           <!-- Bloque 1: Datos generales y cliente -->
           <fieldset class="form-card">
             <legend>1. Identificación y Cliente</legend>
-            <div class="form-row form-row--2">
+            <div class="form-row form-row--3">
               <div class="field-group">
                 <label class="field-label" for="slug">Slug / código único *</label>
                 <input id="slug" name="slug" type="text" class="field-input" placeholder="grupo-shekina o gs-2026" required />
@@ -213,6 +213,13 @@ function renderAdminDashboard(hasKvBinding) {
               <div class="field-group">
                 <label class="field-label" for="client-name">Nombre del cliente *</label>
                 <input id="client-name" name="clientName" type="text" class="field-input" placeholder="Ej. Carlos Pérez" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="market-select">Mercado / Lista de precios *</label>
+                <select id="market-select" name="market" class="field-input">
+                  <option value="VE">Nacional (Venezuela)</option>
+                  <option value="INTL">Internacional (USD)</option>
+                </select>
               </div>
             </div>
 
@@ -298,9 +305,10 @@ function renderAdminDashboard(hasKvBinding) {
                   <option value="50/25/25">50/25/25 (50% inicio · 25% aprobación · 25% entrega)</option>
                 </select>
               </div>
-              <div class="field-group">
-                <label class="field-label" for="bcv-rate">Tasa BCV de referencia (Bs./USD) *</label>
-                <input id="bcv-rate" name="bcvRate" type="number" step="0.01" min="0.01" class="field-input" placeholder="Ej. 52.45" required />
+              <div class="field-group" id="bcv-rate-group">
+                <label class="field-label" for="bcv-rate">Tasa BCV de referencia (opcional)</label>
+                <input id="bcv-rate" name="bcvRate" type="number" step="0.01" min="0.01" class="field-input" placeholder="Opcional (nota dinámica)" />
+                <span class="field-hint">En Nacional se muestra automáticamente la referencia dinámica BCV.</span>
               </div>
               <div class="field-group">
                 <label class="field-label" for="delivery-estimate">Plazo estimado de entrega *</label>
@@ -395,7 +403,7 @@ function renderAdminDashboard(hasKvBinding) {
     </div>
   </main>
 
-  <script src="/js/admin.js?v=5" defer></script>
+  <script src="/js/admin.js?v=6" defer></script>
 </body>
 </html>`;
 }

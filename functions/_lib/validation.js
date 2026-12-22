@@ -186,6 +186,7 @@ export function validateProposalPayload(payload, forcedSlug) {
     const deliverables = parseDeliverables(t.deliverables);
     const priceUsd = parsePositiveNumber(t.priceUsd);
     const recommended = Boolean(t.recommended);
+    const deliveryEstimate = cleanSingleLine(t.deliveryEstimate, 140);
     const rawSubtotal = parsePositiveNumber(t.subtotalUsd);
     const rawDiscount = Number(t.discountPercent);
     const discountPercent =
@@ -218,20 +219,26 @@ export function validateProposalPayload(payload, forcedSlug) {
       deliverables,
       priceUsd: priceUsd ?? 0,
       recommended,
+      deliveryEstimate,
       subtotalUsd,
       discountPercent: subtotalUsd ? discountPercent : 0,
       bundleServiceIds
     });
   }
 
+  const marketRaw = cleanSingleLine(quoteInput.market ?? payload.market, 10).toUpperCase();
+  const market = ALLOWED_JURISDICTIONS.has(marketRaw) ? marketRaw : "VE";
+
   const paymentPlan = cleanSingleLine(quoteInput.paymentPlan, 20);
   if (!ALLOWED_PAYMENT_PLANS.has(paymentPlan)) {
     errors.push("El esquema de pago debe ser '50/50' o '50/25/25'.");
   }
 
-  const bcvRate = parsePositiveNumber(quoteInput.bcvRate);
-  if (bcvRate === null || bcvRate > 1000000) {
-    errors.push("La tasa BCV de referencia debe ser un número positivo válido.");
+  // Tasa BCV opcional (sin monto fijo obligatorio; en Nacional se muestra referencia dinámica)
+  const rawBcv = quoteInput.bcvRate;
+  const bcvRate = parsePositiveNumber(rawBcv);
+  if (bcvRate !== null && bcvRate > 1000000) {
+    errors.push("La tasa BCV de referencia no es válida.");
   }
 
   const deliveryEstimate = cleanSingleLine(quoteInput.deliveryEstimate, 160);
@@ -285,9 +292,10 @@ export function validateProposalPayload(payload, forcedSlug) {
       conclusion
     },
     quote: {
+      market,
       tiers,
       paymentPlan,
-      bcvRate,
+      bcvRate: bcvRate ?? null,
       deliveryEstimate,
       conditions
     },
@@ -322,6 +330,7 @@ export function buildProposalMetadata(proposal) {
     tierCount: proposal.quote.tiers.length,
     minPrice,
     maxPrice,
+    market: (proposal.quote && proposal.quote.market) || "VE",
     contractApproved: Boolean(proposal.contract && proposal.contract.approved),
     updatedAt: proposal.updatedAt
   };

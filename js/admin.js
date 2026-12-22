@@ -20,9 +20,12 @@
     {
       id: "logo",
       group: "marca",
-      label: "Diseño de Logotipo ($120)",
+      baseLabel: "Diseño de Logotipo",
+      priceVe: 120,
+      priceIntl: 250,
+      isMonthly: false,
+      delivery: "2–3 días hábiles",
       name: "Diseño de Logotipo",
-      priceUsd: 120,
       description: "Desarrollo de logotipo con criterio comercial, listo para operar en soportes digitales e impresos.",
       deliverables: [
         "2 propuestas conceptuales justificadas",
@@ -34,9 +37,12 @@
     {
       id: "identidad",
       group: "marca",
-      label: "Identidad Visual / Refrescamiento ($300)",
+      baseLabel: "Identidad Visual / Refrescamiento",
+      priceVe: 300,
+      priceIntl: 550,
+      isMonthly: false,
+      delivery: "5–10 días hábiles",
       name: "Identidad Visual / Refrescamiento",
-      priceUsd: 300,
       description: "Sistema visual coherente y escalable para dejar atrás la imagen improvisada y elevar el valor percibido.",
       deliverables: [
         "Logotipo principal y variantes",
@@ -49,9 +55,12 @@
     {
       id: "branding",
       group: "marca",
-      label: "Branding Integral / Rebranding ($600)",
+      baseLabel: "Branding Integral / Rebranding",
+      priceVe: 600,
+      priceIntl: 1100,
+      isMonthly: false,
+      delivery: "3–5 semanas",
       name: "Branding Integral / Rebranding",
-      priceUsd: 600,
       description: "Reestructuración estratégica completa de la marca para posicionamiento sólido y escalabilidad comercial.",
       deliverables: [
         "Diagnóstico estratégico y plataforma de marca",
@@ -64,9 +73,12 @@
     {
       id: "redes-base",
       group: "redes",
-      label: "Plan Base ($180/mes)",
+      baseLabel: "Plan Base",
+      priceVe: 180,
+      priceIntl: 320,
+      isMonthly: true,
+      delivery: "1 mes de gestión",
       name: "Redes — Plan Base (Mensual)",
-      priceUsd: 180,
       description: "Presencia mensual ordenada con estrategia puntual, cronograma y activación inicial en Meta Ads.",
       deliverables: [
         "Estrategia puntual (1 pág.: 3 pilares, ángulo y CTA)",
@@ -79,9 +91,12 @@
     {
       id: "redes-estandar",
       group: "redes",
-      label: "Plan Estándar ($240/mes)",
+      baseLabel: "Plan Estándar",
+      priceVe: 240,
+      priceIntl: 420,
+      isMonthly: true,
+      delivery: "1 mes de gestión",
       name: "Redes — Plan Estándar (Mensual)",
-      priceUsd: 240,
       description: "Estrategia intermedia con revisión de competidores y ritmo constante de contenido y pauta.",
       deliverables: [
         "Estrategia intermedia (pilares + revisión breve de 2–3 competidores y ajuste por formato)",
@@ -94,9 +109,12 @@
     {
       id: "redes-crecimiento",
       group: "redes",
-      label: "Plan Crecimiento ($300/mes)",
+      baseLabel: "Plan Crecimiento",
+      priceVe: 300,
+      priceIntl: 520,
+      isMonthly: true,
+      delivery: "1 mes de gestión",
       name: "Redes — Plan Crecimiento (Mensual)",
-      priceUsd: 300,
       description: "Enfoque de conversión con embudo simple, ganchos por objeción y pruebas A/B en pauta.",
       deliverables: [
         "Estrategia de conversión (embudo simple, ganchos por objeción y pruebas A/B)",
@@ -109,9 +127,12 @@
     {
       id: "redes-presencia",
       group: "redes",
-      label: "Plan Presencia Total ($380/mes)",
+      baseLabel: "Plan Presencia Total",
+      priceVe: 380,
+      priceIntl: 650,
+      isMonthly: true,
+      delivery: "1 mes de gestión",
       name: "Redes — Plan Presencia Total (Mensual)",
-      priceUsd: 380,
       description: "Estrategia integral mensual con benchmarking, mapa de objeciones, hoja de ruta y volumen completo.",
       deliverables: [
         "Estrategia integral mensual (diagnóstico, benchmarking, tono y voz aplicado, mapa de objeciones y hoja de ruta)",
@@ -124,9 +145,12 @@
     {
       id: "web-landing",
       group: "web",
-      label: "Landing Page de Conversión ($220)",
+      baseLabel: "Landing Page de Conversión",
+      priceVe: 220,
+      priceIntl: 400,
+      isMonthly: false,
+      delivery: "1 semana",
       name: "Web — Landing Page de Conversión",
-      priceUsd: 220,
       description: "Página de aterrizaje optimizada para convertir tráfico de redes y anuncios en contactos directos por WhatsApp.",
       deliverables: [
         "Diseño a medida Mobile-First y responsive",
@@ -139,9 +163,12 @@
     {
       id: "web-corporativo",
       group: "web",
-      label: "Sitio Corporativo / Catálogo ($450)",
+      baseLabel: "Sitio Corporativo / Catálogo",
+      priceVe: 450,
+      priceIntl: 850,
+      isMonthly: false,
+      delivery: "1–2 semanas",
       name: "Web — Sitio Corporativo / Catálogo",
-      priceUsd: 450,
       description: "Infraestructura web completa para presentar portafolio, productos o propiedades con captura de leads.",
       deliverables: [
         "Múltiples secciones o catálogo con filtros",
@@ -209,6 +236,8 @@
   var statusEl = document.getElementById("admin-status");
   var slugInput = document.getElementById("slug");
   var slugPreview = document.getElementById("slug-preview");
+  var marketSelect = document.getElementById("market-select");
+  var bcvRateGroup = document.getElementById("bcv-rate-group");
   var dateInput = document.getElementById("proposal-date");
   var findingsContainer = document.getElementById("findings-container");
   var addFindingBtn = document.getElementById("btn-add-finding");
@@ -684,8 +713,63 @@
     syncClauseCheckboxes();
   }
 
+  function getCurrentMarket() {
+    return marketSelect && marketSelect.value === "INTL" ? "INTL" : "VE";
+  }
+
+  function getTemplatePrice(tpl, market) {
+    return (market || getCurrentMarket()) === "INTL" ? tpl.priceIntl : tpl.priceVe;
+  }
+
+  function formatTemplateChipLabel(tpl, market) {
+    var price = getTemplatePrice(tpl, market);
+    var formattedPrice = price >= 1000 ? "$" + price.toLocaleString("es-VE") : "$" + price;
+    return tpl.baseLabel + " (" + formattedPrice + (tpl.isMonthly ? "/mes)" : ")");
+  }
+
+  function computeBundleDelivery(selectedTemplates) {
+    if (!selectedTemplates || !selectedTemplates.length) return "";
+    var projectParts = [];
+    var hasMonthly = false;
+    for (var i = 0; i < selectedTemplates.length; i += 1) {
+      if (selectedTemplates[i].group === "redes") {
+        hasMonthly = true;
+      } else if (selectedTemplates[i].delivery) {
+        projectParts.push(selectedTemplates[i].delivery);
+      }
+    }
+    if (projectParts.length > 0 && hasMonthly) {
+      return projectParts.join(" + ") + " + 1 mes de gestión";
+    }
+    if (hasMonthly) {
+      return "1 mes de gestión";
+    }
+    return projectParts.join(" + ");
+  }
+
+  function syncMarketUi(recalculatePrices) {
+    var market = getCurrentMarket();
+    if (bcvRateGroup) {
+      bcvRateGroup.hidden = market === "INTL";
+    }
+    var cards = tiersContainer.querySelectorAll(".tier-editor-card");
+    for (var i = 0; i < cards.length; i += 1) {
+      var boxes = cards[i].querySelectorAll(".js-bundle-service");
+      for (var b = 0; b < boxes.length; b += 1) {
+        var tpl = findTemplateById(boxes[b].value);
+        if (!tpl) continue;
+        var labelSpan = boxes[b].parentElement.querySelector(".js-bundle-label");
+        if (labelSpan) labelSpan.textContent = formatTemplateChipLabel(tpl, market);
+      }
+      if (recalculatePrices && typeof cards[i]._recalcBundle === "function") {
+        cards[i]._recalcBundle(false);
+      }
+    }
+  }
+
   function buildBundleBuilderHtml(selectedIds) {
     var chosen = Array.isArray(selectedIds) ? selectedIds : [];
+    var market = getCurrentMarket();
     var html = "";
     for (var g = 0; g < SERVICE_GROUPS.length; g += 1) {
       var group = SERVICE_GROUPS[g];
@@ -699,7 +783,7 @@
         html +=
           '<label class="bundle-chip">' +
             '<input type="checkbox" class="js-bundle-service" value="' + escapeText(tpl.id) + '" data-group="' + escapeText(group.id) + '"' + checkedAttr + " />" +
-            "<span>" + escapeText(tpl.label) + "</span>" +
+            '<span class="js-bundle-label">' + escapeText(formatTemplateChipLabel(tpl, market)) + "</span>" +
           "</label>";
       }
       html += "</div></div>";
@@ -750,7 +834,7 @@
         '<div class="bundle-summary js-bundle-summary" hidden></div>' +
       "</div>" +
       '<input type="hidden" class="js-tier-subtotal" value="' + (savedSubtotal > 0 ? escapeText(savedSubtotal) : "") + '" />' +
-      '<div class="form-row form-row--2">' +
+      '<div class="form-row form-row--3">' +
         '<div class="field-group">' +
           '<label class="field-label">Nombre del nivel *</label>' +
           '<input type="text" class="field-input js-tier-name" placeholder="Ej. Sistema Esencial" required value="' + escapeText(tier.name || "") + '" />' +
@@ -758,6 +842,10 @@
         '<div class="field-group">' +
           '<label class="field-label">Precio final (USD) *</label>' +
           '<input type="number" step="0.01" min="1" class="field-input js-tier-price" placeholder="Ej. 450" required value="' + escapeText(tier.priceUsd || "") + '" />' +
+        "</div>" +
+        '<div class="field-group">' +
+          '<label class="field-label">Tiempo estimado de entrega</label>' +
+          '<input type="text" class="field-input js-tier-delivery" placeholder="Ej. 5–10 días hábiles" value="' + escapeText(tier.deliveryEstimate || "") + '" />' +
         "</div>" +
       "</div>" +
       '<div class="field-group">' +
@@ -775,6 +863,7 @@
     var bundleSummary = card.querySelector(".js-bundle-summary");
     var nameInput = card.querySelector(".js-tier-name");
     var priceInput = card.querySelector(".js-tier-price");
+    var deliveryInput = card.querySelector(".js-tier-delivery");
     var descInput = card.querySelector(".js-tier-desc");
     var deliverablesInput = card.querySelector(".js-tier-deliverables");
 
@@ -820,9 +909,10 @@
         return;
       }
 
+      var market = getCurrentMarket();
       var subtotal = 0;
       for (var i = 0; i < selected.length; i += 1) {
-        subtotal += selected[i].priceUsd;
+        subtotal += getTemplatePrice(selected[i], market);
       }
       var finalPrice = discountPct > 0
         ? Math.round(subtotal * (1 - discountPct / 100))
@@ -833,6 +923,9 @@
       updateBundleSummaryLine(subtotal, finalPrice, discountPct);
 
       if (updateTextFields) {
+        if (deliveryInput) {
+          deliveryInput.value = computeBundleDelivery(selected);
+        }
         if (selected.length === 1) {
           nameInput.value = selected[0].name;
           descInput.value = selected[0].description;
@@ -853,6 +946,8 @@
 
       refreshContractTierOptions();
     }
+
+    card._recalcBundle = applyBundleSelection;
 
     for (var b = 0; b < serviceBoxes.length; b += 1) {
       serviceBoxes[b].addEventListener("change", function () {
@@ -949,6 +1044,7 @@
       result.push({
         name: card.querySelector(".js-tier-name").value.trim(),
         priceUsd: priceUsd,
+        deliveryEstimate: (card.querySelector(".js-tier-delivery")?.value || "").trim(),
         description: card.querySelector(".js-tier-desc").value.trim(),
         deliverables: deliverablesRaw
           .split("\n")
@@ -991,6 +1087,7 @@
     dateInput.value = todayIso();
     document.getElementById("validity-days").value = "5";
     document.getElementById("payment-plan").value = "50/50";
+    if (marketSelect) marketSelect.value = "VE";
     document.getElementById("diag-maturity").value = "";
     document.getElementById("diag-conclusion").value = "";
     renderFindings([{}, {}, {}]);
@@ -999,6 +1096,7 @@
       { name: "Nivel 2 — Recomendado", description: "", deliverables: [], priceUsd: "", recommended: true },
       { name: "Nivel 3 — Integral", description: "", deliverables: [], priceUsd: "", recommended: false }
     ]);
+    syncMarketUi(false);
     if (contractApprovedInput) contractApprovedInput.checked = false;
     if (contractJurisdictionInput) contractJurisdictionInput.value = "VE";
     if (contractDocInput) contractDocInput.value = "";
@@ -1042,7 +1140,9 @@
     document.getElementById("diag-conclusion").value = proposal.diagnosis?.conclusion || "";
     renderFindings(proposal.diagnosis?.findings || []);
 
+    if (marketSelect) marketSelect.value = (proposal.quote && proposal.quote.market) || "VE";
     renderTiers(proposal.quote?.tiers || [{}]);
+    syncMarketUi(false);
     document.getElementById("payment-plan").value = proposal.quote?.paymentPlan || "50/50";
     document.getElementById("bcv-rate").value = proposal.quote?.bcvRate || "";
     document.getElementById("delivery-estimate").value = proposal.quote?.deliveryEstimate || "";
@@ -1195,9 +1295,10 @@
         conclusion: document.getElementById("diag-conclusion").value.trim()
       },
       quote: {
+        market: getCurrentMarket(),
         tiers: collectTiers(),
         paymentPlan: document.getElementById("payment-plan").value,
-        bcvRate: Number(document.getElementById("bcv-rate").value),
+        bcvRate: document.getElementById("bcv-rate").value.trim() ? Number(document.getElementById("bcv-rate").value) : null,
         deliveryEstimate: document.getElementById("delivery-estimate").value.trim(),
         conditions: document.getElementById("quote-conditions").value.trim()
       },
@@ -1261,6 +1362,15 @@
   });
 
   slugInput.addEventListener("input", updateSlugPreview);
+  if (marketSelect) {
+    marketSelect.addEventListener("change", function () {
+      var market = getCurrentMarket();
+      if (contractJurisdictionInput) {
+        contractJurisdictionInput.value = market;
+      }
+      syncMarketUi(true);
+    });
+  }
   addFindingBtn.addEventListener("click", function () {
     if (findingsContainer.children.length >= maxFindings) return;
     findingsContainer.appendChild(createFindingCard({}, findingsContainer.children.length));
