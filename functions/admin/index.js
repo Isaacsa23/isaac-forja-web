@@ -403,7 +403,7 @@ function renderAdminDashboard(hasKvBinding) {
     </div>
   </main>
 
-  <script src="/js/admin.js?v=6" defer></script>
+  <script src="/js/admin.js?v=7" defer></script>
 </body>
 </html>`;
 }

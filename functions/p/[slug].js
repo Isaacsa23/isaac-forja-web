@@ -562,6 +562,7 @@ function renderProposalPage(proposal) {
             <div class="quote-detail-box">
               <h3>${isIntl ? "Plazo estimado y moneda de pago" : "Plazo estimado y referencia de cambio"}</h3>
               <p><strong>Plazo estimado general:</strong> ${escapeHtml(quote.deliveryEstimate)}</p>
+              <p class="quote-note-small">Los plazos de cada fase dependen de la aprobación oportuna del cliente (incluye hasta 2 rondas de ajustes en la propuesta estratégica antes de iniciar la producción del lote).</p>
               ${
                 isIntl
                   ? `<p><strong>Moneda de pago:</strong> Todos los montos se expresan y liquidan en dólares estadounidenses (USD) mediante el método internacional acordado.</p>`

@@ -25,6 +25,7 @@
       priceIntl: 250,
       isMonthly: false,
       delivery: "2–3 días hábiles",
+      deliveryCombo: "2–3 días hábiles (Logotipo)",
       name: "Diseño de Logotipo",
       description: "Desarrollo de logotipo con criterio comercial, listo para operar en soportes digitales e impresos.",
       deliverables: [
@@ -42,6 +43,7 @@
       priceIntl: 550,
       isMonthly: false,
       delivery: "5–10 días hábiles",
+      deliveryCombo: "5–10 días hábiles (Identidad)",
       name: "Identidad Visual / Refrescamiento",
       description: "Sistema visual coherente y escalable para dejar atrás la imagen improvisada y elevar el valor percibido.",
       deliverables: [
@@ -60,6 +62,7 @@
       priceIntl: 1100,
       isMonthly: false,
       delivery: "3–5 semanas",
+      deliveryCombo: "3–5 semanas (Branding)",
       name: "Branding Integral / Rebranding",
       description: "Reestructuración estratégica completa de la marca para posicionamiento sólido y escalabilidad comercial.",
       deliverables: [
@@ -77,12 +80,13 @@
       priceVe: 180,
       priceIntl: 320,
       isMonthly: true,
-      delivery: "1 mes de gestión",
-      name: "Redes — Plan Base (Mensual)",
-      description: "Presencia mensual ordenada con estrategia puntual, cronograma y activación inicial en Meta Ads.",
+      delivery: "2–3 días hábiles (estrategia y aprobación) + 4–5 días hábiles (producción del lote)",
+      deliveryCombo: "2–3 días hábiles (estrategia y aprobación) + 4–5 días hábiles (producción del lote)",
+      name: "Redes — Plan Base (Lote mensual)",
+      description: "Entrega del lote mensual de piezas listo para publicar, con estrategia puntual, cronograma básico y activación inicial en Meta Ads.",
       deliverables: [
         "Estrategia puntual (1 pág.: 3 pilares, ángulo y CTA)",
-        "Cronograma mensual de contenidos",
+        "Cronograma básico con días sugeridos para publicar",
         "9 piezas totales (hasta 2 carruseles máx. 5 láminas, hasta 2 Reels ed. básica + portada, 5 estáticos)",
         "Activación de 1 campaña en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
@@ -95,12 +99,13 @@
       priceVe: 240,
       priceIntl: 420,
       isMonthly: true,
-      delivery: "1 mes de gestión",
-      name: "Redes — Plan Estándar (Mensual)",
-      description: "Estrategia intermedia con revisión de competidores y ritmo constante de contenido y pauta.",
+      delivery: "3–4 días hábiles (estrategia y aprobación) + 5–7 días hábiles (producción del lote)",
+      deliveryCombo: "3–4 días hábiles (estrategia y aprobación) + 5–7 días hábiles (producción del lote)",
+      name: "Redes — Plan Estándar (Lote mensual)",
+      description: "Entrega del lote mensual de piezas listo para publicar, con estrategia intermedia, revisión de competidores y pauta en Meta Ads.",
       deliverables: [
         "Estrategia intermedia (pilares + revisión breve de 2–3 competidores y ajuste por formato)",
-        "Cronograma mensual de contenidos",
+        "Cronograma con días y fechas sugeridas por formato",
         "12 piezas totales (hasta 3 carruseles máx. 5–6 láminas, hasta 3 Reels ed. básica + portada, 6 estáticos)",
         "Activación de hasta 2 campañas en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
@@ -113,12 +118,13 @@
       priceVe: 300,
       priceIntl: 520,
       isMonthly: true,
-      delivery: "1 mes de gestión",
-      name: "Redes — Plan Crecimiento (Mensual)",
-      description: "Enfoque de conversión con embudo simple, ganchos por objeción y pruebas A/B en pauta.",
+      delivery: "4–5 días hábiles (estrategia y aprobación) + 7–9 días hábiles (producción del lote)",
+      deliveryCombo: "4–5 días hábiles (estrategia y aprobación) + 7–9 días hábiles (producción del lote)",
+      name: "Redes — Plan Crecimiento (Lote mensual)",
+      description: "Entrega del lote mensual de piezas listo para publicar, con enfoque de conversión, embudo simple, ganchos por objeción y pruebas A/B.",
       deliverables: [
         "Estrategia de conversión (embudo simple, ganchos por objeción y pruebas A/B)",
-        "Cronograma mensual de contenidos",
+        "Calendario con fechas y franjas horarias sugeridas",
         "15 piezas totales (hasta 4 carruseles máx. 5–6 láminas, hasta 4 Reels ed. básica + portada, 7 estáticos)",
         "Activación de hasta 3 campañas en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
@@ -131,12 +137,13 @@
       priceVe: 380,
       priceIntl: 650,
       isMonthly: true,
-      delivery: "1 mes de gestión",
-      name: "Redes — Plan Presencia Total (Mensual)",
-      description: "Estrategia integral mensual con benchmarking, mapa de objeciones, hoja de ruta y volumen completo.",
+      delivery: "5–7 días hábiles (estrategia y aprobación) + 9–12 días hábiles (producción del lote)",
+      deliveryCombo: "5–7 días hábiles (estrategia y aprobación) + 9–12 días hábiles (producción del lote)",
+      name: "Redes — Plan Presencia Total (Lote mensual)",
+      description: "Entrega del lote mensual de piezas listo para publicar, con estrategia integral, benchmarking, mapa de objeciones y hoja de ruta.",
       deliverables: [
         "Estrategia integral mensual (diagnóstico, benchmarking, tono y voz aplicado, mapa de objeciones y hoja de ruta)",
-        "Cronograma mensual de contenidos",
+        "Calendario detallado con fechas, horas y secuencia de publicación",
         "20 piezas totales (hasta 5 carruseles máx. 6 láminas, hasta 5 Reels ed. básica + portada, 10 estáticos)",
         "Activación de hasta 4 campañas en Meta Ads (3 puntos de control: lanzamiento, mitad y cierre)",
         "Reporte final de resultados"
@@ -150,6 +157,7 @@
       priceIntl: 400,
       isMonthly: false,
       delivery: "1 semana",
+      deliveryCombo: "1 semana (Landing)",
       name: "Web — Landing Page de Conversión",
       description: "Página de aterrizaje optimizada para convertir tráfico de redes y anuncios en contactos directos por WhatsApp.",
       deliverables: [
@@ -168,6 +176,7 @@
       priceIntl: 850,
       isMonthly: false,
       delivery: "1–2 semanas",
+      deliveryCombo: "1–2 semanas (Web)",
       name: "Web — Sitio Corporativo / Catálogo",
       description: "Infraestructura web completa para presentar portafolio, productos o propiedades con captura de leads.",
       deliverables: [
@@ -210,6 +219,12 @@
       label: "Alcance de resultados",
       group: "Cláusula",
       text: "Enfoque y alcance: el servicio se orienta a mejorar la percepción de marca y atraer consultas calificadas. Los resultados de ventas finales dependen de factores externos del cliente (precio, disponibilidad y atención comercial)."
+    },
+    {
+      id: "no-cm-redes",
+      label: "Alcance del sistema de redes (No-CM)",
+      group: "Cláusula",
+      text: "Alcance del sistema de redes: se entrega el paquete completo de piezas, copies y cronograma listo para publicar. No incluye publicación manual en cuentas, programación diaria ni respuesta de comentarios o mensajes (DMs)."
     },
     {
       id: "reels-carruseles",
@@ -729,22 +744,42 @@
 
   function computeBundleDelivery(selectedTemplates) {
     if (!selectedTemplates || !selectedTemplates.length) return "";
-    var projectParts = [];
-    var hasMonthly = false;
-    for (var i = 0; i < selectedTemplates.length; i += 1) {
-      if (selectedTemplates[i].group === "redes") {
-        hasMonthly = true;
-      } else if (selectedTemplates[i].delivery) {
-        projectParts.push(selectedTemplates[i].delivery);
+    if (selectedTemplates.length === 1) {
+      return selectedTemplates[0].delivery || "";
+    }
+    var parts = [];
+    var order = { marca: 1, web: 2, redes: 3 };
+    var sorted = selectedTemplates.slice().sort(function (a, b) {
+      return (order[a.group] || 9) - (order[b.group] || 9);
+    });
+    for (var i = 0; i < sorted.length; i += 1) {
+      var label = sorted[i].deliveryCombo || sorted[i].delivery;
+      if (label) parts.push(label);
+    }
+    return parts.join(" + ");
+  }
+
+  function autoCheckRedesClauseIfNeeded() {
+    var allBoxes = tiersContainer.querySelectorAll(".js-bundle-service");
+    var hasRedes = false;
+    for (var i = 0; i < allBoxes.length; i += 1) {
+      if (allBoxes[i].checked && allBoxes[i].getAttribute("data-group") === "redes") {
+        hasRedes = true;
+        break;
       }
     }
-    if (projectParts.length > 0 && hasMonthly) {
-      return projectParts.join(" + ") + " + 1 mes de gestión";
+    if (!hasRedes) return;
+    var preset = null;
+    for (var p = 0; p < CLAUSE_PRESETS.length; p += 1) {
+      if (CLAUSE_PRESETS[p].id === "no-cm-redes") {
+        preset = CLAUSE_PRESETS[p];
+        break;
+      }
     }
-    if (hasMonthly) {
-      return "1 mes de gestión";
+    if (preset) {
+      toggleClauseText(preset.text, true);
+      syncClauseCheckboxes();
     }
-    return projectParts.join(" + ");
   }
 
   function syncMarketUi(recalculatePrices) {
@@ -962,6 +997,7 @@
           }
         }
         applyBundleSelection(true);
+        autoCheckRedesClauseIfNeeded();
       });
     }
 
