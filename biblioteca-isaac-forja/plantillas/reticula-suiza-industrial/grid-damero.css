@@ -1,0 +1,141 @@
+/* ==========================================================================
+   PLANTILLA REUTILIZABLE — Retícula Suiza Damero 2×2 + Sticky Case Study
+   ========================================================================== */
+
+/* Casos de estudio con columna derecha sticky en escritorio */
+.case-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.12fr);
+  align-items: start;
+  border-bottom: 1px solid var(--color-border-on-dark-strong);
+}
+
+.case-media {
+  border-right: 1px solid var(--color-border-on-dark);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.case-body {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  align-self: start;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+/* Servicios en Damero 2×2 (Desktop): 01 claro · 02 oscuro · 03 oscuro · 04 claro */
+.grid-damero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-border-on-light-strong);
+  border-left: 1px solid var(--color-border-on-light-strong);
+}
+
+.grid-damero__card {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  border-right: 1px solid var(--color-border-on-light-strong);
+  border-bottom: 1px solid var(--color-border-on-light-strong);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.grid-damero__card .card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid var(--color-dark);
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-precision),
+              color var(--duration-fast) var(--ease-precision),
+              border-color var(--duration-fast) var(--ease-precision);
+}
+
+.grid-damero__card .card-cta:hover {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+  border-color: var(--color-dark);
+}
+
+/* 02 y 03 oscuras en escritorio */
+.grid-damero > .grid-damero__card:nth-child(2),
+.grid-damero > .grid-damero__card:nth-child(3) {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+.grid-damero > .grid-damero__card:nth-child(2) .card-cta,
+.grid-damero > .grid-damero__card:nth-child(3) .card-cta {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  border-color: var(--color-light);
+}
+
+.grid-damero > .grid-damero__card:nth-child(2) .card-cta:hover,
+.grid-damero > .grid-damero__card:nth-child(3) .card-cta:hover {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+  border-color: var(--color-accent);
+}
+
+/* Cierre maestro en color de acento */
+.cta-band {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.cta-band .btn--primary {
+  background-color: var(--color-dark);
+  color: var(--color-accent);
+  border-color: var(--color-dark);
+}
+
+.cta-band .btn--primary:hover {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  border-color: var(--color-dark);
+}
+
+@media (max-width: 1024px) {
+  .case-study, .cta-band { grid-template-columns: 1fr; }
+  .case-body { position: static; }
+  .case-media { border-right: none; border-bottom: 1px solid var(--color-border-on-dark); }
+}
+
+/* Móvil (1 columna): 01 claro -> 02 oscuro -> 03 claro -> 04 oscuro */
+@media (max-width: 820px) {
+  .grid-damero { grid-template-columns: 1fr; }
+
+  .grid-damero > .grid-damero__card:nth-child(3) {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+  }
+  .grid-damero > .grid-damero__card:nth-child(3) .card-cta {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    border-color: var(--color-dark);
+  }
+
+  .grid-damero > .grid-damero__card:nth-child(4) {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+  }
+  .grid-damero > .grid-damero__card:nth-child(4) .card-cta {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    border-color: var(--color-light);
+  }
+}

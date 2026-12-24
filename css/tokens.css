@@ -1,66 +1,71 @@
 /* ==========================================================================
-   ISAAC FORJA — Design Tokens & Sistema Visual
+   ISAAC FORJA — Design Tokens & Sistema Visual (Retícula Suiza Industrial)
+   Paleta estrictamente cerrada: #101820 · #EDE8DC · #FEE715
+   Tipografías cerradas: Clash Display · Satoshi
    ========================================================================== */
 
 :root {
-  /* Colores Oficiales (AGENTS.md) */
+  /* Paleta Cerrada Oficial (cero colores nuevos) */
   --color-midnight: #101820;
-  --color-midnight-2: #1C2535;
+  --color-midnight-2: #101820;
   --color-lemon: #FEE715;
   --color-parchment: #EDE8DC;
 
-  /* Tonos Derivados de Soporte Técnico y Contraste */
-  --color-white: #FFFFFF;
-  --color-text-primary: #F5F3EE;
-  --color-text-muted: #A9B4C2;
+  /* Mapeo de Alto Contraste derivado exclusivamente de los 3 colores oficiales */
+  --color-white: #EDE8DC;
+  --color-text-primary: #EDE8DC;
+  --color-text-muted: rgba(237, 232, 220, 0.72);
   --color-text-dark: #101820;
-  --color-text-dark-muted: #3A4554;
-  --color-lemon-hover: #FFF04D;
-  --color-border-subtle: rgba(237, 232, 220, 0.12);
-  --color-border-strong: rgba(237, 232, 220, 0.26);
-  --color-border-dark: rgba(16, 24, 32, 0.16);
-  --color-lemon-tint: rgba(254, 231, 21, 0.08);
+  --color-text-dark-muted: rgba(16, 24, 32, 0.78);
+  --color-lemon-hover: #EDE8DC;
+  --color-border-subtle: rgba(237, 232, 220, 0.16);
+  --color-border-strong: rgba(237, 232, 220, 0.34);
+  --color-border-dark: rgba(16, 24, 32, 0.2);
+  --color-border-dark-strong: rgba(16, 24, 32, 0.42);
+  --color-lemon-tint: rgba(254, 231, 21, 0.1);
+  --color-midnight-tint: rgba(16, 24, 32, 0.06);
 
   /* Familias Tipográficas Oficiales */
   --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Escala Tipográfica Fluida */
-  --fs-label: 0.75rem;                                /* 12px técnica */
-  --fs-small: 0.875rem;                               /* 14px soporte */
-  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
-  --fs-lead: clamp(1.08rem, 1.02rem + 0.35vw, 1.25rem);
-  --fs-h3: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
-  --fs-h2: clamp(1.85rem, 1.45rem + 1.8vw, 2.85rem);
-  --fs-h1: clamp(2.25rem, 1.65rem + 2.75vw, 3.85rem);
+  /* Escala Tipográfica Editorial / Suiza */
+  --fs-label: 0.75rem;                                  /* 12px técnica */
+  --fs-small: 0.875rem;                                 /* 14px soporte */
+  --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);  /* 16–17px */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.32vw, 1.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.65vw, 1.65rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.35rem);
+  --fs-h1: clamp(2.5rem, 1.75rem + 3.4vw, 4.75rem);
 
   /* Tracking y Alturas de Línea */
-  --tracking-label: 0.24em;
-  --tracking-tight: 0.005em;
-  --lh-display: 1.1;
-  --lh-heading: 1.18;
-  --lh-body: 1.62;
+  --tracking-label: 0.22em;
+  --tracking-tight: -0.028em;
+  --lh-display: 1.02;
+  --lh-heading: 1.08;
+  --lh-body: 1.6;
 
-  /* Sistema de Espaciado Estructural */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-8: 3rem;
-  --space-10: 4rem;
-  --space-12: 5.5rem;
-  --space-16: 7.5rem;
+  /* Sistema de Espaciado Estructural (múltiplos de 8px) */
+  --space-1: 0.25rem;   /* 4px micro */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 1rem;      /* 16px */
+  --space-4: 1.5rem;    /* 24px */
+  --space-5: 2rem;      /* 32px */
+  --space-6: 2.5rem;    /* 40px */
+  --space-8: 3rem;      /* 48px */
+  --space-10: 4rem;     /* 64px */
+  --space-12: 6rem;     /* 96px */
+  --space-16: 8rem;     /* 128px */
 
-  /* Geometría y Layout */
-  --container-max: 1240px;
-  --header-height: 76px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
+  /* Geometría y Layout (Bordes Rectos 0–2px) */
+  --container-max: 1320px;
+  --header-height: 72px;
+  --radius-xs: 0px;
+  --radius-sm: 2px;
 
-  /* Transiciones con Criterio Funcional */
-  --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Curvas de Movimiento (Design Motion Principles) */
+  --ease-precision: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-fast: 180ms;
-  --duration-base: 320ms;
+  --duration-base: 340ms;
+  --duration-reveal: 620ms;
 }

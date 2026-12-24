@@ -75,7 +75,19 @@
   }
 
   function initReveal() {
-    var elements = document.querySelectorAll("[data-reveal]");
+    // Marca automáticamente titulares y líneas divisorias para evitar tocar el HTML
+    document.querySelectorAll("main h1, main section:not(#inicio) h2, footer h2").forEach(function (heading) {
+      if (!heading.hasAttribute("data-text-reveal")) {
+        heading.setAttribute("data-text-reveal", "");
+      }
+    });
+    document.querySelectorAll(".section-header, .manifesto-top-row").forEach(function (rule) {
+      if (!rule.hasAttribute("data-rule-reveal")) {
+        rule.setAttribute("data-rule-reveal", "");
+      }
+    });
+
+    var elements = document.querySelectorAll("[data-reveal], [data-text-reveal], [data-rule-reveal]");
     if (!elements.length) return;
 
     var reducedMotion =
@@ -88,6 +100,11 @@
       return;
     }
 
+    // Hero above-the-fold: revelar inmediatamente en la primera pintura
+    document.querySelectorAll("#inicio [data-text-reveal], #inicio [data-reveal]").forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+
     var revealObserver = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
@@ -97,11 +114,36 @@
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.02 }
     );
 
     elements.forEach(function (el) {
-      revealObserver.observe(el);
+      if (!el.classList.contains("is-visible")) {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function initMagneticButtons() {
+    var reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var finePointer =
+      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reducedMotion || !finePointer) return;
+
+    var buttons = document.querySelectorAll(".hero-actions .btn--primary, .footer-cta-box .btn--primary");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("mousemove", function (ev) {
+        var rect = btn.getBoundingClientRect();
+        var dx = (ev.clientX - (rect.left + rect.width / 2)) * 0.16;
+        var dy = (ev.clientY - (rect.top + rect.height / 2)) * 0.18;
+        dx = Math.max(-8, Math.min(8, dx));
+        dy = Math.max(-6, Math.min(6, dy));
+        btn.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0)";
+      });
+      btn.addEventListener("mouseleave", function () {
+        btn.style.transform = "";
+      });
     });
   }
 
@@ -414,9 +456,9 @@
     initNavigation();
     initScrollProgress();
     initReveal();
+    initMagneticButtons();
     initCurrentYear();
     initSheetLightbox();
-    initMotionCards();
     initHeroShowcase();
     initRoadmaps();
     initMobileServiceAccordions();

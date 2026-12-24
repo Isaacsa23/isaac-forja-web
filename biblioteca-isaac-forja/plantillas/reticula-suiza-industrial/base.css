@@ -1,0 +1,147 @@
+/* ==========================================================================
+   PLANTILLA REUTILIZABLE — Base, Botones Planos y Microinteracciones CSS
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  background-color: var(--color-dark);
+  color: var(--color-text-on-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  background-color: var(--color-dark);
+  color: var(--color-text-on-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+
+h1 { font-size: var(--fs-h1); font-weight: 700; line-height: var(--lh-display); }
+h2 { font-size: var(--fs-h2); font-weight: 600; line-height: var(--lh-heading); }
+h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: none;
+  will-change: transform;
+  transition:
+    background-color var(--duration-fast) var(--ease-precision),
+    color var(--duration-fast) var(--ease-precision),
+    border-color var(--duration-fast) var(--ease-precision),
+    transform 240ms var(--ease-precision);
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-dark);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-light);
+  border-color: var(--color-border-on-dark-strong);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  border-color: var(--color-light);
+}
+
+/* Scroll reveal sobrio */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-precision),
+    transform var(--duration-reveal) var(--ease-precision);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Text reveal seguro: clip-path SOLO dentro de @keyframes */
+@keyframes textRevealMask {
+  from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: translateY(0);    clip-path: inset(0 0 -12% 0); }
+}
+
+[data-text-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: transform, opacity, clip-path;
+}
+
+[data-text-reveal].is-visible {
+  animation: textRevealMask 680ms var(--ease-precision) forwards;
+}
+
+/* Línea divisoria scaleX */
+[data-rule-reveal] { position: relative; }
+[data-rule-reveal]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background-color: var(--rule-color, var(--color-accent));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 820ms var(--ease-precision);
+  pointer-events: none;
+}
+[data-rule-reveal].is-visible::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal], [data-text-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  [data-rule-reveal]::after { transform: scaleX(1) !important; transition: none !important; }
+  .btn { transition: none; }
+}

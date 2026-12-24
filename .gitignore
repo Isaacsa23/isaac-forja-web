@@ -8,6 +8,9 @@ js/config.local.js
 *.af
 Fotografía profesional de Isaac*.webp
 
+# Respaldo previo al rediseño visual
+_backup_pre_rediseno/
+
 # Archivos del sistema operativo y editores
 .DS_Store
 Thumbs.db
