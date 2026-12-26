@@ -32,7 +32,7 @@ function renderNotFound() {
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-  <link rel="stylesheet" href="/css/diagnostico.css?v=1" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=2" />
 </head>
 <body class="diag-mini-body">
   <main class="md-shell">
@@ -118,7 +118,7 @@ function renderMiniDiagnosisHtml(data) {
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-  <link rel="stylesheet" href="/css/diagnostico.css?v=1" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=2" />
 </head>
 <body class="diag-mini-body">
   <main id="diag-root" class="md-shell" data-ssr="true">
