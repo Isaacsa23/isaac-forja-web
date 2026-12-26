@@ -1,0 +1,36 @@
+{
+  "slug": "gcpro-ccs",
+  "brand": "GCPRO Clínica Dental",
+  "handle": "@gcpro_ccs",
+  "date": "26 dic 2026",
+  "summary": "3 puntos de fricción detectados en su recorrido móvil actual.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @gcpro_ccs",
+      "image": "/diagnostico/assets/gcpro-ccs/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @gcpro_ccs",
+      "whatHappens": "La biografía omite tilde en \"Clinica Dental GCPRO\" y las portadas del feed alternan estilos saturados de texto sin línea editorial uniforme.",
+      "impact": "Cuando un paciente llega desde pauta buscando tratamientos estéticos de alto valor, la falta de pulido visual reduce percepción de autoridad clínica y frena el primer contacto."
+    },
+    {
+      "label": "Recorrido móvil · clinicagcpro.com",
+      "image": "/diagnostico/assets/gcpro-ccs/02-web-home-movil.png",
+      "imageAlt": "Captura móvil de la pantalla de inicio de clinicagcpro.com con desbordamiento horizontal",
+      "whatHappens": "En celular el botón \"Agendar cita\", parte del texto principal y los íconos flotantes inferiores se recortan fuera del borde derecho de la pantalla.",
+      "impact": "Obliga al usuario a hacer zoom o desplazarse de lado para entender la oferta y pulsar el botón de cita, generando abandono inmediato antes de escribir."
+    },
+    {
+      "label": "Cierre y conversión · clinicagcpro.com",
+      "image": "/diagnostico/assets/gcpro-ccs/03-web-desktop-footer.jpg",
+      "imageAlt": "Captura general de clinicagcpro.com",
+      "whatHappens": "En el pie de página el botón de WhatsApp enlaza a wa.me/ vacío sin número, la tarjeta de Cirugía Oral muestra un glifo roto (□) y los botones solo bajan a #agendar.",
+      "impact": "Un paciente listo para agendar que hace clic en WhatsApp desde la web cae en un enlace roto y no logra abrir la conversación para reservar consulta."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Rebranding integral y arquitectura visual orientada a autoridad comercial.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual rápido de GCPRO Clínica Dental (@gcpro_ccs) y quiero solicitar una propuesta de corrección."
+}

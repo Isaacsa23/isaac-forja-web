@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Diagnóstico visual rápido | ISAAC FORJA</title>
+  <meta name="theme-color" content="#101820" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=1" />
+</head>
+<body class="diag-mini-body">
+  <main id="diag-root" class="md-shell" aria-live="polite">
+    <section class="md-state">
+      <span class="md-bridge__eyebrow">ISAAC FORJA</span>
+      <h1>Cargando diagnóstico visual…</h1>
+      <p>Si este mensaje no desaparece, verifica el enlace compartido.</p>
+    </section>
+  </main>
+
+  <div id="md-lightbox" class="md-lightbox" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+    <div class="md-lightbox__backdrop js-md-close"></div>
+    <div class="md-lightbox__dialog">
+      <button type="button" class="md-lightbox__close js-md-close">Cerrar ×</button>
+      <img id="md-lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="/js/diagnostico.js?v=1" defer></script>
+</body>
+</html>
