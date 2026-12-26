@@ -1,0 +1,22 @@
+{
+  "slug": "constructoraadan",
+  "brand": "Constructora Adán / JIKAT C.A",
+  "handle": "@constructoraadan",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en su perfil comercial y embudo de cotización.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @constructoraadan",
+      "image": "/diagnostico/assets/constructoraadan/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @constructoraadan",
+      "whatHappens": "La biografía no indica ciudad, sede ni correo corporativo, y mezcla historias destacadas fuera de obra civil (como envíos por MRW y adaptadores). Embudo de cotización · wa.link/umd98r: No cuentan con web ni catálogo técnico de obras ejecutadas; todo el tráfico de pauta cae directo en un enlace de WhatsApp con mensaje prellenado recortado en móvil.",
+      "impact": "En proyectos de muros de gaviones y movimiento de tierras de ticket alto, la falta de orden y respaldo técnico reduce confianza antes del primer mensaje."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Estructura visual técnica para reducir desconfianza y sostener tarifas.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de Constructora Adán (@constructoraadan) y quiero solicitar una propuesta de mejora."
+}

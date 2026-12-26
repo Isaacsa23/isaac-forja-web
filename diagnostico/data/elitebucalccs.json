@@ -1,0 +1,22 @@
+{
+  "slug": "elitebucalccs",
+  "brand": "Élite Bucal Ccs",
+  "handle": "@elitebucalccs",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en su biografía, feed y anuncio activo.",
+  "items": [
+    {
+      "label": "Biografía sin enlace · @elitebucalccs",
+      "image": "/diagnostico/assets/elitebucalccs/01-ig-bio-sin-enlace.png",
+      "imageAlt": "Captura móvil de @elitebucalccs cuya bio cierra con ¡Haz clic sin URL",
+      "whatHappens": "La biografía termina con \"¡Haz clic\" pero no tiene ningún enlace clicable cargado ni historias destacadas. Anuncio y estética del feed: El feed alterna flyers azules genéricos con primeros planos dentales crudos, y el anuncio incluye corchetes vacíos \"[ ]\" y errores de puntuación y tildes.",
+      "impact": "Todo paciente que llega desde la pauta buscando agendar evaluación choca contra una bio sin ruta de contacto."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Orden visual y arquitectura comercial para marcas clínicas.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de Élite Bucal Ccs (@elitebucalccs) y quiero solicitar una propuesta de mejora."
+}

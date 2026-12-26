@@ -1,0 +1,22 @@
+{
+  "slug": "hprentalsvenezuela",
+  "brand": "Grupo HP (HP Rentals)",
+  "handle": "@hprentalsvenezuela",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en su captación móvil y presentación comercial.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @hprentalsvenezuela",
+      "image": "/diagnostico/assets/hprentalsvenezuela/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @hprentalsvenezuela",
+      "whatHappens": "La biografía omite correo corporativo y teléfono visible pese a operar alquiler de maquinaria en cuatro estados (Carabobo, Aragua, Cojedes y Caracas). Flujo de WhatsApp · wa.me/message: El enlace de WhatsApp abre con un texto redactado desde la voz de la empresa (\"Gracias por comunicarse con HP Rentals...\") y sin fichas técnicas previas de maquinaria.",
+      "impact": "Contratistas y jefes de obra buscan canales claros de respaldo antes de cotizar equipos; perder esa información frena solicitudes calificadas."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Vitrina técnica ordenada para cotizaciones B2B por WhatsApp.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de Grupo HP (@hprentalsvenezuela) y quiero solicitar una propuesta de mejora."
+}

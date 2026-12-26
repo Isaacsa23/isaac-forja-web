@@ -1,0 +1,29 @@
+{
+  "slug": "imperfacilve",
+  "brand": "IMPER FÁCIL",
+  "handle": "@imperfacilve",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en su perfil y enlace móvil atom.bio.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @imperfacilve",
+      "image": "/diagnostico/assets/imperfacilve/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @imperfacilve",
+      "whatHappens": "Pese a contar con 27,1k seguidores y pauta activa de mantos asfálticos, no existe un catálogo técnico ni filtro por m² antes del chat.",
+      "impact": "El equipo comercial absorbe preguntas repetitivas de precios y especificaciones que una ficha técnica clara resolvería antes de escribir."
+    },
+    {
+      "label": "Contraste y enlaces · atom.bio/imperfacilve",
+      "image": "/diagnostico/assets/imperfacilve/02-atombio-contraste-marketing.png",
+      "imageAlt": "Captura móvil de atom.bio/imperfacilve con texto de bajo contraste y botón mal etiquetado",
+      "whatHappens": "Sobre el fondo azul oscuro, el nombre, la descripción, los íconos y el segundo botón pierden legibilidad; además, el enlace a WhatsApp de asesoría aparece etiquetado como \"MARKETING DIGITAL\" sin mensaje prellenado.",
+      "impact": "Quien hace clic desde la pauta encuentra textos ilegibles y una etiqueta confusa que frena cierres de Pedidos Flash y al mayor."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Embudo de compatibilidad técnica y sistema visual consistente.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de IMPER FÁCIL (@imperfacilve) y quiero solicitar una propuesta de mejora."
+}

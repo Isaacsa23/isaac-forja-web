@@ -1,0 +1,36 @@
+{
+  "slug": "dra-narelisloreto",
+  "brand": "Dra. Narelis Loreto",
+  "handle": "@dra.narelisloreto",
+  "date": "26 dic 2026",
+  "summary": "3 fallos puntuales detectados en su Instagram, Linktree y sitio web.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @dra.narelisloreto",
+      "image": "/diagnostico/assets/dra-narelisloreto/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @dra.narelisloreto",
+      "whatHappens": "Posicionamiento diferenciado en odontología integral y neurofocal, pero la biografía omite tilde en \"Odontopediatria\".",
+      "impact": "Pequeños descuidos de escritura restan precisión a una marca personal médica de alto nivel en Paseo Las Mercedes."
+    },
+    {
+      "label": "Enlaces · linktr.ee/Dra.NarelisLoreto",
+      "image": "/diagnostico/assets/dra-narelisloreto/02-linktr-enlaces.png",
+      "imageAlt": "Captura móvil de linktr.ee/Dra.NarelisLoreto",
+      "whatHappens": "Agrupa 11 botones externos con igual jerarquía visual, y el acceso directo https://www.dranarelisloreto.com presentó aborto de conexión en la primera carga.",
+      "impact": "Diluye la acción principal (agendar valoración) entre demasiados destinos secundarios."
+    },
+    {
+      "label": "Cabecera web · dranarelisloreto.com",
+      "image": "/diagnostico/assets/dra-narelisloreto/03-web-header-superpuesto.png",
+      "imageAlt": "Captura de escritorio de dranarelisloreto.com con menú montado sobre el logotipo",
+      "whatHappens": "En escritorio, los enlaces del menú se montan directamente encima del logotipo \"NARELIS LORETO\" y el menú incluye el error \"Tú mejor atuendo\".",
+      "impact": "Proyecta una web descuidada justo en el primer segundo de lectura frente a pacientes de alto valor."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Rebranding integral y arquitectura web orientada a autoridad.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de la Dra. Narelis Loreto (@dra.narelisloreto) y quiero solicitar una propuesta de mejora."
+}

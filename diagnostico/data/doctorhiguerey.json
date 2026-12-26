@@ -1,0 +1,22 @@
+{
+  "slug": "doctorhiguerey",
+  "brand": "Dr. Deivys Higuerey",
+  "handle": "@doctorhiguerey",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en el flujo de valoración de su perfil.",
+  "items": [
+    {
+      "label": "Biografía sin enlace · @doctorhiguerey",
+      "image": "/diagnostico/assets/doctorhiguerey/01-ig-bio-sin-enlace.png",
+      "imageAlt": "Captura móvil de la biografía de @doctorhiguerey sin enlace clicable",
+      "whatHappens": "La biografía cierra con \"valoración aquí\" apuntando hacia abajo, pero no tiene ningún enlace web ni botón de WhatsApp cargado (solo Facebook). Precalificación por sede · Caracas / España: El post fijado invita a reservar por WhatsApp sin publicar número ni enlace, y no existe landing para separar consultas entre Caracas (La Trinidad) y España.",
+      "impact": "Con 92,4k seguidores y pauta activa, cada paciente que sigue la indicación encuentra un callejón sin salida."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Arquitectura de marca multisede y cierre sin fricción.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de @doctorhiguerey y quiero solicitar una propuesta de corrección."
+}

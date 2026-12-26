@@ -1,0 +1,36 @@
+{
+  "slug": "drablancachacon",
+  "brand": "Dra. Blanca Chacón",
+  "handle": "@drablancachacon",
+  "date": "26 dic 2026",
+  "summary": "3 fallos críticos detectados en su embudo de citas desde Instagram.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @drablancachacon",
+      "image": "/diagnostico/assets/drablancachacon/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @drablancachacon",
+      "whatHappens": "Comunidad sólida (38,2k seguidores) y pauta activa en Caracas, pero sin landing propia que ordene credenciales médicas y protocolos (Full Face, NCTF, Hydrafacial).",
+      "impact": "Todo el peso de la decisión recae en dos enlaces externos que hoy presentan fricción técnica."
+    },
+    {
+      "label": "Enlace principal · AgendaPro (Error 404)",
+      "image": "/diagnostico/assets/drablancachacon/02-agendapro-404.png",
+      "imageAlt": "Captura móvil de error 404 en AgendaPro",
+      "whatHappens": "El enlace principal \"Agendar cita\" en link.agendapro.com/ve/granadoslongevity/d4b5adef devuelve Error 404.",
+      "impact": "Cada paciente que pulsa el botón principal para reservar cita cae en una página inexistente y abandona."
+    },
+    {
+      "label": "Enlace secundario · Bitly con espera de 8s",
+      "image": "/diagnostico/assets/drablancachacon/03-bitly-espera-8s.png",
+      "imageAlt": "Captura móvil de advertencia y espera de 8 segundos en Bitly",
+      "whatHappens": "El enlace bit.ly/4sqDsIU muestra una pantalla intermedia de advertencia con 8 segundos de espera antes de abrir WhatsApp sin texto prellenado.",
+      "impact": "Corta el impulso de reserva en pacientes provenientes de pauta y reduce la confianza en el primer clic."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Posicionamiento premium y arquitectura de conversión sin fricción.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de la Dra. Blanca Chacón (@drablancachacon) y quiero solicitar una propuesta de corrección."
+}

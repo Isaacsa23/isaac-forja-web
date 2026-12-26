@@ -1,0 +1,22 @@
+{
+  "slug": "clinica-dental-chacao",
+  "brand": "Clínica Dental Chacao",
+  "handle": "@clinica_dental_chacao",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en su perfil, confianza visual y enlace WhatsApp.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @clinica_dental_chacao",
+      "image": "/diagnostico/assets/clinica-dental-chacao/01-ig-perfil-ia.png",
+      "imageAlt": "Captura móvil del perfil @clinica_dental_chacao",
+      "whatHappens": "La cuenta aparece etiquetada como \"Perfil generado con IA\", no tiene historias destacadas, una miniatura fijada está completamente en negro y el copy del anuncio corta \"Plaza Venezuel\". Enlace WhatsApp · wa.me sin código +58: El enlace de la biografía apunta a wa.me/04242347743 omitiendo el código internacional +58.",
+      "impact": "En tratamientos dentales estéticos, la falta de presencia clínica humana y de orden visual reduce de inmediato la credibilidad."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Reconstrucción visual para proyectar confianza y respaldo.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de Clínica Dental Chacao (@clinica_dental_chacao) y quiero solicitar una propuesta de mejora."
+}

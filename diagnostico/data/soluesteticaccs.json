@@ -1,0 +1,29 @@
+{
+  "slug": "soluesteticaccs",
+  "brand": "Soluestetica Caracas",
+  "handle": "@soluesteticaccs",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en el recorrido entre pauta, perfil y Beacons.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @soluesteticaccs",
+      "image": "/diagnostico/assets/soluesteticaccs/01-ig-perfil-bio.png",
+      "imageAlt": "Captura móvil del perfil de Instagram @soluesteticaccs",
+      "whatHappens": "El anuncio activo dirige tráfico hacia la cuenta anterior (@soluestetica.ccs, detenida desde marzo), mientras la operación real ocurre en @soluesteticaccs.",
+      "impact": "Un paciente que viene de pauta y cae en una cuenta sin actividad reciente duda de si la clínica sigue operando."
+    },
+    {
+      "label": "Página de enlaces · beacons.ai/soluestetica.ccs",
+      "image": "/diagnostico/assets/soluesteticaccs/02-beacons-slug-viejo.png",
+      "imageAlt": "Captura móvil de beacons.ai/soluestetica.ccs con slug antiguo",
+      "whatHappens": "Beacons conserva el usuario antiguo, muestra un botón redundante hacia la cuenta nueva y abre WhatsApp sin mensaje prellenado por tratamiento.",
+      "impact": "Genera pasos innecesarios y pierde la intención específica (rinomodelación, labios o toxina) justo antes de agendar."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Unificación de marca y arquitectura comercial orientada a autoridad.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de Soluestetica Caracas (@soluesteticaccs) y quiero solicitar una propuesta de mejora."
+}

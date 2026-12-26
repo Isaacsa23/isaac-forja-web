@@ -1,0 +1,22 @@
+{
+  "slug": "distri-rintongold",
+  "brand": "Distribuidora Rinton Gold 2013",
+  "handle": "@distri.rintongold",
+  "date": "26 dic 2026",
+  "summary": "Puntos de fricción detectados en su identidad visual y captación a crédito.",
+  "items": [
+    {
+      "label": "Perfil Instagram · @distri.rintongold",
+      "image": "/diagnostico/assets/distri-rintongold/01-ig-avatar-zapatos.png",
+      "imageAlt": "Captura móvil de @distri.rintongold con foto de perfil de calzado deportivo",
+      "whatHappens": "La foto de perfil muestra calzado deportivo en estantes pese a vender muebles y línea blanca a crédito; las 2 ubicaciones de Google Maps están pegadas como texto plano sin clic y faltan tildes en \"fisica\", \"Envios\" y \"reputacion\". Anuncio y catálogo digital: El copy del anuncio contiene errores (\"VIAITARNOS\", \"Whaysapp\") y no existe catálogo web que organice categorías, inicial y cuotas estimadas.",
+      "impact": "Genera confusión inmediata al llegar desde la pauta de Puerto Ordaz / Ciudad Bolívar y debilita la confianza en compras por cuotas."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Estructura comercial y catálogo digital orientado a WhatsApp.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual de Distribuidora Rinton Gold (@distri.rintongold) y quiero solicitar una propuesta de mejora."
+}
