@@ -39,7 +39,7 @@ function renderNotFoundPage(slug) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=6" />
+  <link rel="stylesheet" href="/css/proposals.css?v=7" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -83,7 +83,7 @@ function renderKvUnavailablePage() {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=6" />
+  <link rel="stylesheet" href="/css/proposals.css?v=7" />
 </head>
 <body class="proposal-body">
   <main class="notfound-shell">
@@ -347,7 +347,7 @@ function renderProposalPage(proposal) {
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
   <link rel="stylesheet" href="/css/base.css?v=4" />
-  <link rel="stylesheet" href="/css/proposals.css?v=6" />
+  <link rel="stylesheet" href="/css/proposals.css?v=7" />
 </head>
 <body class="proposal-body" data-proposal-slug="${safeSlug}" data-stage="diagnosis">
   <!-- Barra fija de progreso de lectura (0% a 100%, oculta en PDF) -->
@@ -381,6 +381,10 @@ function renderProposalPage(proposal) {
          ===================================================================== -->
     <section id="diagnostico" class="diag-section no-print" aria-labelledby="diag-heading">
       <div class="container">
+        <aside class="proposal-reading-note" aria-label="Nota de lectura">
+          <p><em>Antes de revisar la inversión, te recomiendo leer el breve análisis de abajo: resume las fugas detectadas y el alcance exacto que respalda esta propuesta.</em></p>
+        </aside>
+
         <header class="bento-hero">
           <div class="bento-card bento-card--hero">
             <div class="diag-meta-row">
@@ -444,7 +448,7 @@ function renderProposalPage(proposal) {
             disabled
             aria-disabled="true"
           >
-            Pasar a la cotización →
+            Ver inversión y alcances →
           </button>
         </div>
       </div>

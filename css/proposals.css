@@ -2466,3 +2466,26 @@
     padding: 0.48rem 0.62rem !important;
   }
 }
+
+/* Nota de lectura suave al principio de /p/:slug */
+.proposal-reading-note {
+  margin-bottom: 1.15rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid rgba(237, 232, 220, 0.16);
+  border-left: 3px solid var(--color-lemon);
+  background-color: rgba(237, 232, 220, 0.05);
+  border-radius: var(--radius-xs);
+}
+
+.proposal-reading-note p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-parchment);
+  opacity: 0.9;
+}
+
+@media print {
+  .proposal-reading-note {
+    display: none !important;
+  }
+}

@@ -142,6 +142,9 @@
         '<p class="md-byline">Preparado por Isaac Santana · ISAAC FORJA</p>' +
         '<p class="md-summary-line">' + escapeText(summary) + "</p>" +
       "</header>" +
+      '<aside class="md-scope-note" aria-label="Alcance del mini-diagnóstico">' +
+        "<p><strong>Mini-diagnóstico inicial:</strong> Esta vista resume 3 puntos de fricción detectados en un recorrido rápido. Al avanzar a la fase de propuesta y cotización, cada punto se amplía a fondo con el plan de corrección, alcances y tiempos.</p>" +
+      "</aside>" +
       '<section class="md-cards" aria-label="Puntos de fricción detectados">' +
         cardsHtml +
       "</section>" +

@@ -32,7 +32,7 @@ function renderNotFound() {
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-  <link rel="stylesheet" href="/css/diagnostico.css?v=2" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=3" />
 </head>
 <body class="diag-mini-body">
   <main class="md-shell">
@@ -118,7 +118,7 @@ function renderMiniDiagnosisHtml(data) {
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-  <link rel="stylesheet" href="/css/diagnostico.css?v=2" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=3" />
 </head>
 <body class="diag-mini-body">
   <main id="diag-root" class="md-shell" data-ssr="true">
@@ -132,6 +132,10 @@ function renderMiniDiagnosisHtml(data) {
       <p class="md-byline">Preparado por Isaac Santana · ISAAC FORJA</p>
       <p class="md-summary-line">${escapeHtml(summary)}</p>
     </header>
+
+    <aside class="md-scope-note" aria-label="Alcance del mini-diagnóstico">
+      <p><strong>Mini-diagnóstico inicial:</strong> Esta vista resume 3 puntos de fricción detectados en un recorrido rápido. Al avanzar a la fase de propuesta y cotización, cada punto se amplía a fondo con el plan de corrección, alcances y tiempos.</p>
+    </aside>
 
     <section class="md-cards" aria-label="Puntos de fricción detectados">
       ${cardsHtml}
@@ -153,7 +157,7 @@ function renderMiniDiagnosisHtml(data) {
     </div>
   </div>
 
-  <script src="/js/diagnostico.js?v=1" defer></script>
+  <script src="/js/diagnostico.js?v=2" defer></script>
 </body>
 </html>`,
     200,

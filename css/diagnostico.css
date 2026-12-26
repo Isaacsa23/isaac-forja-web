@@ -569,3 +569,34 @@ button {
     transition: none;
   }
 }
+
+/* Cintillo informativo global (debajo de cabecera, antes de tarjeta 01) */
+.md-scope-note {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--md-line-strong);
+  border-left: 3px solid var(--md-lemon);
+  background-color: rgba(237, 232, 220, 0.05);
+}
+
+.md-scope-note p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--md-parchment);
+  opacity: 0.92;
+}
+
+.md-scope-note strong {
+  color: var(--md-lemon);
+}
+
+@media (min-width: 960px) {
+  .md-scope-note {
+    padding: 1.15rem 2.5rem;
+    border-left-width: 4px;
+  }
+
+  .md-scope-note p {
+    font-size: 0.96rem;
+    max-width: 82ch;
+  }
+}
