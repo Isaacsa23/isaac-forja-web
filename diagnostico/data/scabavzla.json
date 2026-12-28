@@ -1,0 +1,39 @@
+{
+  "slug": "scabavzla",
+  "brand": "SCABA Venezuela",
+  "handle": "@scabavzla",
+  "date": "28 dic 2026",
+  "summary": "3 puntos de fricción detectados en su recorrido móvil actual.",
+  "items": [
+    {
+      "phase": "FASE 5 · WEB Y UX",
+      "label": "scabavzla.com · Bloqueo HTTP 403",
+      "image": "/diagnostico/assets/scabavzla/01_@scabavzla_fuga_web-403-cloudflare.png",
+      "imageAlt": "Pantalla de verificación HTTP 403 de Cloudflare en scabavzla.com",
+      "whatHappens": "Al abrir scabavzla.com desde móvil o escritorio aparece un bloqueo HTTP 403 de verificación antes de mostrar el sitio.",
+      "impact": "Frena las vistas previas, el posicionamiento SEO y hace que compradores comerciales que vienen de anuncios abandonen antes de ver portafolio o contacto."
+    },
+    {
+      "phase": "FASE 7 · EMBUDO",
+      "label": "Linktree · Enrutamiento de WhatsApp",
+      "image": "/diagnostico/assets/scabavzla/02_@scabavzla_fuga_linktree-asesores.png",
+      "imageAlt": "Linktree de @scabavzla con 3 asesores sin diferenciar y enlace duplicado",
+      "whatHappens": "El enlace divide las consultas entre 3 botones genéricos ('Asesor de ventas 1/2/3'), duplica el link de 'Presupuesto de Diseño' y presenta errores como 'COMUNICATE' y 'PAGINA WEB'.",
+      "impact": "Obliga al cliente B2B a adivinar con quién escribir según su proyecto y enfría oportunidades de equipamiento y arquitectura comercial llave en mano."
+    },
+    {
+      "phase": "FASE 3 · IDENTIDAD VISUAL",
+      "label": "Feed Instagram · @scabavzla",
+      "image": "/diagnostico/assets/scabavzla/03_@scabavzla_fuga_feed-flyers.png",
+      "imageAlt": "Cuadrícula de Instagram @scabavzla con flyers saturados de texto",
+      "whatHappens": "La cuadrícula mezcla flyers cargados de texto pequeño con renders industriales, destacadas truncadas y mezcla inglés/español ('Chat').",
+      "impact": "Diluye el valor percibido de una firma fabricante B2B frente a inversionistas y dueños de negocio que buscan proyectos llave en mano de alto presupuesto."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Sistema visual y estructura comercial B2B orientada a claridad y conversión.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual rápido de SCABA Venezuela (@scabavzla) y quiero solicitar una propuesta de corrección."
+}

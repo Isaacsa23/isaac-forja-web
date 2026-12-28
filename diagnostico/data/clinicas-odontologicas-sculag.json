@@ -1,0 +1,39 @@
+{
+  "slug": "clinicas-odontologicas-sculag",
+  "brand": "Clínicas Odontológicas Sculag",
+  "handle": "@clinicas.odontologicas.sculag",
+  "date": "28 dic 2026",
+  "summary": "3 puntos de fricción detectados en su recorrido móvil actual.",
+  "items": [
+    {
+      "phase": "FASE 7 · EMBUDO",
+      "label": "atom.bio · Sin direcciones ni horarios",
+      "image": "/diagnostico/assets/clinicas-odontologicas-sculag/01_@clinicas.odontologicas.sculag_fuga_atom-bio-vacio.png",
+      "imageAlt": "Página atom.bio/sculagclinicas sin horarios, direcciones ni mensaje prellenado",
+      "whatHappens": "El enlace promete 'Ubicación, Horarios y Contacto', pero no muestra direcciones, mapas ni horarios; además el teléfono de Lechería en bio/atom (0412-1300902) no coincide con el anuncio (0412-8774855).",
+      "impact": "Un paciente de implantes en Lechería o Puerto La Cruz no puede confirmar sede ni horario antes de escribir y el tráfico de pauta se dispersa."
+    },
+    {
+      "phase": "FASE 3 · IDENTIDAD VISUAL",
+      "label": "Feed · Logo estampado sobre casos",
+      "image": "/diagnostico/assets/clinicas-odontologicas-sculag/02_@clinicas.odontologicas.sculag_fuga_feed-wordart.png",
+      "imageAlt": "Feed de @clinicas.odontologicas.sculag con logo superpuesto y bajo contraste",
+      "whatHappens": "Las fotos clínicas llevan un logo con efecto degradado (y sin tilde en 'Clinicas') estampado en el centro, junto a portadas con texto oscuro sobre fondo oscuro.",
+      "impact": "Resta limpieza editorial y confianza percibida para cerrar planes de implantes y rehabilitación ($600+) en una marca multisede."
+    },
+    {
+      "phase": "FASE 2 · POSICIONAMIENTO",
+      "label": "Bio Instagram · Sin propuesta de valor",
+      "image": "/diagnostico/assets/clinicas-odontologicas-sculag/03_@clinicas.odontologicas.sculag_fuga_ig-bio-rifs.png",
+      "imageAlt": "Biografía de @clinicas.odontologicas.sculag ocupada solo por 3 RIF y teléfonos",
+      "whatHappens": "La biografía dedica todo su espacio a 3 números de RIF con formatos distintos y teléfonos, sin mencionar especialidades, diferenciador ni implantes.",
+      "impact": "Desaprovecha la primera lectura móvil para convertir visitantes nuevos en consultas calificadas."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Arquitectura de marca multisede y sistema visual orientado a autoridad.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual rápido de Clínicas Odontológicas Sculag (@clinicas.odontologicas.sculag) y quiero solicitar una propuesta de corrección."
+}

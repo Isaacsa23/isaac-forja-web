@@ -32,7 +32,7 @@ function renderNotFound() {
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-  <link rel="stylesheet" href="/css/diagnostico.css?v=3" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=4" />
 </head>
 <body class="diag-mini-body">
   <main class="md-shell">
@@ -67,11 +67,17 @@ function renderMiniDiagnosisHtml(data) {
       const num = `0${idx + 1}`;
       const src = escapeHtml(safeUrl(item.image));
       const alt = escapeHtml(item.imageAlt || `Captura de evidencia ${num} de ${brand}`);
+      const phaseBadge = item.phase
+        ? `<span class="md-phase-tag">${escapeHtml(item.phase)}</span>`
+        : "";
       return `
       <article class="md-card">
         <div class="md-card__head">
           <span class="md-card__num">${num}</span>
-          <span class="md-card__label">${escapeHtml(item.label || "Punto de fricción")}</span>
+          <div class="md-card__meta">
+            ${phaseBadge}
+            <span class="md-card__label">${escapeHtml(item.label || "Punto de fricción")}</span>
+          </div>
         </div>
         <button type="button" class="md-shot-btn js-md-zoom" data-zoom-src="${src}" data-zoom-alt="${alt}" aria-label="Ampliar captura ${num}">
           <img src="${src}" alt="${alt}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" />
@@ -118,7 +124,7 @@ function renderMiniDiagnosisHtml(data) {
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-  <link rel="stylesheet" href="/css/diagnostico.css?v=3" />
+  <link rel="stylesheet" href="/css/diagnostico.css?v=4" />
 </head>
 <body class="diag-mini-body">
   <main id="diag-root" class="md-shell" data-ssr="true">
@@ -157,7 +163,7 @@ function renderMiniDiagnosisHtml(data) {
     </div>
   </div>
 
-  <script src="/js/diagnostico.js?v=2" defer></script>
+  <script src="/js/diagnostico.js?v=3" defer></script>
 </body>
 </html>`,
     200,

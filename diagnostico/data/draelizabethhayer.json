@@ -1,0 +1,39 @@
+{
+  "slug": "draelizabethhayer",
+  "brand": "Dra. Elizabeth Hayer",
+  "handle": "@draelizabethhayer",
+  "date": "28 dic 2026",
+  "summary": "3 puntos de fricción detectados en su recorrido móvil actual.",
+  "items": [
+    {
+      "phase": "FASE 5 · WEB Y UX",
+      "label": "Enlace de bio · Error HTTP 404",
+      "image": "/diagnostico/assets/draelizabethhayer/01_@draelizabethhayer_fuga_web-404-negocio-site.png",
+      "imageAlt": "Error HTTP 404 en el enlace negocio.site de @draelizabethhayer",
+      "whatHappens": "El único enlace de la biografía (*.negocio.site) devuelve un error HTTP 404 porque Google dio de baja esos dominios.",
+      "impact": "Todo paciente interesado que llega desde la pauta de implantes dentales y pulsa el enlace principal choca contra una página inexistente."
+    },
+    {
+      "phase": "FASE 7 · EMBUDO",
+      "label": "Bio Instagram · Contacto sin clic",
+      "image": "/diagnostico/assets/draelizabethhayer/02_@draelizabethhayer_fuga_ig-bio-whatsap.png",
+      "imageAlt": "Biografía de @draelizabethhayer con teléfono en texto plano truncado a WhatsAp",
+      "whatHappens": "El número 584148426399 aparece como texto plano no clicable dentro del campo dirección, truncado literalmente como 'WhatsAp', y el perfil no tiene historias destacadas.",
+      "impact": "Dificulta iniciar la conversación desde el celular y obliga a copiar el número manualmente, frenando solicitudes de valoración."
+    },
+    {
+      "phase": "FASE 4 · FOTOGRAFÍA Y ARTE",
+      "label": "Feed Instagram · Calidad visual",
+      "image": "/diagnostico/assets/draelizabethhayer/03_@draelizabethhayer_fuga_feed-muare.png",
+      "imageAlt": "Publicaciones en @draelizabethhayer con fotos de pantalla y baja consistencia visual",
+      "whatHappens": "El perfil registró solo 6 publicaciones en todo 2026, sin reels en la cuadrícula visible y con capturas fotografiadas directamente de un monitor (efecto muaré).",
+      "impact": "Reduce la credibilidad clínica y la percepción de tecnología actualizada que un paciente espera antes de realizarse implantes de titanio."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Identidad visual y presencia digital coherente para servicios de alto valor.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual rápido de Dra. Elizabeth Hayer (@draelizabethhayer) y quiero solicitar una propuesta de corrección."
+}

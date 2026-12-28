@@ -93,11 +93,17 @@
         var num = "0" + (idx + 1);
         var src = safeUrl(item.image);
         var alt = item.imageAlt || "Captura de evidencia " + num + " de " + brand;
+        var phaseBadge = item.phase
+          ? '<span class="md-phase-tag">' + escapeText(item.phase) + "</span>"
+          : "";
         return (
           '<article class="md-card">' +
             '<div class="md-card__head">' +
               '<span class="md-card__num">' + num + "</span>" +
-              '<span class="md-card__label">' + escapeText(item.label || "Punto de fricción") + "</span>" +
+              '<div class="md-card__meta">' +
+                phaseBadge +
+                '<span class="md-card__label">' + escapeText(item.label || "Punto de fricción") + "</span>" +
+              "</div>" +
             "</div>" +
             '<button type="button" class="md-shot-btn js-md-zoom" data-zoom-src="' + escapeText(src) + '" data-zoom-alt="' + escapeText(alt) + '" aria-label="Ampliar captura ' + num + '">' +
               '<img src="' + escapeText(src) + '" alt="' + escapeText(alt) + '" loading="' + (idx === 0 ? "eager" : "lazy") + '" decoding="async" />' +

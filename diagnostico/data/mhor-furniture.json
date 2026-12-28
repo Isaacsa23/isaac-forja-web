@@ -1,0 +1,39 @@
+{
+  "slug": "mhor-furniture",
+  "brand": "Mhor Design & Furniture",
+  "handle": "@mhor.furniture",
+  "date": "28 dic 2026",
+  "summary": "3 puntos de fricción detectados en su recorrido móvil actual.",
+  "items": [
+    {
+      "phase": "FASE 5 · WEB Y UX",
+      "label": "mhorfurniture.com · Contraste móvil",
+      "image": "/diagnostico/assets/mhor-furniture/01_@mhor.furniture_fuga_hero-contraste-movil.png",
+      "imageAlt": "Portada móvil de mhorfurniture.com con texto blanco sobre fondo gris claro",
+      "whatHappens": "En la vista móvil, el titular blanco, la bajada y los botones desbordan debajo de la imagen oscura sobre un fondo gris claro, quedando apenas legibles.",
+      "impact": "El tráfico móvil procedente de Instagram y anuncios pierde claridad de la propuesta comercial en el primer segundo y abandona antes de explorar el portafolio."
+    },
+    {
+      "phase": "FASE 5 · WEB Y UX",
+      "label": "mhorfurniture.com · Fallo visual y datos",
+      "image": "/diagnostico/assets/mhor-furniture/02_@mhor.furniture_fuga_bloque-blanco-desktop.png",
+      "imageAlt": "Bloque blanco defectuoso en sección oscura de mhorfurniture.com en escritorio",
+      "whatHappens": "En escritorio aparece un rectángulo blanco cortando la sección oscura, los contadores muestran '+5 años' vs '6 años' en el texto y el portafolio abre un PDF externo de Drive.",
+      "impact": "Desluce proyectos comerciales de alto nivel (como retail en centros comerciales) y saca al comprador fuera de la web sin rastreo ni cierre directo."
+    },
+    {
+      "phase": "FASE 7 · EMBUDO",
+      "label": "Bio Instagram · @mhor.furniture",
+      "image": "/diagnostico/assets/mhor-furniture/03_@mhor.furniture_fuga_ig-bio-contactos.png",
+      "imageAlt": "Perfil y enlaces de contacto 1, 2 y 3 sin diferenciar en @mhor.furniture",
+      "whatHappens": "La biografía usa fuentes Unicode (que restan búsqueda), mezcla sedes distintas (Caracas/Guanare/Margarita) y lista 3 enlaces 'contacto 1/2/3' sin aclarar qué atiende cada uno.",
+      "impact": "Genera fricción al comprador que busca cotizar mobiliario comercial o residencial y diluye la atribución de campañas."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Identidad visual estructurada y presentación comercial de alto estándar.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el diagnóstico visual rápido de Mhor Design & Furniture (@mhor.furniture) y quiero solicitar una propuesta de corrección."
+}
