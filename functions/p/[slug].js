@@ -633,7 +633,24 @@ function renderProposalPage(proposal) {
 }
 
 export async function onRequestGet(context) {
-  const { env, params } = context;
+  const { request, env, params } = context;
+  const rawSlug = String(params.slug || "");
+  const slug = normalizeSlug(rawSlug);
+
+  if (isValidSlug(slug) && env && env.ASSETS) {
+    const staticUrl = new URL(`/p/${slug}/page.html`, request.url);
+    const staticRes = await env.ASSETS.fetch(new Request(staticUrl.toString(), { method: "GET" }));
+    if (staticRes.ok) {
+      const headers = new Headers(staticRes.headers);
+      headers.set("Content-Type", "text/html; charset=utf-8");
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      headers.set("Cache-Control", "private, max-age=300");
+      return new Response(staticRes.body, {
+        status: 200,
+        headers
+      });
+    }
+  }
 
   if (!env || !env.PROPOSALS_KV) {
     return htmlResponse(renderKvUnavailablePage(), 503, {
@@ -641,8 +658,6 @@ export async function onRequestGet(context) {
     });
   }
 
-  const rawSlug = String(params.slug || "");
-  const slug = normalizeSlug(rawSlug);
   if (!isValidSlug(slug)) {
     return htmlResponse(renderNotFoundPage(rawSlug), 404, {
       "Cache-Control": "no-store"
