@@ -93,23 +93,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-2);
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-2);
       padding-block: var(--space-3);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .brand-bar__logo {
-      height: 28px;
+      height: 24px;
       width: auto;
+      flex-shrink: 0;
     }
 
     .brand-bar__tag {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.14em;
       color: var(--color-lemon);
-      white-space: nowrap;
+      text-align: right;
     }
 
     /* 1. Hero */
