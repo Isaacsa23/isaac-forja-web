@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#101820" />
+  <title>MINI-DIAGNÓSTICO ESTRATÉGICO · MOBIMED | ISAAC FORJA</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <style>
+    :root { --color-midnight:#101820; --color-midnight-2:#1C2535; --color-parchment:#EDE8DC; --color-lemon:#FEE715; --border-subtle:rgba(237,232,220,.14); --border-strong:rgba(237,232,220,.28); --font-display:'Clash Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; --font-body:'Satoshi',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { background:var(--color-midnight); color:var(--color-parchment); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+    body { font-family:var(--font-body); background:var(--color-midnight); color:var(--color-parchment); line-height:1.6; min-height:100vh; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-width:100%; height:auto; }
+    button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+    :focus-visible { outline:2px solid var(--color-lemon); outline-offset:2px; }
+    .page-shell { width:100%; max-width:860px; margin-inline:auto; padding:1.5rem 1.125rem 3.25rem; }
+    .brand-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-bottom:1.25rem; margin-bottom:1.75rem; border-bottom:1px solid var(--border-subtle); }
+    .brand-bar__logo { height:26px; width:auto; }
+    .brand-bar__tag { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.22em; color:var(--color-lemon); white-space:nowrap; }
+    .diag-header { margin-bottom:2rem; }
+    .diag-eyebrow { display:inline-block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.24em; color:var(--color-lemon); margin-bottom:.75rem; }
+    .diag-title { font-family:var(--font-display); font-size:clamp(1.65rem,5.2vw,2.55rem); font-weight:700; line-height:1.12; letter-spacing:-.01em; color:var(--color-parchment); margin-bottom:.9rem; }
+    .diag-subtitle { font-size:clamp(1rem,2.6vw,1.125rem); color:rgba(237,232,220,.86); max-width:66ch; }
+    .fugas-list { display:flex; flex-direction:column; gap:1.5rem; margin-bottom:2.25rem; }
+    .fuga-card { background:var(--color-midnight-2); border:1px solid var(--border-subtle); border-radius:12px; overflow:hidden; }
+    .fuga-card__head { padding:1.25rem 1.25rem 1rem; border-bottom:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:.5rem; }
+    .fuga-card__badge { display:inline-flex; align-items:center; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.22em; color:var(--color-lemon); }
+    .fuga-card__title { font-family:var(--font-display); font-size:clamp(1.2rem,3.6vw,1.48rem); font-weight:600; line-height:1.22; color:var(--color-parchment); }
+    .fuga-card__body { padding:1.25rem; display:flex; flex-direction:column; gap:1.15rem; }
+    .evidence-btn { position:relative; display:block; width:100%; background:var(--color-midnight); border:1px solid var(--border-strong); border-radius:8px; overflow:hidden; text-align:left; transition:border-color .2s ease; }
+    .evidence-btn:hover { border-color:var(--color-lemon); }
+    .evidence-btn img { width:100%; max-height:440px; object-fit:cover; object-position:top center; }
+    .evidence-btn__hint { position:absolute; right:.75rem; bottom:.75rem; background:rgba(16,24,32,.9); color:var(--color-parchment); border:1px solid var(--border-strong); border-radius:6px; padding:.32rem .65rem; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .fuga-card__text { font-size:.98rem; line-height:1.65; color:rgba(237,232,220,.92); }
+    .cta-panel { background:var(--color-midnight-2); border:1px solid rgba(254,231,21,.35); border-radius:12px; padding:1.75rem 1.35rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:1.25rem; }
+    .cta-panel__text { font-family:var(--font-display); font-size:clamp(1.15rem,3.4vw,1.42rem); font-weight:600; line-height:1.3; color:var(--color-parchment); max-width:44ch; }
+    .cta-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; max-width:380px; padding:1rem 1.5rem; background:var(--color-lemon); color:var(--color-midnight); font-family:var(--font-body); font-size:1rem; font-weight:700; text-decoration:none; border-radius:8px; transition:transform .18s ease,opacity .18s ease; }
+    .cta-btn:hover { transform:translateY(-1px); opacity:.94; }
+    .diag-footer { margin-top:2.25rem; padding-top:1.25rem; border-top:1px solid var(--border-subtle); text-align:center; font-size:.82rem; letter-spacing:.06em; color:rgba(237,232,220,.72); }
+    .lightbox[hidden] { display:none; }
+    .lightbox { position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; padding:1rem; }
+    .lightbox__backdrop { position:absolute; inset:0; background:rgba(16,24,32,.92); }
+    .lightbox__dialog { position:relative; z-index:1; max-width:min(960px,95vw); max-height:92vh; display:flex; flex-direction:column; gap:.75rem; }
+    .lightbox__close { align-self:flex-end; padding:.45rem .85rem; border-radius:6px; background:var(--color-midnight-2); color:var(--color-parchment); border:1px solid var(--border-strong); font-size:.82rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .lightbox__img { max-height:82vh; width:auto; max-width:100%; border-radius:8px; border:1px solid var(--border-strong); object-fit:contain; }
+    @media (min-width:720px) { .page-shell { padding:2.25rem 2rem 4rem; } .fuga-card__head { padding:1.5rem 1.75rem 1.15rem; } .fuga-card__body { padding:1.5rem 1.75rem 1.75rem; } .cta-panel { padding:2.25rem 2rem; } }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="brand-bar">
+      <img class="brand-bar__logo" src="/assets/img/logo-horizontal-dark.png" alt="ISAAC FORJA" width="120" height="26" />
+      <span class="brand-bar__tag">Documento Privado</span>
+    </div>
+
+    <header class="diag-header">
+      <span class="diag-eyebrow">Diagnóstico de Presencia Comercial</span>
+      <h1 class="diag-title">MINI-DIAGNÓSTICO ESTRATÉGICO · MOBIMED</h1>
+      <p class="diag-subtitle">
+        3 puntos de fuga detectados entre su publicidad activa, Instagram (@mobimed) y su sitio web (mobimedca.com).
+      </p>
+    </header>
+
+    <section class="fugas-list" aria-label="Puntos de fuga detectados">
+      <article class="fuga-card">
+        <div class="fuga-card__head">
+          <span class="fuga-card__badge">Fuga 01</span>
+          <h2 class="fuga-card__title">La página web saca al comprador hacia enlaces externos de Canva y Google</h2>
+        </div>
+        <div class="fuga-card__body">
+          <button type="button" class="evidence-btn js-zoom" data-src="/p/mobimed/assets/web-home.png" data-alt="Captura de la portada actual de mobimedca.com" aria-label="Ampliar captura de la web de Mobimed">
+            <img src="/p/mobimed/assets/web-home.png" alt="Captura de la portada actual de mobimedca.com" loading="eager" decoding="async" />
+            <span class="evidence-btn__hint">Ampliar captura</span>
+          </button>
+          <p class="fuga-card__text">
+            Aunque tienen 25 años de fabricación propia y 160 mil seguidores, su sitio web funciona como una lista de botones sueltos: para ver el catálogo envía al visitante fuera de la web a un enlace de Canva, y para compras al mayor lo redirige a un formulario genérico de Google, sin precios referenciales ni líneas organizadas dentro de su propia casa digital.
+          </p>
+        </div>
+      </article>
+
+      <article class="fuga-card">
+        <div class="fuga-card__head">
+          <span class="fuga-card__badge">Fuga 02</span>
+          <h2 class="fuga-card__title">Cinco botones de WhatsApp dispersos y números distintos según la publicación</h2>
+        </div>
+        <div class="fuga-card__body">
+          <button type="button" class="evidence-btn js-zoom" data-src="/p/mobimed/assets/ig-perfil.png" data-alt="Captura del perfil de Instagram @mobimed" aria-label="Ampliar captura de Instagram de Mobimed">
+            <img src="/p/mobimed/assets/ig-perfil.png" alt="Captura del perfil de Instagram @mobimed" loading="lazy" decoding="async" />
+            <span class="evidence-btn__hint">Ampliar captura</span>
+          </button>
+          <p class="fuga-card__text">
+            En la portada web conviven cinco accesos distintos de WhatsApp (dos asesoras, mayoristas, garantías y soporte) y el contacto directo de ventas abre sin mensaje listo. Además, en publicaciones fijadas de Instagram aparece un número para Carmen (0412-227-0065) distinto al que figura en la web y publicaciones recientes (0414-947-0745).
+          </p>
+        </div>
+      </article>
+
+      <article class="fuga-card">
+        <div class="fuga-card__head">
+          <span class="fuga-card__badge">Fuga 03</span>
+          <h2 class="fuga-card__title">Respaldo de fábrica ausente en la portada y enlaces sin destino</h2>
+        </div>
+        <div class="fuga-card__body">
+          <p class="fuga-card__text">
+            Para distribuidores y clínicas que comparan proveedores, el mayor diferencial de Mobimed es su planta en Maracay, personalización a medida y respaldo de 25 años. Sin embargo, la portada no muestra casos reales de espacios equipados ni condiciones claras para mayoristas, y el enlace "Quiénes Somos" al pie de la página no lleva a ninguna sección.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-panel" aria-label="Siguiente paso">
+      <p class="cta-panel__text">
+        Si quieren convertir su web en un catálogo comercial a la altura de sus 25 años de fábrica, agendemos 10 minutos.
+      </p>
+      <a class="cta-btn" href="https://wa.me/584126479197?text=Hola%20Isaac%2C%20vi%20el%20mini-diagn%C3%B3stico%20de%20Mobimed%20y%20quiero%20revisarlo." target="_blank" rel="noopener noreferrer">
+        Agendar revisión por WhatsApp
+      </a>
+    </section>
+
+    <footer class="diag-footer">
+      Isaac Santana Parra · ISAAC FORJA · Identidad Visual &amp; Arquitectura Web
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+    <div class="lightbox__backdrop js-close"></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close js-close">Cerrar ×</button>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+    </div>
+  </div>
+  <script>
+    (function(){var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightbox-img');if(!lb||!lbImg)return;document.querySelectorAll('.js-zoom').forEach(function(b){b.addEventListener('click',function(){lbImg.src=b.getAttribute('data-src')||'';lbImg.alt=b.getAttribute('data-alt')||'';lb.hidden=false;});});function c(){lb.hidden=true;lbImg.src='';}lb.querySelectorAll('.js-close').forEach(function(e){e.addEventListener('click',c);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)c();});})();
+  </script>
+</body>
+</html>
