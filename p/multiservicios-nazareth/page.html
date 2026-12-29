@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#101820" />
+  <title>Diagnóstico Visual y de Conversión — Multiservicios Nazareth | ISAAC FORJA</title>
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+
+  <style>
+    :root {
+      --color-midnight: #101820;
+      --color-midnight-2: #1C2535;
+      --color-parchment: #EDE8DC;
+      --color-lemon: #FEE715;
+      --text-on-dark: #EDE8DC;
+      --text-muted-dark: #C8C3B8;
+      --text-on-light: #101820;
+      --text-muted-light: #2A3441;
+      --border-subtle: rgba(237, 232, 220, 0.16);
+      --border-strong: rgba(237, 232, 220, 0.30);
+      --border-lemon: rgba(254, 231, 21, 0.42);
+      --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-8: 64px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--color-midnight);
+      color: var(--text-on-dark);
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-midnight);
+      color: var(--text-on-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 88px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-lemon);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin-inline: auto;
+      padding-inline: var(--space-2);
+    }
+
+    /* Top brand bar */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-bar__logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .brand-bar__tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--color-lemon);
+      white-space: nowrap;
+    }
+
+    /* Section 1: Hero */
+    .hero {
+      padding-block: var(--space-4) var(--space-6);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--color-lemon);
+      margin-bottom: var(--space-2);
+    }
+
+    .eyebrow--dark {
+      color: var(--color-midnight);
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--text-on-dark);
+      margin-bottom: var(--space-3);
+    }
+
+    .hero__lead {
+      font-size: 1.05rem;
+      color: var(--text-muted-dark);
+      max-width: 64ch;
+      margin-bottom: var(--space-3);
+    }
+
+    .strength-box {
+      background-color: var(--color-midnight-2);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--color-lemon);
+      border-radius: 8px;
+      padding: var(--space-3);
+    }
+
+    .strength-box__label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--color-lemon);
+      margin-bottom: var(--space-1);
+    }
+
+    .strength-box__text {
+      font-size: 0.98rem;
+      color: var(--text-on-dark);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .meta-item__label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted-dark);
+      margin-bottom: 4px;
+    }
+
+    .meta-item__value {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+    }
+
+    /* Section headings */
+    .section-block {
+      padding-block: var(--space-4);
+    }
+
+    .section-head {
+      margin-bottom: var(--space-3);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text-on-dark);
+    }
+
+    .section-title--dark {
+      color: var(--text-on-light);
+    }
+
+    /* Section 2: Fugas */
+    .fugas-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .fuga-card {
+      background-color: var(--color-midnight-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .fuga-card__head {
+      padding: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .fuga-card__badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--color-lemon);
+    }
+
+    .fuga-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3.8vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.24;
+      color: var(--text-on-dark);
+    }
+
+    .fuga-card__body {
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .fuga-card__text {
+      font-size: 0.98rem;
+      color: var(--text-on-dark);
+    }
+
+    .fuga-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .fuga-points li {
+      position: relative;
+      padding-left: var(--space-3);
+      font-size: 0.95rem;
+      color: var(--text-muted-dark);
+    }
+
+    .fuga-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 2px;
+      background-color: var(--color-lemon);
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .evidence-figure {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .evidence-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      background-color: var(--color-midnight);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: left;
+      transition: border-color 0.2s ease;
+    }
+
+    .evidence-btn:hover {
+      border-color: var(--color-lemon);
+    }
+
+    .evidence-btn img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .evidence-btn__hint {
+      position: absolute;
+      right: var(--space-1);
+      bottom: var(--space-1);
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(16, 24, 32, 0.94);
+      color: var(--color-parchment);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .evidence-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* Section 3: Dictamen de Arquitectura Web (Parchment thermal break) */
+    .parchment-band {
+      background-color: var(--color-parchment);
+      color: var(--text-on-light);
+      padding-block: var(--space-6);
+      margin-block: var(--space-4);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .arch-card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(16, 24, 32, 0.14);
+      border-radius: 8px;
+      padding: var(--space-3);
+    }
+
+    .arch-card__label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted-light);
+      margin-bottom: var(--space-1);
+    }
+
+    .arch-card__value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-on-light);
+      margin-bottom: var(--space-1);
+    }
+
+    .arch-card__desc {
+      font-size: 0.94rem;
+      color: var(--text-muted-light);
+    }
+
+    /* Section 4: Extras de cortesía */
+    .courtesy-box {
+      background-color: var(--color-midnight-2);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: var(--space-3);
+    }
+
+    .courtesy-box__note {
+      font-size: 0.94rem;
+      color: var(--text-muted-dark);
+      margin-bottom: var(--space-2);
+    }
+
+    .courtesy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .courtesy-list li {
+      padding: var(--space-2);
+      background-color: var(--color-midnight);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      color: var(--text-on-dark);
+    }
+
+    .courtesy-list code {
+      background-color: var(--color-midnight-2);
+      color: var(--color-lemon);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* Section 5: Escalera de 3 Niveles */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .level-card {
+      background-color: var(--color-midnight-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .level-card--core {
+      border-color: var(--border-lemon);
+    }
+
+    .level-card__tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--color-lemon);
+    }
+
+    .level-card__title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-on-dark);
+    }
+
+    .level-card__desc {
+      font-size: 0.95rem;
+      color: var(--text-on-dark);
+    }
+
+    .level-card__excl {
+      font-size: 0.88rem;
+      color: var(--text-muted-dark);
+      padding: var(--space-2);
+      background-color: var(--color-midnight);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .level-card__bridge {
+      margin-top: auto;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-lemon);
+    }
+
+    .pricing-note {
+      margin-top: var(--space-3);
+      font-size: 0.9rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* Section 6: Cierre / CTA */
+    .cta-panel {
+      background-color: var(--color-midnight-2);
+      border: 1px solid var(--border-lemon);
+      border-radius: 12px;
+      padding: var(--space-4) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .cta-panel__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-on-dark);
+    }
+
+    .cta-panel__text {
+      font-size: 0.98rem;
+      color: var(--text-on-dark);
+      max-width: 60ch;
+    }
+
+    .cta-panel__terms {
+      font-size: 0.88rem;
+      color: var(--text-muted-dark);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      width: 100%;
+      max-width: 420px;
+      padding: 12px 24px;
+      background-color: var(--color-lemon);
+      color: var(--color-midnight);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    /* Sticky bottom CTA bar */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(16, 24, 32, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px var(--space-2);
+      backdrop-filter: blur(8px);
+    }
+
+    .sticky-cta__inner {
+      max-width: 880px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .sticky-cta__meta {
+      display: none;
+      font-size: 0.84rem;
+      color: var(--text-muted-dark);
+    }
+
+    .sticky-cta__meta strong {
+      color: var(--text-on-dark);
+    }
+
+    .sticky-cta__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 20px;
+      background-color: var(--color-lemon);
+      color: var(--color-midnight);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    .diag-footer {
+      margin-top: var(--space-6);
+      padding-block: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* Lightbox */
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2);
+    }
+
+    .lightbox__backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(16, 24, 32, 0.94);
+    }
+
+    .lightbox__dialog {
+      position: relative;
+      z-index: 1;
+      max-width: min(960px, 95vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .lightbox__close {
+      align-self: flex-end;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 var(--space-2);
+      border-radius: 8px;
+      background-color: var(--color-midnight-2);
+      color: var(--color-parchment);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .lightbox__img {
+      max-height: 80vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      object-fit: contain;
+    }
+
+    @media (min-width: 720px) {
+      .container {
+        padding-inline: var(--space-4);
+      }
+
+      .evidence-grid--two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .arch-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .sticky-cta__meta {
+        display: block;
+      }
+
+      .sticky-cta__btn {
+        width: auto;
+        min-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-bar">
+      <img
+        class="brand-bar__logo"
+        src="/assets/img/logo-horizontal-dark.png"
+        alt="ISAAC FORJA"
+        width="130"
+        height="28"
+      />
+      <span class="brand-bar__tag">Diagnóstico Privado</span>
+    </header>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <span class="eyebrow">Auditoría de Identidad Visual &amp; Conversión · Caracas</span>
+        <h1 id="hero-title" class="hero__title">Diagnóstico Visual y de Conversión — Multiservicios Nazareth</h1>
+        <p class="hero__lead">
+          Analizo la coherencia entre su pauta activa en Meta, su perfil de Instagram (<strong>@multiserviciosnazarethccs</strong>) y su ruta de contacto hacia WhatsApp para identificar dónde se diluye la autoridad comercial antes de cotizar.
+        </p>
+
+        <div class="strength-box">
+          <span class="strength-box__label">Fortaleza verificada sobre la cual construir</span>
+          <p class="strength-box__text">
+            Cuentan con una comunidad consolidada de <strong>23,7k seguidores</strong> (23.767 en perfil, 584 publicaciones y actividad vigente al 24/12/2026) respaldada por material real de taller, vehículos de clientes y personal en Reels, sin abuso generalizado de video generado con IA. Esa operación real ya genera credibilidad; el trabajo pendiente es ordenarla con sistema.
+          </p>
+        </div>
+
+        <div class="meta-strip">
+          <div>
+            <span class="meta-item__label">Prospecto</span>
+            <span class="meta-item__value">Multiservicios Nazareth</span>
+          </div>
+          <div>
+            <span class="meta-item__label">Ubicación</span>
+            <span class="meta-item__value">Los Chaguaramos, Caracas</span>
+          </div>
+          <div>
+            <span class="meta-item__label">Pauta verificada</span>
+            <span class="meta-item__value">2 anuncios activos (28/12/2026)</span>
+          </div>
+          <div>
+            <span class="meta-item__label">Sitio web propio</span>
+            <span class="meta-item__value">No existente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOS 3 PUNTOS DE FUGA RATIFICADOS -->
+    <section class="section-block" aria-labelledby="fugas-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Hallazgos con evidencia directa</span>
+          <h2 id="fugas-title" class="section-title">Los 3 puntos de fuga detectados</h2>
+        </div>
+
+        <div class="fugas-list">
+          <!-- FUGA 1 -->
+          <article class="fuga-card">
+            <div class="fuga-card__head">
+              <span class="fuga-card__badge">Fuga 01 · Arquitectura de Oferta</span>
+              <h3 class="fuga-card__title">Oferta fragmentada sin arquitectura por líneas de negocio</h3>
+            </div>
+            <div class="fuga-card__body">
+              <p class="fuga-card__text">
+                En el mismo canal conviven al menos tres líneas comerciales con perfiles de comprador distintos: mecánica ligera/solenoides/luces, estética automotriz de ticket alto (PPF, papel ahumado nanocerámico y pulido) y papel ahumado arquitectónico para oficinas —este último poco claro en la pieza del carrusel naranja—.
+              </p>
+              <ul class="fuga-points">
+                <li>La biografía está clasificada como <strong>"Tienda de autopartes"</strong> y omite los servicios estrella que impulsan en pauta (PPF y recubrimiento cerámico).</li>
+                <li>Las 3 publicaciones fijadas son de 2025 (con likes pero sin comentarios ni propósito comercial orientado a conversión).</li>
+                <li>Solo existen 3 historias destacadas desactualizadas (<code>Contacto</code>, <code>Clientes</code> y <code>Testimonios</code>, con antigüedad aproximada de 2 a 3 años) sin separar servicios ni líneas.</li>
+              </ul>
+
+              <div class="evidence-grid evidence-grid--two">
+                <figure class="evidence-figure">
+                  <button
+                    type="button"
+                    class="evidence-btn js-zoom"
+                    data-src="/p/multiservicios-nazareth/assets/01-perfil-bio-destacadas.png"
+                    data-alt="Perfil de Instagram @multiserviciosnazarethccs mostrando categoría Tienda de autopartes, bio sin PPF ni cerámico y 3 destacadas"
+                    aria-label="Ampliar captura del perfil y biografía de Multiservicios Nazareth"
+                  >
+                    <img
+                      src="/p/multiservicios-nazareth/assets/01-perfil-bio-destacadas.png"
+                      alt="Perfil de Instagram @multiserviciosnazarethccs mostrando categoría Tienda de autopartes, bio sin PPF ni cerámico y 3 destacadas"
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span class="evidence-btn__hint">Ampliar</span>
+                  </button>
+                  <figcaption class="evidence-caption">Bio sin mención a PPF/cerámico, categoría "Tienda de autopartes" y solo 3 destacadas.</figcaption>
+                </figure>
+
+                <figure class="evidence-figure">
+                  <button
+                    type="button"
+                    class="evidence-btn js-zoom"
+                    data-src="/p/multiservicios-nazareth/assets/03-carrusel-naranja-oficinas.png"
+                    data-alt="Carrusel naranja de concesionarios y oficinas de Multiservicios Nazareth"
+                    aria-label="Ampliar captura del carrusel naranja de concesionarios y oficinas"
+                  >
+                    <img
+                      src="/p/multiservicios-nazareth/assets/03-carrusel-naranja-oficinas.png"
+                      alt="Carrusel naranja de concesionarios y oficinas de Multiservicios Nazareth"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="evidence-btn__hint">Ampliar</span>
+                  </button>
+                  <figcaption class="evidence-caption">Carrusel naranja que mezcla concesionarios y oficinas sin separación visual clara.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- FUGA 2 -->
+          <article class="fuga-card">
+            <div class="fuga-card__head">
+              <span class="fuga-card__badge">Fuga 02 · Sistema Visual</span>
+              <h3 class="fuga-card__title">Pérdida de autoridad visual en los primeros 3 segundos</h3>
+            </div>
+            <div class="fuga-card__body">
+              <p class="fuga-card__text">
+                Cuando un comprador de PPF o lámina nanocerámica llega desde un anuncio y abre el perfil en móvil, la primera impresión no refleja el nivel técnico del taller.
+              </p>
+              <ul class="fuga-points">
+                <li>El logotipo romboidal pierde legibilidad en la miniatura circular de móvil al quedar superpuesto sobre un fondo navideño recargado.</li>
+                <li>El feed alterna paletas contradictorias (verde neón/negro/amarillo frente a naranja/blanco) y múltiples tipografías sin una retícula fija de portadas.</li>
+                <li>Se publican piezas con errores visuales evidentes: en el carrusel naranja el vehículo principal presenta rines y cauchos incoherentes entre el eje delantero y el trasero.</li>
+              </ul>
+
+              <div class="evidence-grid evidence-grid--two">
+                <figure class="evidence-figure">
+                  <button
+                    type="button"
+                    class="evidence-btn js-zoom"
+                    data-src="/p/multiservicios-nazareth/assets/02-grid-paletas-portadas.png"
+                    data-alt="Cuadrícula reciente de @multiserviciosnazarethccs con mezcla de paletas y tipografías"
+                    aria-label="Ampliar captura del grid reciente de publicaciones"
+                  >
+                    <img
+                      src="/p/multiservicios-nazareth/assets/02-grid-paletas-portadas.png"
+                      alt="Cuadrícula reciente de @multiserviciosnazarethccs con mezcla de paletas y tipografías"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="evidence-btn__hint">Ampliar</span>
+                  </button>
+                  <figcaption class="evidence-caption">Mezcla de paletas, estilos de portada y tipografías dispares en la cuadrícula.</figcaption>
+                </figure>
+
+                <figure class="evidence-figure">
+                  <button
+                    type="button"
+                    class="evidence-btn js-zoom"
+                    data-src="/p/multiservicios-nazareth/assets/03-carrusel-naranja-oficinas.png"
+                    data-alt="Detalle del vehículo en el carrusel naranja con rines incoherentes entre ejes"
+                    aria-label="Ampliar captura del detalle visual del carrusel naranja"
+                  >
+                    <img
+                      src="/p/multiservicios-nazareth/assets/03-carrusel-naranja-oficinas.png"
+                      alt="Detalle del vehículo en el carrusel naranja con rines incoherentes entre ejes"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="evidence-btn__hint">Ampliar</span>
+                  </button>
+                  <figcaption class="evidence-caption">Incoherencia visual en rines y cauchos del vehículo del carrusel naranja.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- FUGA 3 -->
+          <article class="fuga-card">
+            <div class="fuga-card__head">
+              <span class="fuga-card__badge">Fuga 03 · Ruta de Conversión</span>
+              <h3 class="fuga-card__title">Pauta activa sin página de aterrizaje ni filtro previo a WhatsApp</h3>
+            </div>
+            <div class="fuga-card__body">
+              <p class="fuga-card__text">
+                Los 2 anuncios activos desde el 28/12/2026 (PPF, papel ahumado nanocerámico, pulido y cerámico) envían tráfico frío directo al chat de WhatsApp sin una vitrina previa que respalde precios, diferencie calidades de láminas y garantías, ni separe clientes automotrices de proyectos de oficinas antes de cotizar.
+              </p>
+              <ul class="fuga-points">
+                <li>Al no existir sitio web propio, todo el peso de explicar especificaciones técnicas y filtrar curiosos recae manualmente en WhatsApp.</li>
+                <li>El único enlace secundario en la bio de Instagram apunta a una página de Facebook con <strong>3 seguidores</strong>, 0 opiniones y última actividad visible el <strong>6 de noviembre</strong>.</li>
+              </ul>
+
+              <div class="evidence-grid evidence-grid--two">
+                <figure class="evidence-figure">
+                  <button
+                    type="button"
+                    class="evidence-btn js-zoom"
+                    data-src="/p/multiservicios-nazareth/assets/04-meta-ads-activos.png"
+                    data-alt="Anuncios activos en Meta Ad Library de Multiservicios Nazareth dirigidos a WhatsApp"
+                    aria-label="Ampliar captura de los anuncios activos en Meta Ad Library"
+                  >
+                    <img
+                      src="/p/multiservicios-nazareth/assets/04-meta-ads-activos.png"
+                      alt="Anuncios activos en Meta Ad Library de Multiservicios Nazareth dirigidos a WhatsApp"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="evidence-btn__hint">Ampliar</span>
+                  </button>
+                  <figcaption class="evidence-caption">2 anuncios activos en Meta Ad Library (28/12/2026) sin página de aterrizaje web.</figcaption>
+                </figure>
+
+                <figure class="evidence-figure">
+                  <button
+                    type="button"
+                    class="evidence-btn js-zoom"
+                    data-src="/p/multiservicios-nazareth/assets/05-facebook-inactivo.png"
+                    data-alt="Página de Facebook enlazada desde Instagram con 3 seguidores e inactiva desde noviembre"
+                    aria-label="Ampliar captura de la página de Facebook enlazada en la biografía"
+                  >
+                    <img
+                      src="/p/multiservicios-nazareth/assets/05-facebook-inactivo.png"
+                      alt="Página de Facebook enlazada desde Instagram con 3 seguidores e inactiva desde noviembre"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="evidence-btn__hint">Ampliar</span>
+                  </button>
+                  <figcaption class="evidence-caption">Página de Facebook enlazada en la bio: 3 seguidores y última publicación del 6 de noviembre.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DICTAMEN DE ARQUITECTURA WEB (QUIEBRE EN PARCHMENT) -->
+    <section class="parchment-band" aria-labelledby="arch-title">
+      <div class="container">
+        <span class="eyebrow eyebrow--dark">Dictamen de Arquitectura Web</span>
+        <h2 id="arch-title" class="section-title section-title--dark">Infraestructura recomendada para absorber la pauta activa</h2>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <span class="arch-card__label">Situación actual</span>
+            <p class="arch-card__value">Sin sitio web propio</p>
+            <p class="arch-card__desc">El tráfico pagado depende exclusivamente de Instagram y WhatsApp sin un destino propio que ordene líneas ni filtre cotizaciones.</p>
+          </div>
+
+          <div class="arch-card">
+            <span class="arch-card__label">Arquitectura ideal</span>
+            <p class="arch-card__value">Landing Page de 6 Bloques</p>
+            <p class="arch-card__desc">Diseñada para tráfico frío de pauta activa y escalable a Web de Autoridad / Catálogo separado por líneas de servicio (Automotriz, High-Ticket y Oficinas).</p>
+          </div>
+
+          <div class="arch-card">
+            <span class="arch-card__label">Referencia estructural</span>
+            <p class="arch-card__value">Enfoque Tinta</p>
+            <p class="arch-card__desc">Alto contraste visual, ritmo contundente y lectura móvil directa que presenta garantías, diferencias técnicas y un botón de WhatsApp calificado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXTRAS DE CORTESÍA POST-ANTICIPO -->
+    <section class="section-block" aria-labelledby="extras-title">
+      <div class="container">
+        <div class="courtesy-box">
+          <span class="eyebrow">Nota secundaria · Extras de cortesía post-anticipo</span>
+          <h2 id="extras-title" class="section-title" style="margin-bottom: 12px;">Ajustes puntuales que dejo documentados aparte</h2>
+          <p class="courtesy-box__note">
+            Estos tres detalles no son el motivo estructural del diagnóstico, pero los resuelvo o dejo corregidos como cortesía operativa al iniciar proyecto:
+          </p>
+          <ul class="courtesy-list">
+            <li><strong>Anuncio ID 1699781758447942:</strong> conserva la etiqueta sin reemplazar <code>[Tu Taller / Auto Detailing]</code> en la primera línea del copy activo.</li>
+            <li><strong>Discordancia de botón en pauta:</strong> el texto de los anuncios indica <code>Toca 'Más información'</code>, mientras el botón real del anuncio muestra <code>Enviar mensaje</code>.</li>
+            <li><strong>Enlace de WhatsApp en bio:</strong> <code>wa.me/584241084340</code> abre el chat sin texto prellenado que identifique vehículo o servicio de interés.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ESCALERA DE 3 NIVELES -->
+    <section class="section-block" aria-labelledby="levels-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Rutas de intervención</span>
+          <h2 id="levels-title" class="section-title">Escalera de 3 niveles de servicio</h2>
+        </div>
+
+        <div class="levels-grid">
+          <!-- NIVEL 1 -->
+          <article class="level-card">
+            <span class="level-card__tag">Nivel 1 · Puerta de Entrada</span>
+            <h3 class="level-card__title">Estrategia + Sistema Visual para Redes Sociales</h3>
+            <p class="level-card__desc">
+              Defino pilares editoriales por línea de negocio, reestructuro los 3 fijados comerciales y las destacadas por servicio, y entrego una retícula fija de portadas junto a un lote cerrado de piezas con control visual estricto.
+            </p>
+            <p class="level-card__excl">
+              <strong>Exclusión fija:</strong> no publico manualmente, no programo parrillas ni gestiono mensajes directos (DMs). Entrego el sistema y las piezas listas para su equipo.
+            </p>
+            <span class="level-card__bridge">Caso puente de referencia: DETAL TECH</span>
+          </article>
+
+          <!-- NIVEL 2 -->
+          <article class="level-card level-card--core">
+            <span class="level-card__tag">Nivel 2 · Sistema Core</span>
+            <h3 class="level-card__title">Refresh de Identidad Visual + Estrategia y Sistema Visual para Redes Sociales</h3>
+            <p class="level-card__desc">
+              Realizo la limpieza técnica del logotipo para garantizar legibilidad en miniatura móvil y versión a 1 tinta, cierro paleta cromática y tipografía oficial en un Manual de Marca Base, y despliego el sistema visual completo para redes sociales.
+            </p>
+            <span class="level-card__bridge">Casos puente de referencia: DETAL TECH y Grupo Shekina</span>
+          </article>
+
+          <!-- NIVEL 3 -->
+          <article class="level-card">
+            <span class="level-card__tag">Nivel 3 · Infraestructura Completa</span>
+            <h3 class="level-card__title">Branding Integral con Arquitectura de Marca + Sistema Visual para Redes + Landing Page / Web de Autoridad</h3>
+            <p class="level-card__desc">
+              Forjo la arquitectura formal que separa las líneas Automotriz, Estética High-Ticket y Oficinas, unifico el sistema visual de redes y construyo una Landing Page o Web de Autoridad conectada a WhatsApp con calificación previa para la pauta activa.
+            </p>
+            <span class="level-card__bridge">Caso puente de referencia: Grupo Shekina</span>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          Los alcances se cotizan formalmente tras la llamada de diagnóstico según prioridades y necesidades exactas del negocio.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. CIERRE / CTA -->
+    <section class="section-block" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <span class="eyebrow">Siguiente paso</span>
+          <h2 id="cta-title" class="cta-panel__title">Revisemos prioridades en una llamada de diagnóstico de 10 minutos</h2>
+          <p class="cta-panel__text">
+            Si quieren corregir estas 3 fugas con criterio técnico y sin frenar la operación diaria del taller, coordinamos 10 minutos para validar qué nivel les conviene y, si aplica, preparo la cotización formal.
+          </p>
+          <a
+            class="cta-btn"
+            href="https://wa.me/584126479197?text=Hola%20Isaac%2C%20revis%C3%A9%20el%20diagn%C3%B3stico%20de%20Multiservicios%20Nazareth%20y%20quiero%20agendar%20los%2010%20minutos%20para%20ver%20prioridades."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agendar llamada de 10 min por WhatsApp →
+          </a>
+          <p class="cta-panel__terms">
+            Condiciones estándar: entrego cotización formal con tasa oficial BCV vigente siempre antes del brief · Esquema de pago 50% de anticipo al iniciar y 50% contra aprobación final.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer class="diag-footer">
+      Isaac Santana Parra · ISAAC FORJA · Identidad Visual &amp; Arquitectura Web · Documento privado no indexable
+    </footer>
+  </div>
+
+  <!-- CTA fijo inferior (mobile-first) -->
+  <div class="sticky-cta" role="region" aria-label="Contacto directo WhatsApp">
+    <div class="sticky-cta__inner">
+      <div class="sticky-cta__meta">
+        <strong>ISAAC FORJA</strong> · Diagnóstico Multiservicios Nazareth
+      </div>
+      <a
+        class="sticky-cta__btn"
+        href="https://wa.me/584126479197?text=Hola%20Isaac%2C%20revis%C3%A9%20el%20diagn%C3%B3stico%20de%20Multiservicios%20Nazareth%20y%20quiero%20agendar%20los%2010%20minutos."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Escribir por WhatsApp (+58 412-6479197)
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox de evidencia -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Captura de evidencia ampliada">
+    <div class="lightbox__backdrop js-close"></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close js-close">Cerrar ×</button>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      if (!lb || !lbImg) return;
+
+      document.querySelectorAll('.js-zoom').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lbImg.src = btn.getAttribute('data-src') || '';
+          lbImg.alt = btn.getAttribute('data-alt') || '';
+          lb.hidden = false;
+        });
+      });
+
+      function closeLb() {
+        lb.hidden = true;
+        lbImg.src = '';
+      }
+
+      lb.querySelectorAll('.js-close').forEach(function (el) {
+        el.addEventListener('click', closeLb);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lb.hidden) closeLb();
+      });
+    })();
+  </script>
+</body>
+</html>
