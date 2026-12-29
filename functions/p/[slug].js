@@ -641,14 +641,12 @@ export async function onRequestGet(context) {
     const staticUrl = new URL(`/p/${slug}/page.html`, request.url);
     const staticRes = await env.ASSETS.fetch(new Request(staticUrl.toString(), { method: "GET" }));
     if (staticRes.ok) {
-      const headers = new Headers(staticRes.headers);
-      headers.set("Content-Type", "text/html; charset=utf-8");
-      headers.set("X-Robots-Tag", "noindex, nofollow");
-      headers.set("Cache-Control", "private, max-age=300");
-      return new Response(staticRes.body, {
-        status: 200,
-        headers
-      });
+      const html = await staticRes.text();
+      if (html.includes('name="robots" content="noindex, nofollow"')) {
+        return htmlResponse(html, 200, {
+          "Cache-Control": "private, max-age=300"
+        });
+      }
     }
   }
 
