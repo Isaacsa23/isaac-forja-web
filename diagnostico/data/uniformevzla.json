@@ -1,0 +1,36 @@
+{
+  "slug": "uniformevzla",
+  "brand": "uniformevzla",
+  "handle": "@uniformevzla",
+  "date": "30 dic 2026",
+  "summary": "Este es un mini-diagnóstico preliminar con caducidad máxima de 72 horas una vez emitido. Al solicitar la cotización formal, se amplía con lujo de detalle y con la hoja de ruta completa para tu negocio.",
+  "items": [
+    {
+      "label": "Enlaces dispersos en bio con rutas rotas y /admin expuesto",
+      "image": "/diagnostico/assets/uniformevzla/02_rutas_rotas_admin_ml.png",
+      "imageAlt": "Captura real en navegador de la pantalla de inicio de sesión administrativo /admin/login en latienditasanignacio.winktienda.com",
+      "whatHappens": "En lugar de centralizar todo en una sola plataforma clara, la bio y destacadas reparten al cliente en múltiples enlaces: uno dirige a un panel de inicio de sesión administrativo (/admin) en vez de la tienda pública, y el enlace de Mercado Libre muestra la tienda como no disponible.",
+      "impact": "El comprador choca con rutas rotas o de acceso restringido antes de poder explorar o cotizar."
+    },
+    {
+      "label": "Promesa de uniformes corporativos sin vitrina ni respaldo real",
+      "image": "/diagnostico/assets/uniformevzla/03_escolares_vs_corporativos.png",
+      "imageAlt": "Vista móvil de la tienda escolar en WinkTienda de @uniformevzla frente a la promesa de uniformes corporativos",
+      "whatHappens": "Anuncian 13 años fabricando uniformes para empresas, pero casi toda la presencia pública y las 3 tiendas activas giran en torno a uniformes escolares.",
+      "impact": "Un comprador corporativo no encuentra portafolio real, catálogo de prendas ni una ruta B2B para cotizar volumen."
+    },
+    {
+      "label": "Desorden de arquitectura en el perfil (crédito inactivo y duplicados)",
+      "image": "/diagnostico/assets/uniformevzla/01_bio_enlaces_desorden.png",
+      "imageAlt": "Vista móvil del perfil @uniformevzla con crédito externo @jmresnik en bio, enlaces dispersos y destacadas duplicadas",
+      "whatHappens": "La biografía prioriza un crédito externo hacia una cuenta (@jmresnik) sin actividad desde 2021, repite destacadas (\"San Ignacio\" dos veces) y mezcla el tono de fábrica con collages informales y enlaces sueltos.",
+      "impact": "Resta autoridad comercial a los 13 años de trayectoria frente a clientes empresariales."
+    }
+  ],
+  "bridgeCase": {
+    "name": "Grupo Shekina",
+    "note": "Orden de múltiples líneas y productos bajo una sola arquitectura clara (referencia complementaria: DETAL TECH).",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el mini-diagnóstico visual de uniformevzla (@uniformevzla) y quiero solicitar la cotización formal."
+}
