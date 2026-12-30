@@ -1,0 +1,36 @@
+{
+  "slug": "najulimpresiones",
+  "brand": "Najul impresiones",
+  "handle": "@najulimpresiones",
+  "date": "30 dic 2026",
+  "summary": "Este es un mini-diagnóstico preliminar con caducidad máxima de 72 horas una vez emitido. Al solicitar la cotización formal, se amplía con lujo de detalle y con la hoja de ruta completa para tu negocio.",
+  "items": [
+    {
+      "label": "Mezcla de oferta por metro ($4) con pauta de uniformes corporativos",
+      "image": "/diagnostico/assets/najulimpresiones/01_anuncio_vs_bio_tarifa.png",
+      "imageAlt": "Anuncio activo de uniformes corporativos y chalecos contrastado con la oferta de sublimación por metro en @najulimpresiones",
+      "whatHappens": "Anuncian confección integral de uniformes y chalecos corporativos, pero el perfil recibe al visitante como servicio de sublimación con tarifa de $4 por metro.",
+      "impact": "Mezclar ambos tickets frena cotizaciones empresariales y empuja a competir por precio."
+    },
+    {
+      "label": "Arquitectura de marca poco clara entre @najulimpresiones y @najuluniformes",
+      "image": "/diagnostico/assets/najulimpresiones/02_arquitectura_najul.png",
+      "imageAlt": "Evidencia de mezcla entre uniformes terminados e impresión sin explicar la relación entre @najulimpresiones y @najuluniformes",
+      "whatHappens": "En los anuncios y posts se nombran ambas líneas, pero en @najulimpresiones no queda definido si operan como marcas independientes o bajo una misma marca madre.",
+      "impact": "Quien llega desde la pauta no entiende dónde cotizar impresión y dónde confección terminada."
+    },
+    {
+      "label": "Perfil sin destacadas, sin fijados y chat en frío sin filtro",
+      "image": "/diagnostico/assets/najulimpresiones/03_perfil_sin_destacadas.png",
+      "imageAlt": "Vista móvil del perfil @najulimpresiones con cero historias destacadas, cero posts fijados y enlace wa.me sin filtro",
+      "whatHappens": "Con tráfico pago activo, no tienen historias destacadas ni publicaciones fijadas que ordenen procesos, telas o entregas, y envían directo a WhatsApp sin mensaje prellenado ni filtro que separe sublimación por metro de lotes corporativos.",
+      "impact": "Cada consulta llega en frío sin contexto previo ni clasificación del tipo de pedido."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Orden de arquitectura visual y técnica para sostener valor comercial.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el mini-diagnóstico visual de Najul impresiones (@najulimpresiones) y quiero solicitar la cotización formal."
+}
