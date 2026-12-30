@@ -1,0 +1,36 @@
+{
+  "slug": "loboccsstoree",
+  "brand": "LoboccsStoree",
+  "handle": "@loboccsstoree",
+  "date": "30 dic 2026",
+  "summary": "Este es un mini-diagnóstico preliminar con caducidad máxima de 72 horas una vez emitido. Al solicitar la cotización formal, se amplía con lujo de detalle y con la hoja de ruta completa para tu negocio.",
+  "items": [
+    {
+      "label": "Desconexión entre pauta empresarial y perfil minorista",
+      "image": "/diagnostico/assets/loboccsstoree/01_anuncio_vs_bio.png",
+      "imageAlt": "Vista móvil del anuncio activo de uniformes corporativos contrastado con la biografía de @loboccsstoree",
+      "whatHappens": "Pagan anuncios de uniformes corporativos a la medida, pero el visitante llega a un perfil que habla de \"armar tu outfit\" sin separar la línea empresarial de la tienda casual.",
+      "impact": "Eso genera duda en compradores de volumen antes de cotizar."
+    },
+    {
+      "label": "Tráfico pago directo a chat sin vitrina ni filtro B2B",
+      "image": "/diagnostico/assets/loboccsstoree/02_flujo_whatsapp.png",
+      "imageAlt": "Vista móvil del perfil @loboccsstoree mostrando contacto directo de WhatsApp sin enlace a catálogo o landing de dotación empresarial",
+      "whatHappens": "Aunque tienen botón directo de WhatsApp desde móvil, un gerente que busca dotar a su equipo no encuentra un catálogo de cortes, telas ni respaldo de clientes previos antes de escribirles.",
+      "impact": "Todo cae en una conversación en frío que frena pedidos al mayor."
+    },
+    {
+      "label": "Portadas y feed sin sistema visual corporativo",
+      "image": "/diagnostico/assets/loboccsstoree/03_grid_portadas.png",
+      "imageAlt": "Vista móvil del grid de las últimas publicaciones de @loboccsstoree con portadas en cajas de colores",
+      "whatHappens": "El video real en tienda aporta cercanía, pero las portadas con cajas de colores y tipografías sin retícula restan presencia frente a la promesa de \"salir impecable\".",
+      "impact": "Debilita la percepción de nivel empresarial y empuja a competir por precio."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Estructura clara para sostener autoridad comercial.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el mini-diagnóstico visual de LoboccsStoree (@loboccsstoree) y quiero solicitar la cotización formal."
+}
