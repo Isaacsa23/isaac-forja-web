@@ -1,0 +1,36 @@
+{
+  "slug": "clidair",
+  "brand": "Clidair",
+  "handle": "@clidair",
+  "date": "30 dic 2026",
+  "summary": "Este es un mini-diagnóstico preliminar con caducidad máxima de 72 horas una vez emitido. Al solicitar la cotización formal, se amplía con lujo de detalle y con la hoja de ruta completa para tu negocio.",
+  "items": [
+    {
+      "label": "Mezcla de tickets incompatibles en la pauta y la web ($255 / Cashea vs. 3–30 TR)",
+      "image": "/diagnostico/assets/clidair/01_mezcla_tickets_hero.png",
+      "imageAlt": "Captura móvil de clidair.com mostrando el banner superior de Cashea y la oferta de Mini Split $255",
+      "whatHappens": "Corren ~29 anuncios activos incluyendo ingeniería y equipos compactos de 3 a 30 TR, pero clidair.com recibe a todo visitante con banners de Cashea y un WhatsApp prellenado de Mini Split de $255.",
+      "impact": "Sin separar rutas, se frena y se enfría al comprador industrial B2B."
+    },
+    {
+      "label": "Embudo web incompleto y fichas técnicas dispersas en Google Drive",
+      "image": "/diagnostico/assets/clidair/02_embudo_web_y_drive.png",
+      "imageAlt": "Captura móvil de linktr.ee/clidair mostrando fichas técnicas StarGreen enlazadas fuera de la web hacia Google Drive",
+      "whatHappens": "Aunque ya tienen un e-commerce sólido, la prueba social y el respaldo de distribuidores autorizados aparecen recién al final de la página, falta un bloque de preguntas frecuentes técnicas (garantía de 3 años, despacho, soporte) y las fichas StarGreen viven fuera de la web como enlaces sueltos en Linktree.",
+      "impact": "El comprador técnico no encuentra respaldo inmediato ni documentación centralizada dentro del sitio."
+    },
+    {
+      "label": "Arquitectura de Instagram por debajo de sus 7 sucursales",
+      "image": "/diagnostico/assets/clidair/03_perfil_destacadas.png",
+      "imageAlt": "Vista móvil del perfil @clidair mostrando únicamente 3 historias destacadas genéricas",
+      "whatHappens": "El feed mantiene buena coherencia de paleta, pero con 7 sedes y casi 30 anuncios activos solo tienen 3 historias destacadas genéricas (Clidair, Sucursales, Horarios) sin dividir Residencial, Industrial, Repuestos ni Obras ejecutadas.",
+      "impact": "Desaprovecha la arquitectura del perfil para respaldar la pauta por línea de negocio."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Estructura visual y técnica para empresas de hardware/equipos sin competir por precio.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el mini-diagnóstico visual de Clidair (@clidair) y quiero solicitar la cotización formal."
+}
