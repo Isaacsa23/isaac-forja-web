@@ -1,0 +1,36 @@
+{
+  "slug": "inversionesnasul",
+  "brand": "Inversiones Nasul",
+  "handle": "@inversionesnasul",
+  "date": "30 dic 2026",
+  "summary": "Este es un mini-diagnóstico preliminar con caducidad máxima de 72 horas una vez emitido. Al solicitar la cotización formal, se amplía con lujo de detalle y con la hoja de ruta completa para tu negocio.",
+  "items": [
+    {
+      "label": "Oportunidad de elevar el nivel editorial en redes y carruseles hero",
+      "image": "/diagnostico/assets/inversionesnasul/01_hero_carrusel_web.png",
+      "imageAlt": "Captura de inversionesnasul.com mostrando el carrusel hero actual y la primera impresión visual del portal B2B",
+      "whatHappens": "Tienen una base visual reconocible y app propia, pero los banners hero del portal y las piezas del feed aún tienen margen para proyectar el verdadero peso de un mayorista con más de 5.000 soluciones y marcas oficiales.",
+      "impact": "Elevar la dirección visual posiciona de inmediato la escala real de la empresa frente a distribuidores y compradores técnicos."
+    },
+    {
+      "label": "Fricción de entrada para compradores nuevos que llegan desde pauta",
+      "image": "/diagnostico/assets/inversionesnasul/02_login_trafico_frio.png",
+      "imageAlt": "Captura de las tarjetas de producto en inversionesnasul.com mostrando Inicia sesión para ver el precio",
+      "whatHappens": "Con ~8 anuncios activos atrayendo distribuidores y técnicos nuevos, el portal exige iniciar sesión para ver precios antes de mostrar respaldo comercial, condiciones mayoristas o una ruta rápida de alta para clientes sin cuenta.",
+      "impact": "El comprador frío que llega desde Meta Ads choca con un muro sin contexto y abandona antes de solicitar cuenta."
+    },
+    {
+      "label": "Perfil de Instagram sin capa visual de bienvenida B2B",
+      "image": "/diagnostico/assets/inversionesnasul/03_perfil_sin_fijados.png",
+      "imageAlt": "Vista móvil del perfil @inversionesnasul mostrando cero publicaciones fijadas de onboarding B2B",
+      "whatHappens": "Aunque la cuenta mantiene consistencia de paleta y buenas destacadas, no cuenta con publicaciones fijadas que guíen en 3 segundos al comprador nuevo hacia cómo abrir cuenta, cotizar y comprar en la app TecnoVentas.",
+      "impact": "Se pierde conversión orgánica y de pauta al no tener una ruta de bienvenida clara en la parte superior del perfil."
+    }
+  ],
+  "bridgeCase": {
+    "name": "DETAL TECH",
+    "note": "Elevación de sistema visual y autoridad técnica en empresas B2B sin competir por precio.",
+    "url": "/#casos-de-estudio"
+  },
+  "whatsappMessage": "Hola Isaac, revisé el mini-diagnóstico visual de Inversiones Nasul (@inversionesnasul) y quiero solicitar la cotización formal."
+}
