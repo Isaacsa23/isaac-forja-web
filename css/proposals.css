@@ -693,7 +693,7 @@
   align-self: flex-start;
   font-family: var(--font-display);
   font-size: 1.65rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-xs);
@@ -721,7 +721,7 @@
 .bento-kpi {
   font-family: var(--font-display);
   font-size: 2.8rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--color-lemon);
 }
@@ -829,7 +829,7 @@
 .finding-num {
   font-family: var(--font-display);
   font-size: 1.9rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--color-lemon);
 }
@@ -1214,7 +1214,7 @@
 .tier-price-usd {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 2.5vw, 2.2rem);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-midnight);
   line-height: 1.1;
 }
@@ -1353,7 +1353,7 @@
 .schedule-pct {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-midnight);
   line-height: 1;
 }
@@ -1826,7 +1826,7 @@
 .contract-title {
   font-family: var(--font-display);
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--color-midnight);
@@ -1872,7 +1872,7 @@
 .contract-clause h2 {
   font-family: var(--font-display);
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-midnight);
   border-bottom: 1px solid rgba(16, 24, 32, 0.16);
   padding-bottom: 0.25rem;

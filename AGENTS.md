@@ -37,9 +37,10 @@ Los agentes deben utilizar las siguientes variables y directrices cromáticas:
   - `--color-lemon`: `#FEE715` (Acento de alta visibilidad / Fuego de la forja / CTAs principales)
   - `--color-parchment`: `#EDE8DC` (Neutro claro / Fondos de manifiesto, editorial y contraste térmico)
 - **Tipografía Oficial:**
-  - **Display / Titulares (H1, H2, H3):** `Clash Display` (Bold / Semibold).
-  - **Cuerpo / UI / Párrafos:** `Satoshi` (Regular / Medium).
+  - **Display / Titulares (H1, H2, H3):** `Clash Display` — **siempre `font-weight: 600` (SemiBold)** en todos los títulos, hero, secciones, tarjetas, mini-diagnósticos, propuestas, cotizaciones y contratos. Nunca usar pesos Black/ExtraBold (`800`/`900`/`font-black`/`font-extrabold`) ni `700` en titulares de `Clash Display`.
+  - **Cuerpo / UI / Párrafos:** `Satoshi` (Regular `400` / Medium `500` / Bold `700` solo para énfasis puntuales, botones y etiquetas).
   - **Detalles técnicos y etiquetas:** `Satoshi` (Mayúsculas con tracking extendido `letter-spacing: +0.2em` a `+0.3em`).
+  - **Carga Fontshare obligatoria:** `clash-display@600,700&f[]=satoshi@400,500,700&display=swap` (o mínimo `clash-display@600`).
 
 ### B. Arquitectura de Secciones del Sitio Web
 1. **Header / Navbar fijo:** Logotipo en positivo sobre `#101820`, enlaces de navegación (Servicios, Casos de Estudio, Criterio, Sobre Mí) y botón CTA Lemon (`#FEE715` con texto Midnight): "Iniciar Proyecto" hacia WhatsApp.

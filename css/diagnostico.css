@@ -120,7 +120,7 @@ button {
 .md-title {
   font-family: var(--md-font-display);
   font-size: clamp(1.55rem, 6.2vw, 2.05rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   color: var(--md-midnight);
 }
@@ -166,7 +166,7 @@ button {
 .md-card__num {
   font-family: var(--md-font-display);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--md-lemon);
 }
