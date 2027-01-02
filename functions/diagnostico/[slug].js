@@ -4,7 +4,7 @@
  * desde env.ASSETS (cero llenado manual, reutilizable sin borrar clientes previos).
  * Incluye <meta name="robots" content="noindex, nofollow"> y X-Robots-Tag.
  */
-import { escapeHtml, htmlResponse, WHATSAPP_NUMBER } from "../_lib/html.js";
+import { escapeHtml, htmlResponse, WHATSAPP_NUMBER, renderGtmHeadSnippet } from "../_lib/html.js";
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,60})$/;
 
@@ -28,6 +28,7 @@ function renderNotFound() {
   <meta name="robots" content="noindex, nofollow" />
   <title>Diagnóstico no encontrado | ISAAC FORJA</title>
   <meta name="theme-color" content="#101820" />
+  ${renderGtmHeadSnippet()}
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
@@ -120,6 +121,7 @@ function renderMiniDiagnosisHtml(data) {
   <meta name="robots" content="noindex, nofollow" />
   <title>Diagnóstico visual rápido — ${escapeHtml(brand)} | ISAAC FORJA</title>
   <meta name="theme-color" content="#101820" />
+  ${renderGtmHeadSnippet()}
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />

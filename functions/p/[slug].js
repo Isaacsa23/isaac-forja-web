@@ -649,7 +649,11 @@ export async function onRequestGet(context) {
     if (staticRes.ok) {
       const html = await staticRes.text();
       if (html.includes('name="robots" content="noindex, nofollow"')) {
-        return htmlResponse(html, 200, {
+        const trackedHtml =
+          !html.includes("GTM-T7LLQ5XN") && html.includes("</head>")
+            ? html.replace("</head>", `${renderGtmHeadSnippet()}\n</head>`)
+            : html;
+        return htmlResponse(trackedHtml, 200, {
           "Cache-Control": "private, max-age=300"
         });
       }

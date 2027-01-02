@@ -11,6 +11,7 @@ import {
   formatDateShort,
   numberToSpanishWords,
   htmlResponse,
+  renderGtmHeadSnippet,
   renderFontHeadSnippet
 } from "../_lib/html.js";
 import { normalizeSlug, isValidSlug } from "../_lib/validation.js";
@@ -31,6 +32,7 @@ function renderNoticePage({ title, label, heading, message, status, slug }) {
   <meta name="robots" content="noindex, nofollow" />
   <title>${escapeHtml(title)} | ISAAC FORJA</title>
   <meta name="theme-color" content="#101820" />
+  ${renderGtmHeadSnippet()}
   ${renderFontHeadSnippet()}
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
@@ -131,6 +133,7 @@ function renderContractPage(proposal) {
   <meta name="robots" content="noindex, nofollow" />
   <title>Contrato — ${escapeHtml(client.company || slug)} | ISAAC FORJA</title>
   <meta name="theme-color" content="#EDE8DC" />
+  ${renderGtmHeadSnippet()}
   ${renderFontHeadSnippet()}
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="stylesheet" href="/css/tokens.css?v=3" />
