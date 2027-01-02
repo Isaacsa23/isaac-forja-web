@@ -59,7 +59,7 @@
         <span aria-hidden="true">→</span>
       </a>
 
-      <a class="hub-btn" href="../">
+      <a class="hub-btn" href="../" data-hub-home>
         <span class="hub-btn__meta">
           <span>Portafolio y Servicios (Web Principal)</span>
           <span class="hub-btn__sub">Casos de estudio, alcances y método</span>
@@ -118,5 +118,19 @@
   <script src="../js/config.example.js" defer></script>
   <script src="../js/whatsapp.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script>
+    (function () {
+      var homeLink = document.querySelector("[data-hub-home]");
+      if (!homeLink || !window.URLSearchParams) return;
+      var incoming = new URLSearchParams(window.location.search);
+      var forward = new URLSearchParams();
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        var v = incoming.get(k);
+        if (v) forward.set(k, v);
+      });
+      var qs = forward.toString();
+      if (qs) homeLink.setAttribute("href", "../?" + qs);
+    })();
+  </script>
 </body>
 </html>

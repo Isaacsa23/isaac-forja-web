@@ -1,0 +1,16 @@
+# Redirecciones 302 limpias para biografías en redes sociales (ISAAC FORJA)
+# Apuntan a /hub/ conservando los parámetros UTM para atribución en GA4 (G-V9999PSDN5) / GTM-T7LLQ5XN.
+# (hub/index.html reenvía automáticamente los UTM hacia / al hacer clic en "Ver Servicios y Método (Web)").
+
+/ig   /hub/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil  302
+/ig/  /hub/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil  302
+/tt   /hub/?utm_source=tiktok&utm_medium=bio&utm_campaign=perfil     302
+/tt/  /hub/?utm_source=tiktok&utm_medium=bio&utm_campaign=perfil     302
+/li   /hub/?utm_source=linkedin&utm_medium=bio&utm_campaign=perfil   302
+/li/  /hub/?utm_source=linkedin&utm_medium=bio&utm_campaign=perfil   302
+/fb   /hub/?utm_source=facebook&utm_medium=bio&utm_campaign=perfil   302
+/fb/  /hub/?utm_source=facebook&utm_medium=bio&utm_campaign=perfil   302
+
+# Rescate de enlace truncado en propuesta /p/soler-venezuela
+/p/soler-venezuel   /p/soler-venezuela  301
+/p/soler-venezuel/  /p/soler-venezuela  301

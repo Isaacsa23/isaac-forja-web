@@ -637,6 +637,12 @@ export async function onRequestGet(context) {
   const rawSlug = String(params.slug || "");
   const slug = normalizeSlug(rawSlug);
 
+  // Rescate de enlace truncado histórico (/p/soler-venezuel -> /p/soler-venezuela)
+  if (slug === "soler-venezuel") {
+    const targetUrl = new URL("/p/soler-venezuela", request.url);
+    return Response.redirect(targetUrl.toString(), 301);
+  }
+
   if (isValidSlug(slug) && env && env.ASSETS) {
     const staticUrl = new URL(`/p/${slug}/page.html`, request.url);
     const staticRes = await env.ASSETS.fetch(new Request(staticUrl.toString(), { method: "GET" }));
